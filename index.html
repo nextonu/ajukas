@@ -462,7 +462,7 @@ ol{margin:0 0 12px;padding-left:1.4em}
 
 .inboxlink{display:block;text-decoration:none;color:inherit}
 .livebox{margin:14px 0 0}.livebox h3{margin-top:0}
-.livenum{margin:4px 0}
+.livenums{display:flex;gap:22px}.livenum{margin:4px 0;display:flex;flex-direction:column}
 .livenum b{font-size:30px;color:var(--bright);font-variant-numeric:tabular-nums;margin-right:4px;background:none;padding:0;box-shadow:none}
 .inboxlink:hover{border-color:var(--bright)}
 .inboxlink h3{color:var(--bright)}
@@ -1483,8 +1483,8 @@ sub{font-size:.72em;line-height:0}
   <figure class="box tsitaat" id="tsitaat-d" hidden><p class="ts-h">Päeva tsitaat</p><blockquote></blockquote><figcaption></figcaption></figure>
   <section class="box livebox" id="live" hidden>
     <h3>Praegu lehel</h3>
-    <p class="livenum"><b id="live-n">…</b> <span class="muted" id="live-lbl"></span></p>
-    <p class="muted">Teised inimesed (brauserid), kelle Ajukas on lahti. Sind ei loeta. Uueneb kohe. Näed ainult sina.</p>
+    <div class="livenums"><p class="livenum"><b id="live-v">…</b><span class="muted">vaatavad</span></p><p class="livenum"><b id="live-b">…</b><span class="muted">taustal</span></p></div>
+    <p class="muted">Vaatavad: Ajukas on ekraanil. Taustal: leht on lahti, aga mitte ekraanil. Sind ei loeta. Näed ainult sina.</p>
   </section>
   </div>
   <div class="grid">
@@ -9798,58 +9798,66 @@ if (!FIREBASE_CONFIG) {
   try { bc = new BroadcastChannel('ajukas-kohal'); } catch (e) {}
   if (bc) bc.onmessage = (e) => {
     if (e.data === 'kysi' && PID) bc.postMessage({ id: PID });
-    else if (e.data === 'lahkus' && PID && !gone && document.visibilityState === 'visible') setTimeout(() => beat(true), 1500); // teine aken suleti: anna kohe märku, et oled ikka siin
+    else if (e.data === 'lahkus' && PID && !gone) setTimeout(() => beat(true), 1500); // teine aken suleti: anna kohe märku, et oled ikka siin
     else if (e.data && /^[0-9a-f]{20}$/.test(e.data.id || '') && !PID) keepPid(e.data.id);
   };
-  // admini ennast ei loeta: märku antakse alles siis, kui sisselogimise olek on teada, ja admin ei anna üldse
-  let lastBeat = 0, gone = false, authKnown = false, meAdmin = false;
+  // admini ennast ei loeta: märku antakse alles siis, kui sisselogimise olek on teada, ja admin ei anna üldse.
+  // Brauseril on kaks kirjet: id 19 märki + 'a' = vaatab (leht ekraanil), + 'b' = taustal (lahti, aga pole näha).
+  let gone = false, authKnown = false, meAdmin = false;
+  const lastBeat = { a: 0, b: 0 };
+  const state = () => (document.visibilityState === 'visible' ? 'a' : 'b');
+  const kid = (st) => PID.slice(0, 19) + st;
   const beat = (force) => {
-    if (!PID || gone || !authKnown || meAdmin || (!force && (document.visibilityState !== 'visible' || Date.now() - lastBeat < 10000))) return;
-    lastBeat = Date.now();
-    setDoc(doc(db, 'kohal', PID), { t: serverTimestamp() }).catch(() => {});
+    if (!PID || gone || !authKnown || meAdmin) return;
+    const st = state();
+    if (!force && Date.now() - lastBeat[st] < 10000) return;
+    lastBeat[st] = Date.now();
+    setDoc(doc(db, 'kohal', kid(st)), { t: serverTimestamp() }).catch(() => {});
+  };
+  // kustutus sendBeaconiga: jõuab kohale ka sulguva lehe pealt
+  const drop = (sts) => {
+    if (!PID || !authKnown || meAdmin) return;
+    sts.forEach((st) => { lastBeat[st] = 0; });
+    try {
+      const base = 'projects/' + FIREBASE_CONFIG.projectId + '/databases/(default)/documents';
+      navigator.sendBeacon('https://firestore.googleapis.com/v1/' + base + ':commit?key=' + FIREBASE_CONFIG.apiKey,
+        new Blob([JSON.stringify({ writes: sts.map((st) => ({ delete: base + '/kohal/' + kid(st) })) })], { type: 'text/plain;charset=UTF-8' }));
+    } catch (e) {}
+    try { bc && bc.postMessage('lahkus'); } catch (e) {} // teised sama brauseri aknad annavad kohe uuesti märku
   };
   const startBeat = () => {
     if (!PID) keepPid(Array.from(crypto.getRandomValues(new Uint8Array(10)), (b) => b.toString(16).padStart(2, '0')).join(''));
     beat(); setInterval(() => beat(), 30000);
     setTimeout(() => beat(true), 3000); // värskendamisel võib eelmise lehe kustutus hiljem kohale jõuda
-    // leht kaob silma alt (aken kinni, minimeeritud, telefonis rakendus taustale): kirje kustub kohe; tagasi tulles kohe märku
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') leave(); else beat(true); });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') { drop(['a']); setTimeout(() => beat(true), 300); }
+      else beat(true);
+    });
   };
   if (PID || !bc) startBeat();
   else { bc.postMessage('kysi'); setTimeout(startBeat, 400); }
-  // lehe sulgemisel / värskendamisel kustuta oma kirje, et värskendus ei loeks kaks korda
-  // sulgemisel kustuta kirje kohe (sendBeacon jõuab ka sulguva lehe pealt kohale); teised aknad annavad seejärel uuesti märku
-  function leave() {
-    if (!PID || !authKnown || meAdmin) return;
-    lastBeat = 0;
-    try {
-      const base = 'projects/' + FIREBASE_CONFIG.projectId + '/databases/(default)/documents';
-      navigator.sendBeacon('https://firestore.googleapis.com/v1/' + base + ':commit?key=' + FIREBASE_CONFIG.apiKey,
-        new Blob([JSON.stringify({ writes: [{ delete: base + '/kohal/' + PID }] })], { type: 'text/plain;charset=UTF-8' }));
-    } catch (e) {}
-    try { bc && bc.postMessage('lahkus'); } catch (e) {}
-  }
-  window.addEventListener('pagehide', () => { leave(); gone = true; });
-  window.addEventListener('pageshow', (e) => { if (e.persisted) { gone = false; lastBeat = 0; beat(); } });
+  window.addEventListener('pagehide', () => { drop(['a', 'b']); gone = true; });
+  window.addEventListener('pageshow', (e) => { if (e.persisted) { gone = false; beat(true); } });
 
   // admin: reaalajas kuulamine. Tulek ja lahkumine jõuavad kohe; vananenud kirjed (katkenud ühendus)
   // jäetakse kohapeal välja ja kuulamine alustatakse iga 30 s uue ajapiiriga.
   let liveTimer = 0, liveUnsub = null, liveDocs = new Map();
   const paintLive = () => {
-    const lim = Date.now() - 70000; let n = 0;
-    liveDocs.forEach((ms) => { if (ms > lim) n++; });
-    $('live-n').textContent = n;
-    $('live-lbl').textContent = n === 1 ? t('inimene') : t('inimest');
+    const lim = Date.now() - 90000, vaatab = new Set(), taust = new Set();
+    liveDocs.forEach((ms, id) => { if (ms <= lim) return; (id.slice(-1) === 'b' ? taust : vaatab).add(id.slice(0, 19)); });
+    vaatab.forEach((k) => taust.delete(k)); // kui sama brauseri üks aken on ekraanil, siis see inimene vaatab
+    $('live-v').textContent = vaatab.size;
+    $('live-b').textContent = taust.size;
   };
   function listenLive() {
     if (liveUnsub) { liveUnsub(); liveUnsub = null; }
     if (!A.isAdmin) return;
-    const q = query(collection(db, 'kohal'), where('t', '>', Timestamp.fromMillis(Date.now() - 70000)));
+    const q = query(collection(db, 'kohal'), where('t', '>', Timestamp.fromMillis(Date.now() - 90000)));
     liveUnsub = onSnapshot(q, (snap) => {
       liveDocs = new Map();
       snap.forEach((d) => { const v = d.data({ serverTimestamps: 'estimate' }).t; liveDocs.set(d.id, v && v.toMillis ? v.toMillis() : Date.now()); });
       paintLive();
-    }, () => { $('live-n').textContent = '?'; $('live-lbl').textContent = t("Reeglid on Firebase'is veel avaldamata."); });
+    }, () => { $('live-v').textContent = '?'; $('live-b').textContent = '?'; });
   }
   async function cleanLive() {
     try {
