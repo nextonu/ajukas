@@ -9798,7 +9798,7 @@ if (!FIREBASE_CONFIG) {
   try { bc = new BroadcastChannel('ajukas-kohal'); } catch (e) {}
   if (bc) bc.onmessage = (e) => {
     if (e.data === 'kysi' && PID) bc.postMessage({ id: PID });
-    else if (e.data === 'lahkus' && PID && !gone) setTimeout(() => beat(true), 1500); // teine aken suleti: anna kohe märku, et oled ikka siin
+    else if (e.data === 'lahkus' && PID && !gone && document.visibilityState === 'visible') setTimeout(() => beat(true), 1500); // teine aken suleti: anna kohe märku, et oled ikka siin
     else if (e.data && /^[0-9a-f]{20}$/.test(e.data.id || '') && !PID) keepPid(e.data.id);
   };
   // admini ennast ei loeta: märku antakse alles siis, kui sisselogimise olek on teada, ja admin ei anna üldse
@@ -9812,22 +9812,24 @@ if (!FIREBASE_CONFIG) {
     if (!PID) keepPid(Array.from(crypto.getRandomValues(new Uint8Array(10)), (b) => b.toString(16).padStart(2, '0')).join(''));
     beat(); setInterval(() => beat(), 30000);
     setTimeout(() => beat(true), 3000); // värskendamisel võib eelmise lehe kustutus hiljem kohale jõuda
-    document.addEventListener('visibilitychange', () => beat());
+    // leht kaob silma alt (aken kinni, minimeeritud, telefonis rakendus taustale): kirje kustub kohe; tagasi tulles kohe märku
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') leave(); else beat(true); });
   };
   if (PID || !bc) startBeat();
   else { bc.postMessage('kysi'); setTimeout(startBeat, 400); }
   // lehe sulgemisel / värskendamisel kustuta oma kirje, et värskendus ei loeks kaks korda
   // sulgemisel kustuta kirje kohe (sendBeacon jõuab ka sulguva lehe pealt kohale); teised aknad annavad seejärel uuesti märku
-  window.addEventListener('pagehide', () => {
-    gone = true;
-    if (!PID) return;
+  function leave() {
+    if (!PID || !authKnown || meAdmin) return;
+    lastBeat = 0;
     try {
       const base = 'projects/' + FIREBASE_CONFIG.projectId + '/databases/(default)/documents';
       navigator.sendBeacon('https://firestore.googleapis.com/v1/' + base + ':commit?key=' + FIREBASE_CONFIG.apiKey,
         new Blob([JSON.stringify({ writes: [{ delete: base + '/kohal/' + PID }] })], { type: 'text/plain;charset=UTF-8' }));
     } catch (e) {}
     try { bc && bc.postMessage('lahkus'); } catch (e) {}
-  });
+  }
+  window.addEventListener('pagehide', () => { leave(); gone = true; });
   window.addEventListener('pageshow', (e) => { if (e.persisted) { gone = false; lastBeat = 0; beat(); } });
 
   // admin: reaalajas kuulamine. Tulek ja lahkumine jõuavad kohe; vananenud kirjed (katkenud ühendus)
