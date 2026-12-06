@@ -461,7 +461,7 @@ ol{margin:0 0 12px;padding-left:1.4em}
 }
 
 .inboxlink{display:block;text-decoration:none;color:inherit}
-.livebox{margin:14px 0 0}.livebox h3{margin-top:0}
+.livebox{margin:14px 0 0}#live-m .livebox{margin:16px 0 0}.livebox h3{margin-top:0}
 .livenums{display:flex;gap:22px}.livenum{margin:4px 0;display:flex;flex-direction:column}
 .livenum b{font-size:30px;color:var(--bright);font-variant-numeric:tabular-nums;margin-right:4px;background:none;padding:0;box-shadow:none}
 .inboxlink:hover{border-color:var(--bright)}
@@ -1597,6 +1597,15 @@ sub{font-size:.72em;line-height:0}
 </aside>
 </div>
 <figure class="box tsitaat" id="tsitaat-m" hidden><p class="ts-h">Päeva tsitaat</p><blockquote></blockquote><figcaption></figcaption></figure>
+<div id="live-m"></div>
+<script>
+// „Praegu lehel” kast: arvutis päeva tsitaadi all, telefonis avalehe kõige lõpus
+(function(){
+  var mq = window.matchMedia('(max-width:860px)'), box = document.getElementById('live'), col = document.getElementById('tscol'), end = document.getElementById('live-m');
+  function place(){ if (!box || !col || !end) return; if (mq.matches) end.appendChild(box); else col.appendChild(box); }
+  place(); if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
+})();
+</script>
 </div>
 
 <div class="view" id="v-muusika" data-title="Muusika" hidden>
