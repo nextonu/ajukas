@@ -9788,21 +9788,31 @@ if (!FIREBASE_CONFIG) {
   const db = getFirestore(app);
 
   // kohalolu („Praegu lehel”, ainult adminile): juhuslik id on ainult lehe mälus, seadmesse midagi ei salvestata
-  // sama vahekaardi värskendamisel jääb id samaks (window.name püsib vahekaardis, seadmesse ei salvestata)
+  // üks brauser = üks inimene: id püsib vahekaardi värskendamisel (window.name) ja uus aken/vahekaart
+  // küsib sama brauseri teistelt Ajuka akendelt (BroadcastChannel) nende id. Seadmesse midagi ei salvestata.
+  const RE_PID = /(?:^|;)ajukas-kohal=([0-9a-f]{20})(?:;|$)/;
   let PID = '';
-  try { const m = /(?:^|;)ajukas-kohal=([0-9a-f]{20})(?:;|$)/.exec(window.name || ''); if (m) PID = m[1]; } catch (e) {}
-  if (!PID) {
-    PID = Array.from(crypto.getRandomValues(new Uint8Array(10)), (b) => b.toString(16).padStart(2, '0')).join('');
-    try { window.name = (window.name ? window.name.replace(/(?:^|;)ajukas-kohal=[0-9a-f]{20}/, '') + ';' : '') + 'ajukas-kohal=' + PID; } catch (e) {}
-  }
+  const keepPid = (id) => { PID = id; try { window.name = (window.name || '').replace(/(?:^|;)ajukas-kohal=[0-9a-f]{20}/, '') + ';ajukas-kohal=' + id; } catch (e) {} };
+  try { const m = RE_PID.exec(window.name || ''); if (m) PID = m[1]; } catch (e) {}
+  let bc = null;
+  try { bc = new BroadcastChannel('ajukas-kohal'); } catch (e) {}
+  if (bc) bc.onmessage = (e) => {
+    if (e.data === 'kysi' && PID) bc.postMessage({ id: PID });
+    else if (e.data && /^[0-9a-f]{20}$/.test(e.data.id || '') && !PID) keepPid(e.data.id);
+  };
   let lastBeat = 0, gone = false;
   const beat = () => {
-    if (gone || document.visibilityState !== 'visible' || Date.now() - lastBeat < 20000) return;
+    if (!PID || gone || document.visibilityState !== 'visible' || Date.now() - lastBeat < 20000) return;
     lastBeat = Date.now();
     setDoc(doc(db, 'kohal', PID), { t: serverTimestamp() }).catch(() => {});
   };
-  beat(); setInterval(beat, 60000);
-  document.addEventListener('visibilitychange', beat);
+  const startBeat = () => {
+    if (!PID) keepPid(Array.from(crypto.getRandomValues(new Uint8Array(10)), (b) => b.toString(16).padStart(2, '0')).join(''));
+    beat(); setInterval(beat, 60000);
+    document.addEventListener('visibilitychange', beat);
+  };
+  if (PID || !bc) startBeat();
+  else { bc.postMessage('kysi'); setTimeout(startBeat, 400); }
   // lehe sulgemisel / värskendamisel kustuta oma kirje, et värskendus ei loeks kaks korda
   window.addEventListener('pagehide', () => { gone = true; });
   window.addEventListener('pageshow', (e) => { if (e.persisted) { gone = false; lastBeat = 0; beat(); } });
