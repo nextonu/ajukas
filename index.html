@@ -461,8 +461,9 @@ ol{margin:0 0 12px;padding-left:1.4em}
 }
 
 .inboxlink{display:block;text-decoration:none;color:inherit}
+.livebox{margin:14px 0 0}.livebox h3{margin-top:0}
 .livenum{margin:4px 0}
-.livenum b{font-size:30px;color:var(--bright);font-variant-numeric:tabular-nums;margin-right:4px}
+.livenum b{font-size:30px;color:var(--bright);font-variant-numeric:tabular-nums;margin-right:4px;background:none;padding:0;box-shadow:none}
 .inboxlink:hover{border-color:var(--bright)}
 .inboxlink h3{color:var(--bright)}
 .inboxlink .new{color:var(--warn);font-weight:600}
@@ -766,8 +767,8 @@ body{padding-bottom:80px}
 #tsitaat-m{margin:22px 0 0}
 @media (max-width:860px){#tsitaat-d{display:none}#tsitaat-m blockquote{font-size:21px}}
 @media (min-width:861px){#tsitaat-m{display:none}#tsitaat-d{margin:0 0 14px}}
-@media (min-width:1000px){.cardsrow{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;align-items:start}#tsitaat-d{margin:0;position:sticky;top:70px}#tsitaat-d blockquote{font-size:22px}}
-@media (min-width:1640px){.cardsrow{display:block;position:relative}#tsitaat-d{position:absolute;top:0;right:calc(100% + 28px);width:clamp(210px,calc(50vw - 615px),340px);padding:26px 24px 22px}#tsitaat-d blockquote{font-size:27px;line-height:1.22}#tsitaat-d::before{font-size:210px;top:-44px}}
+@media (min-width:1000px){.cardsrow{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;align-items:start}#tscol{position:sticky;top:70px}#tsitaat-d{margin:0}#tsitaat-d blockquote{font-size:22px}}
+@media (min-width:1640px){.cardsrow{display:block;position:relative}#tscol{position:absolute;top:0;right:calc(100% + 28px);width:clamp(210px,calc(50vw - 615px),340px)}#tsitaat-d{padding:26px 24px 22px}#tsitaat-d blockquote{font-size:27px;line-height:1.22}#tsitaat-d::before{font-size:210px;top:-44px}}
 @media (prefers-reduced-motion:reduce){.tsitaat,.tsitaat::after{animation:none}.tsitaat::after{display:none}}
 .tood h3{margin:0 0 8px}
 .tood-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
@@ -1478,7 +1479,14 @@ sub{font-size:.72em;line-height:0}
     <div id="q-res" class="qres" hidden></div>
   </div>
   <div class="cardsrow">
+  <div class="tscol" id="tscol">
   <figure class="box tsitaat" id="tsitaat-d" hidden><p class="ts-h">Päeva tsitaat</p><blockquote></blockquote><figcaption></figcaption></figure>
+  <section class="box livebox" id="live" hidden>
+    <h3>Praegu lehel</h3>
+    <p class="livenum"><b id="live-n">…</b> <span class="muted" id="live-lbl"></span></p>
+    <p class="muted">Avatud lehed viimase 2,5 minuti jooksul. Uueneb iga 30 s. Näed ainult sina.</p>
+  </section>
+  </div>
   <div class="grid">
     <a class="subjcard ready" href="#ajalugu"><span class="sname">Ajalugu</span><span class="stopic">Kontrolltöö 1: tänapäev</span></a>
     <a class="subjcard ready" href="#eesti"><span class="sname">Eesti keel</span><span class="stopic">Indoeuroopa ja uurali keeled</span></a>
@@ -1586,11 +1594,6 @@ sub{font-size:.72em;line-height:0}
     <h3>Saabunud soovitused →</h3>
     <p class="muted" id="inbox-sum">Laen…</p>
   </a>
-  <section class="box" id="live" hidden>
-    <h3>Praegu lehel</h3>
-    <p class="livenum"><b id="live-n">…</b> <span class="muted" id="live-lbl"></span></p>
-    <p class="muted">Avatud lehed viimase 2,5 minuti jooksul. Uueneb iga 30 s. Näed ainult sina.</p>
-  </section>
 </aside>
 </div>
 <figure class="box tsitaat" id="tsitaat-m" hidden><p class="ts-h">Päeva tsitaat</p><blockquote></blockquote><figcaption></figcaption></figure>
@@ -9795,7 +9798,11 @@ if (!FIREBASE_CONFIG) {
   beat(); setInterval(beat, 60000);
   document.addEventListener('visibilitychange', beat);
   // lehe sulgemisel / värskendamisel kustuta oma kirje, et värskendus ei loeks kaks korda
-  window.addEventListener('pagehide', () => { gone = true; deleteDoc(doc(db, 'kohal', PID)).catch(() => {}); });
+  // tavaline Firestore'i kustutus ei jõua lehe sulgudes läbi, keepalive-päring jõuab
+  window.addEventListener('pagehide', () => {
+    gone = true;
+    try { fetch('https://firestore.googleapis.com/v1/projects/' + FIREBASE_CONFIG.projectId + '/databases/(default)/documents/kohal/' + PID + '?key=' + FIREBASE_CONFIG.apiKey, { method: 'DELETE', keepalive: true }).catch(() => {}); } catch (e) {}
+  });
   window.addEventListener('pageshow', (e) => { if (e.persisted) { gone = false; lastBeat = 0; beat(); } });
 
   let liveTimer = 0;
