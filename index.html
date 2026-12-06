@@ -1484,7 +1484,7 @@ sub{font-size:.72em;line-height:0}
   <section class="box livebox" id="live" hidden>
     <h3>Praegu lehel</h3>
     <p class="livenum"><b id="live-n">…</b> <span class="muted" id="live-lbl"></span></p>
-    <p class="muted">Inimesed (brauserid), kelle Ajukas on lahti. Uueneb iga 15 s. Näed ainult sina.</p>
+    <p class="muted">Inimesed (brauserid), kelle Ajukas on lahti. Uueneb kohe. Näed ainult sina.</p>
   </section>
   </div>
   <div class="grid">
@@ -9782,7 +9782,7 @@ if (!FIREBASE_CONFIG) {
     import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`),
   ]);
   const { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } = authM;
-  const { getFirestore, doc, getDoc, setDoc, addDoc, deleteDoc, updateDoc, collection, serverTimestamp, getDocs, query, orderBy, Timestamp, writeBatch, limit, getCountFromServer, where } = fsM;
+  const { getFirestore, doc, getDoc, setDoc, addDoc, deleteDoc, updateDoc, collection, serverTimestamp, getDocs, query, orderBy, Timestamp, writeBatch, limit, getCountFromServer, where, onSnapshot } = fsM;
   const app = initializeApp(FIREBASE_CONFIG);
   const auth = getAuth(app);
   const db = getFirestore(app);
@@ -9829,15 +9829,24 @@ if (!FIREBASE_CONFIG) {
   });
   window.addEventListener('pageshow', (e) => { if (e.persisted) { gone = false; lastBeat = 0; beat(); } });
 
-  let liveTimer = 0;
-  async function loadLive() {
+  // admin: reaalajas kuulamine. Tulek ja lahkumine jõuavad kohe; vananenud kirjed (katkenud ühendus)
+  // jäetakse kohapeal välja ja kuulamine alustatakse iga 30 s uue ajapiiriga.
+  let liveTimer = 0, liveUnsub = null, liveDocs = new Map();
+  const paintLive = () => {
+    const lim = Date.now() - 70000; let n = 0;
+    liveDocs.forEach((ms) => { if (ms > lim) n++; });
+    $('live-n').textContent = n;
+    $('live-lbl').textContent = n === 1 ? t('inimene (sina)') : t('inimest, sealhulgas sina');
+  };
+  function listenLive() {
+    if (liveUnsub) { liveUnsub(); liveUnsub = null; }
     if (!A.isAdmin) return;
-    try {
-      const cNow = await getCountFromServer(query(collection(db, 'kohal'), where('t', '>', Timestamp.fromMillis(Date.now() - 70000))));
-      const n = cNow.data().count;
-      $('live-n').textContent = n;
-      $('live-lbl').textContent = n === 1 ? t('inimene (sina)') : t('inimest, sealhulgas sina');
-    } catch (e) { $('live-n').textContent = '?'; $('live-lbl').textContent = t("Reeglid on Firebase'is veel avaldamata."); }
+    const q = query(collection(db, 'kohal'), where('t', '>', Timestamp.fromMillis(Date.now() - 70000)));
+    liveUnsub = onSnapshot(q, (snap) => {
+      liveDocs = new Map();
+      snap.forEach((d) => { const v = d.data({ serverTimestamps: 'estimate' }).t; liveDocs.set(d.id, v && v.toMillis ? v.toMillis() : Date.now()); });
+      paintLive();
+    }, () => { $('live-n').textContent = '?'; $('live-lbl').textContent = t("Reeglid on Firebase'is veel avaldamata."); });
   }
   async function cleanLive() {
     try {
@@ -9847,9 +9856,10 @@ if (!FIREBASE_CONFIG) {
     } catch (e) {}
   }
   function startLive() {
-    $('live').hidden = false; loadLive(); cleanLive();
+    $('live').hidden = false; listenLive(); cleanLive();
     clearInterval(liveTimer);
-    liveTimer = setInterval(() => { if (document.visibilityState === 'visible') loadLive(); }, 15000);
+    let k = 0;
+    liveTimer = setInterval(() => { paintLive(); if (++k % 6 === 0) listenLive(); }, 5000);
   }
   // admin: saada kõigile värskendamise teade (lehed loevad seaded/uuendus aega)
   A.pushVer = () => setDoc(doc(db, 'seaded', 'uuendus'), { aeg: serverTimestamp() });
@@ -10222,7 +10232,7 @@ if (!FIREBASE_CONFIG) {
     $('inbox').hidden = true;
     $('sv-app').hidden = true;
     if (A.isAdmin) { A.isAdmin = false; A.route && A.route(); if (A.adminChanged) A.adminChanged(); }
-    clearInterval(liveTimer); $('live').hidden = true;
+    clearInterval(liveTimer); if (liveUnsub) { liveUnsub(); liveUnsub = null; } $('live').hidden = true;
     if (!u) {
       A.onProgress = null;
       A.onNotes = null; A.onTest = null; A.onTheme = null;
