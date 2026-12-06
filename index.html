@@ -461,6 +461,8 @@ ol{margin:0 0 12px;padding-left:1.4em}
 }
 
 .inboxlink{display:block;text-decoration:none;color:inherit}
+.livenum{margin:4px 0}
+.livenum b{font-size:30px;color:var(--bright);font-variant-numeric:tabular-nums;margin-right:4px}
 .inboxlink:hover{border-color:var(--bright)}
 .inboxlink h3{color:var(--bright)}
 .inboxlink .new{color:var(--warn);font-weight:600}
@@ -1584,6 +1586,11 @@ sub{font-size:.72em;line-height:0}
     <h3>Saabunud soovitused →</h3>
     <p class="muted" id="inbox-sum">Laen…</p>
   </a>
+  <section class="box" id="live" hidden>
+    <h3>Praegu lehel</h3>
+    <p class="livenum"><b id="live-n">…</b> <span class="muted" id="live-lbl"></span></p>
+    <p class="muted">Avatud lehed viimase 2,5 minuti jooksul. Uueneb iga 30 s. Näed ainult sina.</p>
+  </section>
 </aside>
 </div>
 <figure class="box tsitaat" id="tsitaat-m" hidden><p class="ts-h">Päeva tsitaat</p><blockquote></blockquote><figcaption></figcaption></figure>
@@ -9772,10 +9779,47 @@ if (!FIREBASE_CONFIG) {
     import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`),
   ]);
   const { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } = authM;
-  const { getFirestore, doc, getDoc, setDoc, addDoc, deleteDoc, updateDoc, collection, serverTimestamp, getDocs, query, orderBy, Timestamp, writeBatch, limit, getCountFromServer } = fsM;
+  const { getFirestore, doc, getDoc, setDoc, addDoc, deleteDoc, updateDoc, collection, serverTimestamp, getDocs, query, orderBy, Timestamp, writeBatch, limit, getCountFromServer, where } = fsM;
   const app = initializeApp(FIREBASE_CONFIG);
   const auth = getAuth(app);
   const db = getFirestore(app);
+
+  // kohalolu („Praegu lehel”, ainult adminile): juhuslik id on ainult lehe mälus, seadmesse midagi ei salvestata
+  const PID = Array.from(crypto.getRandomValues(new Uint8Array(10)), (b) => b.toString(16).padStart(2, '0')).join('');
+  let lastBeat = 0, gone = false;
+  const beat = () => {
+    if (gone || document.visibilityState !== 'visible' || Date.now() - lastBeat < 20000) return;
+    lastBeat = Date.now();
+    setDoc(doc(db, 'kohal', PID), { t: serverTimestamp() }).catch(() => {});
+  };
+  beat(); setInterval(beat, 60000);
+  document.addEventListener('visibilitychange', beat);
+  // lehe sulgemisel / värskendamisel kustuta oma kirje, et värskendus ei loeks kaks korda
+  window.addEventListener('pagehide', () => { gone = true; deleteDoc(doc(db, 'kohal', PID)).catch(() => {}); });
+  window.addEventListener('pageshow', (e) => { if (e.persisted) { gone = false; lastBeat = 0; beat(); } });
+
+  let liveTimer = 0;
+  async function loadLive() {
+    if (!A.isAdmin) return;
+    try {
+      const cNow = await getCountFromServer(query(collection(db, 'kohal'), where('t', '>', Timestamp.fromMillis(Date.now() - 150000))));
+      const n = cNow.data().count;
+      $('live-n').textContent = n;
+      $('live-lbl').textContent = n === 1 ? t('inimene (sina)') : t('inimest, sealhulgas sina');
+    } catch (e) { $('live-n').textContent = '?'; $('live-lbl').textContent = t("Reeglid on Firebase'is veel avaldamata."); }
+  }
+  async function cleanLive() {
+    try {
+      const old = await getDocs(query(collection(db, 'kohal'), where('t', '<', Timestamp.fromMillis(Date.now() - 864e5)), limit(400)));
+      if (old.empty) return;
+      const b = writeBatch(db); old.forEach((d) => b.delete(d.ref)); await b.commit();
+    } catch (e) {}
+  }
+  function startLive() {
+    $('live').hidden = false; loadLive(); cleanLive();
+    clearInterval(liveTimer);
+    liveTimer = setInterval(() => { if (document.visibilityState === 'visible') loadLive(); }, 30000);
+  }
   // admin: saada kõigile värskendamise teade (lehed loevad seaded/uuendus aega)
   A.pushVer = () => setDoc(doc(db, 'seaded', 'uuendus'), { aeg: serverTimestamp() });
 
@@ -10147,6 +10191,7 @@ if (!FIREBASE_CONFIG) {
     $('inbox').hidden = true;
     $('sv-app').hidden = true;
     if (A.isAdmin) { A.isAdmin = false; A.route && A.route(); if (A.adminChanged) A.adminChanged(); }
+    clearInterval(liveTimer); $('live').hidden = true;
     if (!u) {
       A.onProgress = null;
       A.onNotes = null; A.onTest = null; A.onTheme = null;
@@ -10192,7 +10237,7 @@ if (!FIREBASE_CONFIG) {
         if (!rTeemaNewer || !rOmaNewer) pushTheme(!rOmaNewer && ts.omaAeg > (remote.omaAeg || 0));
       }
     } catch (e) { A.onProgress = pushProgress; A.onNotes = pushNotes; A.onTest = pushTest; A.onTheme = () => pushTheme(false); }
-    if (name === ADMIN_USER) { A.isAdmin = true; if (A.adminChanged) A.adminChanged(); $('inbox').hidden = false; $('sv-app').hidden = false; A.route && A.route(); loadInbox(); if (A.foorumAdmin) A.foorumAdmin(); }
+    if (name === ADMIN_USER) { A.isAdmin = true; if (A.adminChanged) A.adminChanged(); $('inbox').hidden = false; $('sv-app').hidden = false; A.route && A.route(); loadInbox(); startLive(); if (A.foorumAdmin) A.foorumAdmin(); }
   });
 
 
