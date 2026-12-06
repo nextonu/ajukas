@@ -9690,9 +9690,13 @@ H — C — C — C — H
     // admin saab seadetest saata teate kõigile kohe (Firestore seaded/uuendus); näidatakse ainult siis, kui leht on vahepeal muutunud
     var FV = 'https://firestore.googleapis.com/v1/projects/ajukas-7be66/databases/(default)/documents/seaded/uuendus?key=AIzaSyD4tAFZAiOhCyqvJ9XYNTlRZurorvdLfVw';
     var push0 = null, pend = false, latest = null;
-    function showDev(){ nv.querySelector('span').textContent = t('Uus muudatus (arendusrežiim).'); nv.hidden = false; }
+    // telefonis / äpina: kui äpp tuuakse taustalt tagasi ja vahepeal on midagi uut, värskenda ise (ära näita teadet)
+    var phone = standaloneNow() || window.matchMedia('(pointer: coarse)').matches, autoGo = false, hiddenAt = 0;
+    function standaloneNow(){ return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; }
+    function reveal(){ if (autoGo) { location.reload(); return; } nv.hidden = false; }
+    function showDev(){ nv.querySelector('span').textContent = t('Uus muudatus (arendusrežiim).'); reveal(); }
     function pushed(){ return fetch(FV, { cache: 'no-store' }).then(function(r){ return r.status === 404 ? {} : r.ok ? r.json() : null; }).then(function(d){ return d ? ((d.fields && d.fields.aeg && d.fields.aeg.timestampValue) || '') : null; }).catch(function(){ return null; }); }
-    function checkPush(){ return pushed().then(function(v){ if (v && push0 !== null && v !== push0 && nv.hidden) nv.hidden = false; }); }
+    function checkPush(){ return pushed().then(function(v){ if (v && push0 !== null && v !== push0 && nv.hidden) reveal(); }); }
     if (navigator.onLine) pushed().then(function(v){ if (push0 === null && v !== null) push0 = v; });
     function checkUpdate(force){
       if (!nv.hidden || !navigator.onLine || isNaN(mine) || (!force && Date.now() - lastCheck < 60000)) return;
@@ -9709,14 +9713,23 @@ H — C — C — C — H
           if (base === null) { base = h; mine = srv; return; }
           if (h === base) { mine = srv; return; }
           latest = h;
+          if (autoGo) { location.reload(); return; } // äpp tuli taustalt tagasi: värskenda vaikselt iga muudatuse korral
           if (dev()) showDev();
-          else if (ver(x) !== VER) nv.hidden = false;
+          else if (ver(x) !== VER) reveal();
           else { mine = srv; pend = true; checkPush(); }
         });
       }).catch(function(){});
     }
     document.getElementById('newver-go').addEventListener('click', function(){ location.reload(); });
-    document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible') checkUpdate(); });
+    document.addEventListener('visibilitychange', function(){
+      if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }
+      // äpp tuli taustalt tagasi (vähemalt 20 s eemal): kontrolli kohe ja uue sisu korral värskenda ise
+      if (phone && hiddenAt && Date.now() - hiddenAt > 20000) {
+        if (!nv.hidden) { location.reload(); return; }
+        autoGo = true; checkUpdate(true); setTimeout(function(){ autoGo = false; }, 8000);
+      } else checkUpdate();
+    });
+    window.addEventListener('pageshow', function(e){ if (e.persisted && phone) { autoGo = true; checkUpdate(true); setTimeout(function(){ autoGo = false; }, 8000); } });
     setInterval(function(){ if (document.visibilityState === 'visible') checkUpdate(); }, 300000);
     window.Ajukas = window.Ajukas || {}; window.Ajukas.checkUpdate = checkUpdate;
     var modal = document.getElementById('app-modal'), openB = document.getElementById('app-open'), deferred = null;
