@@ -9788,7 +9788,13 @@ if (!FIREBASE_CONFIG) {
   const db = getFirestore(app);
 
   // kohalolu („Praegu lehel”, ainult adminile): juhuslik id on ainult lehe mälus, seadmesse midagi ei salvestata
-  const PID = Array.from(crypto.getRandomValues(new Uint8Array(10)), (b) => b.toString(16).padStart(2, '0')).join('');
+  // sama vahekaardi värskendamisel jääb id samaks (window.name püsib vahekaardis, seadmesse ei salvestata)
+  let PID = '';
+  try { const m = /(?:^|;)ajukas-kohal=([0-9a-f]{20})(?:;|$)/.exec(window.name || ''); if (m) PID = m[1]; } catch (e) {}
+  if (!PID) {
+    PID = Array.from(crypto.getRandomValues(new Uint8Array(10)), (b) => b.toString(16).padStart(2, '0')).join('');
+    try { window.name = (window.name ? window.name.replace(/(?:^|;)ajukas-kohal=[0-9a-f]{20}/, '') + ';' : '') + 'ajukas-kohal=' + PID; } catch (e) {}
+  }
   let lastBeat = 0, gone = false;
   const beat = () => {
     if (gone || document.visibilityState !== 'visible' || Date.now() - lastBeat < 20000) return;
@@ -9798,11 +9804,7 @@ if (!FIREBASE_CONFIG) {
   beat(); setInterval(beat, 60000);
   document.addEventListener('visibilitychange', beat);
   // lehe sulgemisel / värskendamisel kustuta oma kirje, et värskendus ei loeks kaks korda
-  // tavaline Firestore'i kustutus ei jõua lehe sulgudes läbi, keepalive-päring jõuab
-  window.addEventListener('pagehide', () => {
-    gone = true;
-    try { fetch('https://firestore.googleapis.com/v1/projects/' + FIREBASE_CONFIG.projectId + '/databases/(default)/documents/kohal/' + PID + '?key=' + FIREBASE_CONFIG.apiKey, { method: 'DELETE', keepalive: true }).catch(() => {}); } catch (e) {}
-  });
+  window.addEventListener('pagehide', () => { gone = true; });
   window.addEventListener('pageshow', (e) => { if (e.persisted) { gone = false; lastBeat = 0; beat(); } });
 
   let liveTimer = 0;
