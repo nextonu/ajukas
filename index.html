@@ -1484,7 +1484,7 @@ sub{font-size:.72em;line-height:0}
   <section class="box livebox" id="live" hidden>
     <h3>Praegu lehel</h3>
     <p class="livenum"><b id="live-n">…</b> <span class="muted" id="live-lbl"></span></p>
-    <p class="muted">Avatud lehed viimase 2,5 minuti jooksul. Uueneb iga 30 s. Näed ainult sina.</p>
+    <p class="muted">Inimesed (brauserid), kelle Ajukas on lahti. Uueneb iga 15 s. Näed ainult sina.</p>
   </section>
   </div>
   <div class="grid">
@@ -9798,30 +9798,42 @@ if (!FIREBASE_CONFIG) {
   try { bc = new BroadcastChannel('ajukas-kohal'); } catch (e) {}
   if (bc) bc.onmessage = (e) => {
     if (e.data === 'kysi' && PID) bc.postMessage({ id: PID });
+    else if (e.data === 'lahkus' && PID && !gone) setTimeout(() => beat(true), 1500); // teine aken suleti: anna kohe märku, et oled ikka siin
     else if (e.data && /^[0-9a-f]{20}$/.test(e.data.id || '') && !PID) keepPid(e.data.id);
   };
   let lastBeat = 0, gone = false;
-  const beat = () => {
-    if (!PID || gone || document.visibilityState !== 'visible' || Date.now() - lastBeat < 20000) return;
+  const beat = (force) => {
+    if (!PID || gone || (!force && (document.visibilityState !== 'visible' || Date.now() - lastBeat < 10000))) return;
     lastBeat = Date.now();
     setDoc(doc(db, 'kohal', PID), { t: serverTimestamp() }).catch(() => {});
   };
   const startBeat = () => {
     if (!PID) keepPid(Array.from(crypto.getRandomValues(new Uint8Array(10)), (b) => b.toString(16).padStart(2, '0')).join(''));
-    beat(); setInterval(beat, 60000);
-    document.addEventListener('visibilitychange', beat);
+    beat(); setInterval(() => beat(), 30000);
+    setTimeout(() => beat(true), 3000); // värskendamisel võib eelmise lehe kustutus hiljem kohale jõuda
+    document.addEventListener('visibilitychange', () => beat());
   };
   if (PID || !bc) startBeat();
   else { bc.postMessage('kysi'); setTimeout(startBeat, 400); }
   // lehe sulgemisel / värskendamisel kustuta oma kirje, et värskendus ei loeks kaks korda
-  window.addEventListener('pagehide', () => { gone = true; });
+  // sulgemisel kustuta kirje kohe (sendBeacon jõuab ka sulguva lehe pealt kohale); teised aknad annavad seejärel uuesti märku
+  window.addEventListener('pagehide', () => {
+    gone = true;
+    if (!PID) return;
+    try {
+      const base = 'projects/' + FIREBASE_CONFIG.projectId + '/databases/(default)/documents';
+      navigator.sendBeacon('https://firestore.googleapis.com/v1/' + base + ':commit?key=' + FIREBASE_CONFIG.apiKey,
+        new Blob([JSON.stringify({ writes: [{ delete: base + '/kohal/' + PID }] })], { type: 'text/plain;charset=UTF-8' }));
+    } catch (e) {}
+    try { bc && bc.postMessage('lahkus'); } catch (e) {}
+  });
   window.addEventListener('pageshow', (e) => { if (e.persisted) { gone = false; lastBeat = 0; beat(); } });
 
   let liveTimer = 0;
   async function loadLive() {
     if (!A.isAdmin) return;
     try {
-      const cNow = await getCountFromServer(query(collection(db, 'kohal'), where('t', '>', Timestamp.fromMillis(Date.now() - 150000))));
+      const cNow = await getCountFromServer(query(collection(db, 'kohal'), where('t', '>', Timestamp.fromMillis(Date.now() - 70000))));
       const n = cNow.data().count;
       $('live-n').textContent = n;
       $('live-lbl').textContent = n === 1 ? t('inimene (sina)') : t('inimest, sealhulgas sina');
@@ -9837,7 +9849,7 @@ if (!FIREBASE_CONFIG) {
   function startLive() {
     $('live').hidden = false; loadLive(); cleanLive();
     clearInterval(liveTimer);
-    liveTimer = setInterval(() => { if (document.visibilityState === 'visible') loadLive(); }, 30000);
+    liveTimer = setInterval(() => { if (document.visibilityState === 'visible') loadLive(); }, 15000);
   }
   // admin: saada kõigile värskendamise teade (lehed loevad seaded/uuendus aega)
   A.pushVer = () => setDoc(doc(db, 'seaded', 'uuendus'), { aeg: serverTimestamp() });
