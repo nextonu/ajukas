@@ -1484,7 +1484,7 @@ sub{font-size:.72em;line-height:0}
   <section class="box livebox" id="live" hidden>
     <h3>Praegu lehel</h3>
     <p class="livenum"><b id="live-n">…</b> <span class="muted" id="live-lbl"></span></p>
-    <p class="muted">Inimesed (brauserid), kelle Ajukas on lahti. Uueneb kohe. Näed ainult sina.</p>
+    <p class="muted">Teised inimesed (brauserid), kelle Ajukas on lahti. Sind ei loeta. Uueneb kohe. Näed ainult sina.</p>
   </section>
   </div>
   <div class="grid">
@@ -9801,9 +9801,10 @@ if (!FIREBASE_CONFIG) {
     else if (e.data === 'lahkus' && PID && !gone) setTimeout(() => beat(true), 1500); // teine aken suleti: anna kohe märku, et oled ikka siin
     else if (e.data && /^[0-9a-f]{20}$/.test(e.data.id || '') && !PID) keepPid(e.data.id);
   };
-  let lastBeat = 0, gone = false;
+  // admini ennast ei loeta: märku antakse alles siis, kui sisselogimise olek on teada, ja admin ei anna üldse
+  let lastBeat = 0, gone = false, authKnown = false, meAdmin = false;
   const beat = (force) => {
-    if (!PID || gone || (!force && (document.visibilityState !== 'visible' || Date.now() - lastBeat < 10000))) return;
+    if (!PID || gone || !authKnown || meAdmin || (!force && (document.visibilityState !== 'visible' || Date.now() - lastBeat < 10000))) return;
     lastBeat = Date.now();
     setDoc(doc(db, 'kohal', PID), { t: serverTimestamp() }).catch(() => {});
   };
@@ -9836,7 +9837,7 @@ if (!FIREBASE_CONFIG) {
     const lim = Date.now() - 70000; let n = 0;
     liveDocs.forEach((ms) => { if (ms > lim) n++; });
     $('live-n').textContent = n;
-    $('live-lbl').textContent = n === 1 ? t('inimene (sina)') : t('inimest, sealhulgas sina');
+    $('live-lbl').textContent = n === 1 ? t('inimene') : t('inimest');
   };
   function listenLive() {
     if (liveUnsub) { liveUnsub(); liveUnsub = null; }
@@ -10227,6 +10228,8 @@ if (!FIREBASE_CONFIG) {
   window.addEventListener('hashchange', () => { if (location.hash === '#soovitused' && S.loaded) loadInbox(); });
 
   onAuthStateChanged(auth, async (u) => {
+    authKnown = true; meAdmin = userOf(u) === ADMIN_USER;
+    if (meAdmin) { if (PID) deleteDoc(doc(db, 'kohal', PID)).catch(() => {}); } else beat(true);
     $('acct-out').hidden = !!u;
     $('acct-in').hidden = !u;
     $('inbox').hidden = true;
