@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: '17 */2 * * *'   # varuks; päriselt käivitab teavita.yml umbes iga 20 min tagant
   workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: [index.html]   # TOODi kuupäevi muudeti: kontrolli need kohe üle
 
 permissions:
   contents: write
@@ -30,4 +33,11 @@ jobs:
             git add tunniplaan.json
             git commit -m "Tunniplaan: uusim nädal $(python -c "import json;print(json.load(open('tunniplaan.json'))['text'])")"
             git push
+            echo "UUS=1" >> "$GITHUB_ENV"
           fi
+      - name: Kontrolli tööde kuupäevi tunniplaani järgi
+        # uue nädala tunniplaani ilmumisel või kui index.html muutus; vea korral teade Discordi
+        if: env.UUS == '1' || github.event_name == 'push'
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: python tools/toodkontroll.py --discord || true

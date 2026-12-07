@@ -36,6 +36,9 @@ Ajukas on klassi õppeleht (GitHub Pages, https://nextonu.github.io/ajukas/). Ko
 - Massiiv `var TOOD = [...]` index.html-is: `{"d": "AAAA-KK-PP", "aine", "mis", "note", "link", "topic"}`.
 - Ainult klassi ühised kontrolltööd ja hindelised tööd. **Mitte** igapäevased kodutööd (Opiq jms) ega keelerühmade (inglise, vene) tööd.
 - Enne kuupäeva lisamist kontrolli tunniplaani: `python -X utf8 tools/tunnid.py 11-J` (nädalad) ja `python -X utf8 tools/tunnid.py 11-J <nr>`. Kui sel päeval selle aine tundi pole, pane järgmine tund ja kirjuta `note`-i põhjus.
+- **Tunniplaan muutub nädaliti.** Vaata alati SELLE nädala tunniplaani, mitte eelmise nädala oma. Kui seda nädalat pole veel avaldatud, ütle kasutajale, et kuupäev on oletus. (7.12.2026 oli Fausti kuupäev vale: panin T 8.12 eelmise nädala järgi, aga sel nädalal teisipäeval kirjandust polnud.)
+- Pärast TOODi muutmist käivita `python -X utf8 tools/toodkontroll.py`. See kontrollib kõiki tulevasi töid avaldatud tunniplaanide järgi (VALE = sel päeval pole seda tundi). GitHub käivitab selle ka ise iga `index.html` muudatuse järel ja siis, kui ilmub uue nädala tunniplaan. Vea korral saadab see teate Discordi.
+- TOODi kirjes `"kodus": true` = töö ei toimu tunnis (tähtaeg, Teamsi esitamine), seda ei kontrollita. `"tund": "eesti keel"` = töö on teise aine tunnis.
 - Kui õpetaja hindamisjuhendis on midagi, mida peab ära andma (konspekt, Moodle'i testid jne), pane see aine lehe `.hind` hoiatuskasti.
 
 ## Mida kasutaja EI taha (ära lisa tagasi)
