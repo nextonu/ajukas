@@ -369,7 +369,7 @@ footer{max-width:70ch;margin-top:40px;font-size:13px;color:var(--muted);font-fam
 .sg-type{display:flex;flex-wrap:wrap;gap:6px}
 .sg-type button{font:inherit;font-size:13px;color:var(--text);background:var(--bg);border:1px solid var(--line2);border-radius:999px;padding:4px 11px;cursor:pointer}
 .sg-type button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#000;font-weight:600}
-.solz{cursor:pointer;transition:box-shadow .15s}.solz:hover{box-shadow:0 0 0 1px var(--line2)}.solz.big{zoom:var(--bz,1.5);width:var(--bw,auto);max-width:none;box-sizing:border-box;overflow-x:auto;position:relative;z-index:5;border-color:var(--accent);box-shadow:0 6px 30px rgba(0,0,0,.55)}.solz.big .mx,.solz.big .mxn{white-space:normal}.sol-hint{color:var(--muted);font-size:13px;margin:-6px 0 12px}
+.solz{cursor:pointer;transition:border-color .15s}.solz:hover{border-color:var(--sub)!important}.solz:focus-visible{outline:2px solid var(--brand);outline-offset:2px}.solz-box:focus{outline:none}.solz-box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;width:min(94vw,1150px);max-height:94vh;overflow:auto;box-sizing:border-box}.solz-in{zoom:var(--z,1.6);margin:0 auto}.solz-in.exq{background:none;border:0;padding:0;margin:0 auto;max-width:none}.solz-in .sol ol{margin:0}.solz-in .sol li{margin:0}@media (max-width:600px){.solz-box{width:100%;padding:8px 4px}}.sol-hint{color:var(--muted);font-size:13px;margin:-6px 0 12px}
 .sol-mode{align-items:center;margin:2px 0 12px}.sol-mode>span{color:var(--muted);font-size:13px;margin-right:2px}.sol ol.sol-lyh{display:none}[data-sol="lyh"] .sol ol.sol-lyh{display:block}[data-sol="lyh"] .sol ol.sol-pikk{display:none}
 #v-home .homemain>.disclaimer{margin-top:16px}
 .subjcard:focus-visible{outline:1px solid var(--key);outline-offset:1px}
@@ -4962,7 +4962,7 @@ H — C — C — C — H
   <div class="tmodes" role="group" aria-label="Testi tüüp"><button type="button" class="tmode-btn" data-m="ylesanded" aria-pressed="true"><span class="ti" aria-hidden="true">✎</span><span class="tt">Ülesanded</span><span class="td">Õpiku ülesanded (lk 143–159) ja tunnikontrolli moodi ülesanded. Lahenda ise, siis ava lahendus.</span></button><button type="button" class="tmode-btn" data-m="kys" aria-pressed="false"><span class="ti" aria-hidden="true">?</span><span class="tt">Küsimused</span><span class="td">Mõtle vastus läbi, ava see ja märgi, kas teadsid.</span></button><button type="button" class="tmode-btn" data-m="proov" aria-pressed="false"><span class="ti" aria-hidden="true">⏱</span><span class="tt">Proovitöö</span><span class="td">10 juhuslikku küsimust ja taimer. Lõpus hindad ennast ise.</span></button></div>
   <div class="ttopic" data-quiz="mata3" data-order="Logaritm|Eksponentvõrrand|Logaritmvõrrand|Võrratus" role="group" aria-label="Teema"></div>
   <div class="tmode" data-m="ylesanded"><h3>Ülesanded</h3>
-  <div class="sg-type sol-mode" role="group" aria-label="Lahenduste pikkus"><span>Lahendused:</span><button type="button" data-v="pikk" aria-pressed="true">Pikalt, iga samm</button><button type="button" data-v="lyh" aria-pressed="false">Lühidalt</button></div><p class="sol-hint">Klõpsa lahenduse kastil, siis läheb see suuremaks. Uus klõps teeb tagasi väiksemaks.</p>
+  <div class="sg-type sol-mode" role="group" aria-label="Lahenduste pikkus"><span>Lahendused:</span><button type="button" data-v="pikk" aria-pressed="true">Pikalt, iga samm</button><button type="button" data-v="lyh" aria-pressed="false">Lühidalt</button></div><p class="sol-hint">Klõpsa lahenduse kastil, siis avaneb see suurelt ekraani keskel. Sulgemiseks klõpsa uuesti või vajuta Esc.</p>
   <p class="muted">Numbrid on õpikust „Gümnaasiumi lai matemaatika III”. Lahendused on teinud Ajukas, mitte õpetaja. Lahenda kõigepealt vihikusse ja kirjuta tehted välja, nagu töös.</p>
     <article class="exq" data-t="Eksponentvõrrand"><h4><span class="n">G1</span>Joonesta eksponentfunktsioon</h4><div class="task">Koosta väärtuste tabel ja joonesta samale teljestikule:<ul class="tlist"><li><b class="tl-n">a)</b> <span class="mx mxn">y = 3<sup>x</sup></span></li><li><b class="tl-n">b)</b> <span class="mx mxn">y = (<span class="frac"><span>1</span><span>3</span></span>)<sup>x</sup></span></li></ul></div><details><summary>Näita lahendust</summary><div class="sol"><div class="vtbl-w"><table class="vtbl"><tr><th>x</th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td></tr><tr><th>3<sup>x</sup></th><td><sup>1</sup>⁄<sub>9</sub></td><td>⅓</td><td>1</td><td>3</td><td>9</td></tr></table></div><div class="vtbl-w"><table class="vtbl"><tr><th>x</th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td></tr><tr><th>(⅓)<sup>x</sup></th><td>9</td><td>3</td><td>1</td><td>⅓</td><td><sup>1</sup>⁄<sub>9</sub></td></tr></table></div><div class="fgraph" data-g='{"x":[-3,3],"y":[-1,9],"fns":[["pow(3,x)","y = 3ˣ"],["pow(1/3,x)","y = (⅓)ˣ"]],"pts":[[0,1,"(0; 1)"],[1,3,""],[2,9,""],[-1,3,""],[-2,9,""]]}'></div><p>Mõlemad läbivad punkti (0; 1), asümptoot on <span class="mx mxn">y = 0</span>. <span class="mx mxn">3<sup>x</sup></span> kasvab, <span class="mx mxn">(⅓)<sup>x</sup></span> kahaneb, need on y-telje suhtes sümmeetrilised.</p></div></details></article>
   <article class="exq" data-t="Logaritm"><h4><span class="n">G2</span>Joonesta logaritmfunktsioon</h4><div class="task">Koosta väärtuste tabel ja joonesta <span class="mx mxn">y = log<sub>3</sub> x</span>. Kirjuta määramispiirkond, muutumispiirkond ja asümptoot.</div><details><summary>Näita lahendust</summary><div class="sol"><div class="vtbl-w"><table class="vtbl"><tr><th>x</th><td><sup>1</sup>⁄<sub>9</sub></td><td>⅓</td><td>1</td><td>3</td><td>9</td></tr><tr><th>y</th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td></tr></table></div><div class="fgraph" data-g='{"x":[-1,10],"y":[-3,3],"fns":[["Math.log(x)/Math.log(3)","y = log₃ x"]],"pts":[[1,0,"(1; 0)"],[3,1,""],[9,2,""],[0.3333,-1,""],[0.1111,-2,""]]}'></div><p><b>X = (0; ∞)</b>, <b>Y = R</b>, asümptoot <span class="mx mxn">x = 0</span>. Kasvav, sest alus 3 &gt; 1. Läbib punkti (1; 0).</p></div></details></article>
@@ -11958,19 +11958,31 @@ if (!FIREBASE_CONFIG) {
 </script>
 <script>(function(){var K="ajukas-sol";document.querySelectorAll(".sol-mode").forEach(function(g){var sec=g.closest("section");function set(v){sec.setAttribute("data-sol",v);g.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.v===v))})}var v="pikk";try{v=localStorage.getItem(K)||"pikk"}catch(e){}set(v);g.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;set(b.dataset.v);try{localStorage.setItem(K,b.dataset.v)}catch(e){}})})})();</script>
 <script>(function(){
-function fit(li){var z=innerWidth<700?1.25:1.5;li.style.setProperty("--bz",z);li.style.removeProperty("--bw");
-  var r=li.getBoundingClientRect(),left=r.left,free=document.documentElement.clientWidth-left-20;
-  var w=Math.max(200,Math.min(free,1150));li.style.setProperty("--bw",(w/z)+"px");while(z>1.01&&li.scrollWidth>li.clientWidth+2){z=Math.round((z-0.05)*100)/100;li.style.setProperty("--bz",z);li.style.setProperty("--bw",(w/z)+"px");}}
+function open(li){
+  var view=li.closest(".view")||document.body,ol=li.parentNode,idx=[].indexOf.call(ol.children,li);
+  var ov=document.createElement("div");ov.className="uz-ov zm-ov";
+  var box=document.createElement("div");box.className="solz-box";box.setAttribute("role","dialog");box.tabIndex=-1;
+  var art=li.closest(".exq"),h=art&&art.querySelector("h4");if(h)box.setAttribute("aria-label",h.textContent);
+  var inn=document.createElement("div");inn.className="solz-in exq";
+  var sol=document.createElement("div");sol.className="sol";var o=document.createElement("ol");o.style.counterReset="st "+idx;
+  var c=li.cloneNode(true);c.classList.remove("solz");c.removeAttribute("tabindex");c.removeAttribute("role");c.removeAttribute("title");
+  o.appendChild(c);sol.appendChild(o);inn.appendChild(sol);box.appendChild(inn);ov.appendChild(box);view.appendChild(ov);
+  var w0=li.offsetWidth,h0=li.offsetHeight,bw=box.clientWidth-36,bh=innerHeight*0.94-40;
+  if(innerWidth<600)bw=box.clientWidth-10;
+  var z=Math.max(innerWidth<600?1.1:1.2,Math.min(2.4,bw/w0,bh/h0));
+  inn.style.setProperty("--z",z);inn.style.width=Math.max(w0,Math.floor(bw/z))+"px";
+  var zmin=innerWidth<600?1:1.2;
+  while(z>zmin&&(box.scrollWidth>box.clientWidth+1||box.scrollHeight>box.clientHeight+1)){z=Math.max(zmin,Math.round((z-0.05)*100)/100);inn.style.setProperty("--z",z);inn.style.width=Math.max(innerWidth<600?0:w0,Math.floor(bw/z))+"px";}
+  document.documentElement.style.overflow="hidden";
+  function close(){ov.remove();document.documentElement.style.overflow="";document.removeEventListener("keydown",key);li.focus();}
+  function key(e){if(e.key==="Escape")close();}
+  ov.addEventListener("click",close);document.addEventListener("keydown",key);box.focus();
+}
 document.querySelectorAll(".exq .sol ol>li").forEach(function(li){
-  if(!li.querySelector(".mx"))return;li.classList.add("solz");li.title="Klõpsa, et suuremalt näha";
-  li.addEventListener("click",function(e){
-    if(e.target.closest("a,button,input,summary"))return;
-    var sel=getSelection&&getSelection();if(sel&&String(sel).length)return;
-    if(li.classList.contains("big")){li.classList.remove("big");li.style.removeProperty("--bw");li.title="Klõpsa, et suuremalt näha";}
-    else{li.classList.add("big");fit(li);li.title="Klõpsa, et tagasi väiksemaks teha";}
-  });
+  if(!li.querySelector(".mx"))return;li.classList.add("solz");li.tabIndex=0;li.setAttribute("role","button");li.title="Klõpsa, et suurelt näha";
+  li.addEventListener("click",function(e){if(e.target.closest("a,button,input,summary"))return;var sel=getSelection&&getSelection();if(sel&&String(sel).length)return;open(li);});
+  li.addEventListener("keydown",function(e){if(e.target===li&&(e.key==="Enter"||e.key===" ")){e.preventDefault();open(li);}});
 });
-addEventListener("resize",function(){document.querySelectorAll(".solz.big").forEach(fit);});
 })();</script>
 </body>
 </html>
