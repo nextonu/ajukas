@@ -463,6 +463,18 @@ ol{margin:0 0 12px;padding-left:1.4em}
 .inboxlink{display:block;text-decoration:none;color:inherit}
 .livebox{margin:14px 0 0}#live-m .livebox{margin:16px 0 0}.livebox h3{margin-top:0}
 .livenums{display:flex;gap:22px}.livenum{margin:4px 0;display:flex;flex-direction:column}
+.live-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}.live-hd h3{margin:0}
+.live-tg{display:none;font:inherit;font-size:13px;line-height:1;width:26px;height:26px;border-radius:6px;border:1px solid var(--line);background:none;color:var(--text);cursor:pointer;padding:0}
+@media (min-width:861px){
+  .livebox.dock{position:fixed;right:16px;bottom:76px;z-index:60;width:340px;max-height:calc(100vh - 150px);overflow:auto;margin:0;padding:12px 14px;box-sizing:border-box;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+  .livebox.dock .live-tg{display:inline-block}
+  .livebox.dock.min{width:auto;display:flex;align-items:center;gap:14px;padding:6px 8px 6px 14px;border-radius:999px;cursor:pointer;overflow:visible}
+  .livebox.dock.min[hidden]{display:none}
+  .livebox.dock.min .live-hd{order:2}.livebox.dock.min h3{display:none}
+  .livebox.dock.min .live-note,.livebox.dock.min .lgraf{display:none}
+  .livebox.dock.min .livenums{gap:12px}.livebox.dock.min .livenum{flex-direction:row;align-items:baseline;gap:5px;margin:0;font-size:12.5px}
+  .livebox.dock.min .livenum b{font-size:18px;margin:0}
+}
 .lgraf{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
 .lg-top{display:flex;align-items:center;justify-content:space-between;gap:6px 8px;flex-wrap:wrap}
 .lg-h{font-weight:600;color:var(--bright);font-size:14px}
@@ -1562,9 +1574,9 @@ sub{font-size:.72em;line-height:0}
   <div class="tscol" id="tscol">
   <figure class="box tsitaat" id="tsitaat-d" hidden><p class="ts-h">Päeva tsitaat</p><blockquote></blockquote><figcaption></figcaption></figure>
   <section class="box livebox" id="live" hidden>
-    <h3>Praegu lehel</h3>
+    <div class="live-hd"><h3>Praegu lehel</h3><button type="button" class="live-tg" id="live-tg" aria-expanded="true" aria-label="Tee väikeseks">▾</button></div>
     <div class="livenums"><p class="livenum"><b id="live-v">…</b><span class="muted">vaatavad</span></p><p class="livenum"><b id="live-b">…</b><span class="muted">taustal</span></p></div>
-    <p class="muted">Vaatavad: Ajukas on ekraanil. Taustal: leht on lahti, aga mitte ekraanil. Sind ei loeta. Näed ainult sina.</p>
+    <p class="muted live-note">Vaatavad: Ajukas on ekraanil. Taustal: leht on lahti, aga mitte ekraanil. Sind ei loeta. Näed ainult sina.</p>
     <div class="lgraf" id="lgraf">
       <div class="lg-top"><span class="lg-h">Mis ajal lehel oldi</span><button type="button" class="lg-big" id="lg-big">Suurelt</button></div>
       <div class="lg-rng" role="group" aria-label="Ajavahemik"><button type="button" data-m="h24" aria-pressed="true">24 h</button><button type="button" data-m="paev" aria-pressed="false">Päev</button><button type="button" data-m="nadal" aria-pressed="false">Nädal</button><button type="button" data-m="kuu" aria-pressed="false">Kuu</button><button type="button" data-m="aasta" aria-pressed="false">Aasta</button><button type="button" data-m="koik" aria-pressed="false">Kõik</button></div>
@@ -1687,10 +1699,25 @@ sub{font-size:.72em;line-height:0}
 <figure class="box tsitaat" id="tsitaat-m" hidden><p class="ts-h">Päeva tsitaat</p><blockquote></blockquote><figcaption></figcaption></figure>
 <div id="live-m"></div>
 <script>
-// „Praegu lehel” kast: arvutis päeva tsitaadi all, telefonis avalehe kõige lõpus
+// „Praegu lehel” kast: arvutis igal lehel paremas alanurgas (saab väikeseks teha), telefonis avalehe kõige lõpus
 (function(){
-  var mq = window.matchMedia('(max-width:860px)'), box = document.getElementById('live'), col = document.getElementById('tscol'), end = document.getElementById('live-m');
-  function place(){ if (!box || !col || !end) return; if (mq.matches) end.appendChild(box); else col.appendChild(box); }
+  var mq = window.matchMedia('(max-width:860px)'), box = document.getElementById('live'), end = document.getElementById('live-m'), tg = document.getElementById('live-tg');
+  if (!box || !end || !tg) return;
+  var KEY = 'ajukas-livedock', open;
+  try { open = localStorage.getItem(KEY); } catch (e) {}
+  open = open === null || open === undefined ? window.innerWidth >= 1700 : open === '1';
+  function setOpen(v, save){
+    open = v; box.classList.toggle('min', !v);
+    tg.textContent = v ? '▾' : '▴'; tg.setAttribute('aria-expanded', v ? 'true' : 'false'); tg.setAttribute('aria-label', v ? 'Tee väikeseks' : 'Näita graafikut');
+    if (save) try { localStorage.setItem(KEY, v ? '1' : '0'); } catch (e) {}
+    if (v) window.dispatchEvent(new Event('resize'));
+  }
+  tg.addEventListener('click', function(e){ e.stopPropagation(); setOpen(!open, true); });
+  box.addEventListener('click', function(){ if (box.classList.contains('min')) setOpen(true, true); });
+  function place(){
+    if (mq.matches) { end.appendChild(box); box.classList.remove('dock', 'min'); }
+    else { document.body.appendChild(box); box.classList.add('dock'); setOpen(open, false); }
+  }
   place(); if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
 })();
 </script>
