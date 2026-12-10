@@ -933,6 +933,27 @@ body{padding-bottom:80px}
 .fo-list{display:flex;flex-direction:column;gap:10px}
 .fo-post{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:4px 14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;transition:border-color .2s,box-shadow .2s}
 .fo-post:hover{border-color:var(--line2)}
+.fo-cm{position:fixed;z-index:1000;min-width:230px;max-width:300px;background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:6px;box-shadow:0 18px 40px -12px rgba(0,0,0,.65);font-size:14px}
+.fo-cm-h{padding:6px 10px 8px;margin-bottom:4px;border-bottom:1px solid var(--line);font-weight:700;color:var(--bright);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fo-cm button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:var(--text);background:none;border:0;border-radius:6px;padding:7px 10px;cursor:pointer}
+.fo-cm button span{display:flex;flex-direction:column}
+.fo-cm button small{font-size:12px;opacity:.8}
+.fo-cm button:hover,.fo-cm button:focus-visible{background:var(--hover);outline:none}
+.fo-cm button.danger{color:var(--err)}
+.fo-cm button.danger:hover,.fo-cm button.danger:focus-visible{background:color-mix(in srgb,var(--err) 14%,transparent)}
+.fo-cm button[disabled]{opacity:.4;cursor:default;background:none}
+.fo-cm svg{width:16px;height:16px;flex:none}
+.fo-cm hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+.fo-cm-sub{padding:4px 10px 2px;font-size:12.5px;color:var(--muted)}
+.fo-cm-who{font-weight:700;color:var(--bright)}
+.fo-adm-tip{margin:-4px 0 10px;font-size:13px;color:var(--muted)}
+.fo-toasts{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1001;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;width:max-content;max-width:92vw}
+.fo-toast{pointer-events:auto;position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;background:var(--raised);color:var(--bright);border:1px solid var(--line2);border-radius:10px;padding:10px 12px 12px 16px;box-shadow:0 14px 30px -12px rgba(0,0,0,.65);font-size:14px;animation:fo-tin .18s ease-out}
+.fo-toast button{font:inherit;font-weight:700;color:var(--bright);background:var(--accent);border:0;border-radius:999px;padding:5px 14px;cursor:pointer;white-space:nowrap}
+.fo-toast button:hover{background:var(--accent-hover)}
+.fo-toast i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--accent);transform-origin:left;animation:fo-tbar linear forwards}
+@keyframes fo-tbar{to{transform:scaleX(0)}}
+@keyframes fo-tin{from{opacity:0;transform:translateY(8px)}}
 .fo-post:not(.is-open),.fo-post.is-open>.fo-ava,.fo-post.is-open>.fo-main>.fo-meta{cursor:pointer}
 .fo-post.is-open{border-color:color-mix(in srgb,var(--accent) 50%,var(--line));box-shadow:0 12px 28px -22px var(--accent)}
 .fo-ava{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font-weight:700;font-size:17px;line-height:1;color:var(--bright);background:hsl(var(--ah,230) 55% 50% / .3);border:1px solid hsl(var(--ah,230) 55% 55% / .55);flex:0 0 auto}
@@ -7248,6 +7269,7 @@ H — C — C — C — H
   </ul><p class="muted" style="font-size:12px;margin:8px 0 0">Äikeseheli: Richard Humphries, „Nosferatu thunderclap”, <a href="https://commons.wikimedia.org/wiki/File:Nosferatu_thunderclap_-_Richard_Humphries.wav" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY 4.0 (lõigatud).</p></details>
   <section class="fo-adminbox" id="fo-admin" hidden>
     <div class="fo-adm-h"><h3>Admin</h3><span class="fo-adm-n" id="fo-adm-n"></span></div>
+    <p class="fo-adm-tip">Vihje: paremklõps teemal või vastusel avab menüü (kustuta, vaigista, keela). Kustutamise saad 6 sekundi jooksul tagasi võtta.</p>
     <h4>Teated</h4><div id="fo-reports"></div>
     <h4>Filter leidis<span id="fo-auto-n"></span></h4><div id="fo-auto"><p class="muted">Otsin…</p></div>
     <h4>Vaigistatud ja keelatud</h4><div id="fo-blocks"></div>
@@ -11716,33 +11738,51 @@ if (!FIREBASE_CONFIG) {
     const TCOL = { 'Üldine': '220 12%', 'Ajalugu': '35 80%', 'Keemia': '145 55%', 'Muusika': '325 65%', 'Matemaatika': '210 80%', 'Kirjandus': '265 60%', 'Füüsika': '188 70%', 'Keeled': '15 75%', 'UPT': '168 55%' };
 
     // ---------- sõnafilter ----------
-    const BAD = ["motherfuckers", "motherfucker", "debiilikud", "pederastid", "assholes", "bastards", "bullshit", "debiilik", "dickhead", "idioodid", "kurrradi", "pederast", "persesse", "retarded", "asshole", "bastard", "bitches", "faggots", "fuckers", "fucking", "hooraks", "keppima", "kuradid", "kurradi", "litsiks", "munniga", "munnist", "neegrid", "niggers", "nussima", "persest", "pussies", "retards", "sitapea", "situpea", "värdjad", "värdjas", "faggot", "fucked", "fucker", "fuckin", "hoorad", "idioot", "keppis", "kuradi", "kurrat", "litsid", "munnid", "neeger", "neegri", "niggas", "nigger", "nussib", "nussis", "pasane", "persed", "perses", "perset", "persse", "retard", "shitty", "sitane", "sitase", "sitast", "tussid", "türaga", "türale", "türast", "värdja", "wanker", "whores", "bitch", "cocks", "cunts", "dicks", "dildo", "fucks", "hoora", "kepib", "kurat", "litsi", "munni", "nigga", "peded", "perse", "pussy", "shits", "sitta", "sluts", "tussi", "tussu", "türad", "whore", "cock", "cunt", "dick", "fags", "fuck", "hoor", "lits", "munn", "pasa", "pask", "pede", "pers", "porn", "shit", "sita", "sitt", "situ", "slut", "stfu", "tuss", "twat", "türa", "fag", "fck", "fuk", "puts", "putsi", "putsid", "putsis", "putsiga", "putsu", "noku", "nokut", "nokud", "nokuga", "peenis", "peenise", "peenist", "peeniseid", "penis", "penise", "penisest", "türas", "türasse", "türat", "türadele", "türani", "tyra", "tyraga", "munne", "munnile", "munniks", "munnpea", "munnikas", "pedekas", "pedekad", "pedeka", "pedet", "litsakas", "tussud", "tussakas", "pasapea", "perseauk", "persevest", "persevestid", "raisk", "raibe", "tõbras", "jobu", "jobud", "jobukas", "idioodiks", "debiil", "debiilne", "nussi", "keppi", "blyat", "bljat", "blyad", "bljad", "pizda", "pizdec", "pizdets", "huj", "huy", "xuj", "xui", "nahui", "nahuj", "nahhui", "jebat", "jobanõi", "mudak", "pidor", "pidar", "pidaras", "pidoras", "gandon", "suka-blyat", "vittu", "tits", "titties", "boobs", "cum", "horny", "milf", "wank", "wanking", "bollocks", "arse", "arsehole", "dumbass", "jackass", "bitchass", "kys", "nudes", "xxx"];
-    const ROOTS = ["fuck", "shit", "bitch", "cunt", "nigg", "whore", "faggot", "pussy", "asshole", "dickhead", "motherf", "porn", "hentai", "xvideo", "xnxx", "xhamster", "onlyfans", "redtube", "brazzers", "chaturbate", "rule34", "youjizz", "spankbang"]; // ka sõna sees ja korduvate tähtedega (fuckk, pornhub)
-    const CYR = ["бля", "сука", "суки", "пизд", "хуй", "хуя", "хуе", "нахуй", "ебат", "ебан", "ёбан", "мудак", "пидор", "пидар", "гандон", "шлюх"]; // kirillitsas, ka sõna sees
+    const BAD = ["motherfuckers", "motherfucker", "debiilikud", "pederastid", "assholes", "bastards", "bullshit", "debiilik", "dickhead", "idioodid", "kurrradi", "pederast", "persesse", "retarded", "asshole", "bastard", "bitches", "faggots", "fuckers", "fucking", "hooraks", "keppima", "kuradid", "kurradi", "litsiks", "munniga", "munnist", "neegrid", "niggers", "nussima", "persest", "pussies", "retards", "sitapea", "situpea", "värdjad", "värdjas", "faggot", "fucked", "fucker", "fuckin", "hoorad", "idioot", "keppis", "kuradi", "kurrat", "litsid", "munnid", "neeger", "neegri", "niggas", "nigger", "nussib", "nussis", "pasane", "persed", "perses", "perset", "persse", "retard", "shitty", "sitane", "sitase", "sitast", "tussid", "türaga", "türale", "türast", "värdja", "wanker", "whores", "bitch", "cocks", "cunts", "dicks", "dildo", "fucks", "hoora", "kepib", "kurat", "litsi", "munni", "nigga", "peded", "perse", "pussy", "shits", "sitta", "sluts", "tussi", "tussu", "türad", "whore", "cock", "cunt", "dick", "fags", "fuck", "hoor", "lits", "munn", "pasa", "pask", "pede", "pers", "porn", "shit", "sita", "sitt", "situ", "slut", "stfu", "tuss", "twat", "türa", "fag", "fck", "fuk", "puts", "putsi", "putsid", "putsis", "putsiga", "putsu", "noku", "nokut", "nokud", "nokuga", "peenis", "peenise", "peenist", "peeniseid", "penis", "penise", "penisest", "türas", "türasse", "türat", "türadele", "tyra", "tyraga", "munne", "munnile", "munniks", "munnpea", "munnikas", "pedekas", "pedekad", "pedeka", "pedet", "litsakas", "tussud", "tussakas", "pasapea", "perseauk", "persevest", "persevestid", "raisk", "raibe", "tõbras", "jobu", "jobud", "jobukas", "idioodiks", "debiil", "debiilne", "nussi", "keppi", "blyat", "bljat", "blyad", "bljad", "pizda", "pizdec", "pizdets", "huj", "huy", "xuj", "xui", "nahui", "nahuj", "nahhui", "jebat", "jobanõi", "mudak", "pidor", "pidar", "pidaras", "pidoras", "gandon", "suka-blyat", "vittu", "tits", "titties", "boobs", "cum", "horny", "milf", "wank", "wanking", "bollocks", "arse", "arsehole", "dumbass", "jackass", "bitchass", "kys", "nudes", "xxx", "perkele", "paska", "sitapead", "sitapeaks", "sitapeade", "emanuss", "emanussija", "emanussid", "blya", "blja", "bliat", "blyadina", "cyka", "pizdu", "pizdy", "pizde", "pizdoi", "pizdez", "pizdetz", "pizdato", "pizdabol", "raspizdyai", "huinya", "huynya", "hujnja", "huesos", "huilo", "huila", "huevo", "nahuy", "nahuya", "pohui", "pohuy", "pohuj", "ohuel", "ohuet", "ohuenno", "ahuet", "nihuya", "nihuja", "ebat", "yebat", "ebal", "ebalo", "eban", "ebanyi", "ebanko", "ebanat", "yobany", "yobanyi", "jobanyi", "eblan", "jeblan", "ueban", "uebok", "zaebal", "zaebis", "zaebali", "dolboeb", "dolboyob", "mudila", "mudaki", "pidr", "pidorasy", "pedik", "shluha", "shlyuha", "šluha", "zalupa", "suchka", "suchara", "govno", "gavno", "zhopa", "žopa", "jopa", "mraz", "mrazь", "tvar", "ublyudok", "ubljudok", "dermo", "chmo", "debil", "debily"];
+    const ROOTS = ["fuck", "shit", "bitch", "cunt", "nigg", "whore", "faggot", "pussy", "asshole", "dickhead", "motherf", "porn", "hentai", "xvideo", "xnxx", "xhamster", "onlyfans", "redtube", "brazzers", "chaturbate", "rule34", "youjizz", "spankbang", "fvck", "pizd"]; // ka sõna sees ja korduvate tähtedega (fuckk, pornhub)
+    // vene keeles (kirillitsas), sõna algusest: бля → blyat, aga mitte сабля, рубля; еб → ебать, aga mitte хлеба
+    const CYR = ["бля", "сука", "суки", "сучк", "сучар", "сучен", "пизд", "хуй", "хуя", "хуе", "хуё", "хуи", "хую", "хуил", "нахуй", "нахуя", "похуй", "похую", "нихуя", "схуя", "охуе", "охуё", "охуи",
+      "еб", "ёб", "уеб", "уёб", "заеб", "заёб", "выеб", "въеб", "наеб", "поеб", "проеб", "отъеб", "разъеб", "съеб", "доеб", "подъеб", "долбоеб", "долбоёб", "епт", "ёпт",
+      "мудак", "мудил", "мудозвон", "пидор", "пидар", "пидр", "педик", "гандон", "шлюх", "шалав", "залуп", "дроч", "говн", "жоп", "засран", "обоср", "дерьм", "гнид", "твар", "ублюд", "выбляд", "мраз",
+      "херня", "сиськ", "трахн", "трахат", "трахал", "порн", "минет", "дебил"];
+    // ükskõik kus sõnas (raspizdjai)
+    const CYRANY = ["пизд", "хуй", "хуё", "хуя", "бляд", "ёбан"]; // kirillitsas, ka sõna sees
     const BADSET = new Set(BAD);
     const rep = (w) => w.split('').map((c) => c + '+').join('');
     const ROOTRX = new RegExp('(' + ROOTS.map(rep).join('|') + ')', 'u');
-    const CYRRX = new RegExp('(^|[^\\p{L}])(' + CYR.join('|') + ')', 'u');
+    const CYRRX = new RegExp('(^|[^\\p{L}])(' + CYR.join('|') + ')|(' + CYRANY.join('|') + ')', 'u');
     const LEET = { '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't', '@': 'a', '$': 's', '!': 'i', '€': 'e', '|': 'i' };
     const HOMO = { 'а': 'a', 'е': 'e', 'о': 'o', 'р': 'p', 'с': 'c', 'у': 'y', 'х': 'x', 'к': 'k', 'м': 'm', 'т': 't', 'в': 'b', 'н': 'h', 'і': 'i', 'ј': 'j', 'ѕ': 's' };
     const SEP = '._*~+|/\\\\\'"`^-';
-    const JOINRX = new RegExp('(?<=[\\p{L}\\p{N}])[' + SEP + ']+(?=[\\p{L}\\p{N}])', 'gu');
+    // märgid ja emojid sõna sees ära (_pu-ts_, p🍆uts); koma, koolon jms jäävad (tavaline kirjavahemärk ilma tühikuta)
+    const JOINRX = new RegExp('(?<=[\\p{L}\\p{N}])[\\p{S}#%&()<>\\[\\]{}' + SEP + ']+(?=[\\p{L}\\p{N}])', 'gu');
+    // kaheks jagatud sõna (pu ts, tü ra): kaks kõrvuti sõna kokku
+    const SPLIT = new Set(['türa', 'tyra', 'puts', 'munn', 'tuss', 'perse', 'persse', 'kurat', 'peenis', 'pask', 'sitt', 'sitapea', 'hoor', 'lits', 'fuck', 'shit', 'porn', 'bitch', 'cunt', 'nigga', 'nigger', 'vittu', 'blyat', 'pizda']);
+    // sõna algus, mille järel võib olla ükskõik mis (türahh, putsikas); türann, putsch on lubatud
+    const PREFRX = /^(türa(?!n)|tyra(?!n)|puts(?!c)|peenis|penis|munn|sitapea|nokut|persse)/u;
     const SPACERX = new RegExp('(?<![\\p{L}\\p{N}])\\p{L}(?:[\\s' + SEP + ']+\\p{L}(?![\\p{L}\\p{N}]))+', 'gu');
     const SEPRX = new RegExp('[' + SEP + ']+', 'g');
     // tagastab leitud keelatud sõna või ''. Proovib teksti mitmel kujul: numbrid tähtedeks (peen1s), märgid sõna seest ära (_pu-ts_),
     // üksikud tähed kokku (t ü r a), korduvad tähed üheks (türaaa), vene tähed ladina omadeks (fuсk)
     function badWord(txt) {
-      const s = String(txt).toLowerCase().normalize('NFC').replace(/[​-‏⁠﻿­]/g, '');
-      const c = s.match(CYRRX); if (c) return c[2];
+      const s = String(txt).toLowerCase().normalize('NFC').replace(/[​-‏⁠﻿­︀-️]/g, '');
       const lat = s.replace(/[аеорсухкмтвнііјѕ]/g, (x) => HOMO[x] || x);
       const leet = lat.replace(/[0134578@$!€|]/g, (x) => LEET[x] || x);
       const vs = new Set();
-      for (const base of [lat, leet]) {
+      for (const base of [s, lat, leet]) {
         const joined = base.replace(JOINRX, '');
         const spaced = joined.replace(SPACERX, (m) => m.replace(/[^\p{L}]/gu, ''));
         for (const v of [base, joined, spaced]) { vs.add(v); vs.add(v.replace(/(.)\1{2,}/gu, '$1$1')); vs.add(v.replace(/(.)\1+/gu, '$1')); }
       }
+      for (const v of vs) { const c = v.match(CYRRX); if (c) return c[2] || c[3]; }
       for (const v of vs) for (const w of v.split(/[^\p{L}\p{N}]+/u)) if (w && BADSET.has(w)) return w;
+      for (const v of vs) {
+        const ws = v.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+        for (let i = 0; i < ws.length; i++) {
+          const m = ws[i].match(PREFRX); if (m) return m[1];
+          if (i && SPLIT.has(ws[i - 1] + ws[i])) return ws[i - 1] + ws[i];
+        }
+      }
       for (const v of vs) {
         const m = v.replace(SEPRX, '').match(ROOTRX);
         if (m) return ROOTS.find((r) => new RegExp(rep(r)).test(m[0])) || m[0];
@@ -11821,7 +11861,7 @@ if (!FIREBASE_CONFIG) {
     const BUBBLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
 
     // lingid: vajutada saab ainult https-linke tuntud turvalistele lehtedele, muud on näha tavalise tekstina
-    const SAFE = ['wikipedia.org', 'wikimedia.org', 'wiktionary.org', 'youtube.com', 'youtu.be', 'khanacademy.org', 'geogebra.org', 'desmos.com', 'wolframalpha.com',
+    const SAFE = ['onu.ee', 'wikipedia.org', 'wikimedia.org', 'wiktionary.org', 'youtube.com', 'youtu.be', 'khanacademy.org', 'geogebra.org', 'desmos.com', 'wolframalpha.com',
       'ekool.eu', 'edupage.org', 'perg.ee', 'err.ee', 'eki.ee', 'sonaveeb.ee', 'opiq.ee', 'e-koolikott.ee', 'harno.ee', 'hm.ee', 'ut.ee', 'taltech.ee', 'tlu.ee',
       'riigiteataja.ee', 'stat.ee', 'muis.ee', 'ra.ee', 'digar.ee', 'postimees.ee', 'delfi.ee', 'britannica.com', 'bbc.co.uk', 'bbc.com', 'nationalgeographic.com',
       'nasa.gov', 'quizlet.com', 'duolingo.com', 'github.com', 'nextonu.github.io', 'welovemath.ee', 'mathsisfun.com', 'physicsclassroom.com', 'phet.colorado.edu',
@@ -11930,6 +11970,119 @@ if (!FIREBASE_CONFIG) {
     function setCount(p) { const el = F.list.querySelector('[data-id="' + p.id + '"] .fo-n'); if (el) el.textContent = p.n; }
     const visible = (p) => A.isAdmin || !p.bad;
     const flagBtn = (path) => '<button type="button" class="fo-flag" data-p="' + path + '" title="' + esc(t('Teata lehe tegijale, kui siin on midagi sobimatut')) + '">⚑ ' + t('Teata') + '</button>';
+    // admini kustutamine ilma küsimiseta: postitus kaob kohe, 6 sekundi jooksul saab „Võta tagasi”
+    const UNDO_MS = 6000;
+    F.pend = new Map();
+    const under = (p, path) => p === path || p.startsWith(path + '/');
+    function hideFor(path, hide) {
+      const seg = path.split('/');
+      const els = seg.length === 2 ? [...F.list.querySelectorAll('.fo-post[data-id="' + seg[1] + '"]')]
+        : [...F.list.querySelectorAll('.fo-post[data-id="' + seg[1] + '"] .fo-reply[data-r="' + seg[3] + '"]')];
+      F.adm.querySelectorAll('.fo-rcard[data-p]').forEach((c) => { if (under(c.getAttribute('data-p'), path)) els.push(c); });
+      els.forEach((el) => { el.hidden = hide; });
+    }
+    const rehide = () => { for (const k of F.pend.keys()) hideFor(k, true); };
+    function toast(html, undo, ms) {
+      let box = $('fo-toasts');
+      if (!box) { box = document.createElement('div'); box.id = 'fo-toasts'; box.className = 'fo-toasts'; box.setAttribute('role', 'status'); document.body.appendChild(box); }
+      const el = document.createElement('div'); el.className = 'fo-toast';
+      el.innerHTML = '<span>' + html + '</span>' + (undo ? '<button type="button">' + t('Võta tagasi') + '</button>' : '') + '<i style="animation-duration:' + ms + 'ms"></i>';
+      box.appendChild(el);
+      const tm = setTimeout(() => el.remove(), ms);
+      if (undo) el.querySelector('button').addEventListener('click', () => { clearTimeout(tm); el.remove(); undo(); });
+      return el;
+    }
+    function softDel(path) {
+      if (F.pend.has(path)) return;
+      const seg = path.split('/'), p = F.posts.find((x) => x.id === seg[1]);
+      const label = seg.length === 2 ? t('Teema „{n}” kustutatud.', { n: esc(p ? p.pealkiri : '') }) : t('Vastus kustutatud.');
+      hideFor(path, true);
+      let el = null;
+      const fin = async () => {
+        if (!F.pend.has(path)) return;
+        F.pend.delete(path); clearTimeout(tm); if (el) el.remove();
+        const ids = [...F.adm.querySelectorAll('.fo-rcard[data-ids]')].filter((c) => under(c.getAttribute('data-p'), path)).flatMap((c) => c.getAttribute('data-ids').split(',').filter(Boolean));
+        try { await delPath(path); for (const id of ids) await deleteDoc(doc(db, 'foorumiteated', id)).catch(() => {}); }
+        catch (e) { hideFor(path, false); toast(t('Kustutamine ei õnnestunud.'), null, 4000); return; }
+        await load(); loadAdmin();
+      };
+      const tm = setTimeout(fin, UNDO_MS);
+      F.pend.set(path, fin);
+      el = toast(label, () => { clearTimeout(tm); F.pend.delete(path); hideFor(path, false); }, UNDO_MS);
+    }
+    // lehelt lahkudes kustuta kohe need, mida tagasi ei võetud
+    window.addEventListener('pagehide', () => { for (const f of [...F.pend.values()]) f(); });
+    async function blockNow(uid, name, keeld, hours) {
+      await block(uid, name, keeld ? 'keeld' : 'vaigistus', hours);
+      const what = keeld ? t('{u} on foorumis keelatud.', { u: esc(name) }) : t('{u} on vaigistatud: {k}.', { u: esc(name), k: hours === 1 ? t('1 tund') : hours === 24 ? t('1 päev') : t('{n} päeva', { n: hours / 24 }) });
+      toast(what, async () => { await deleteDoc(doc(db, 'foorumikeelud', uid)).catch(() => {}); loadAdmin(); }, UNDO_MS);
+      loadAdmin();
+    }
+    // paremklõps teemal või vastusel (admin): menüü
+    const IC = {
+      open: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
+      del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+      mute: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4zM22 9l-6 6M16 9l6 6"/></svg>',
+      ban: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg>'
+    };
+    let cm = null;
+    function cmClose() { if (cm) { cm.remove(); cm = null; } }
+    function cmOpen(e, art, rep) {
+      cmClose();
+      const id = art.getAttribute('data-id'), p = F.posts.find((x) => x.id === id) || {};
+      const path = rep ? 'foorum/' + id + '/vastused/' + rep.getAttribute('data-r') : 'foorum/' + id;
+      const n = p.n || 0, open = art.classList.contains('is-open');
+      cm = document.createElement('div'); cm.className = 'fo-cm'; cm.setAttribute('role', 'menu');
+      cm.innerHTML = '<div class="fo-cm-h">' + (rep ? t('Vastus teemas') + ' ' : '') + '„' + esc(p.pealkiri || '') + '”</div>' +
+        (rep ? '' : '<button type="button" role="menuitem" data-c="open">' + IC.open + (open ? t('Sulge teema') : t('Ava teema')) + '</button>') +
+        '<button type="button" role="menuitem" data-c="del" class="danger">' + IC.del + '<span>' + (rep ? t('Kustuta vastus') : t('Kustuta teema')) +
+          (!rep && n ? '<small>' + t('koos {n} vastusega', { n: n }) + '</small>' : '') + '</span></button>' +
+        '<hr><div class="fo-cm-sub">' + t('Autor') + ': <span class="fo-cm-who">…</span></div>' +
+        '<button type="button" role="menuitem" data-c="mute" data-h="1" disabled>' + IC.mute + t('Vaigista 1 tunniks') + '</button>' +
+        '<button type="button" role="menuitem" data-c="mute" data-h="24" disabled>' + IC.mute + t('Vaigista 1 päevaks') + '</button>' +
+        '<button type="button" role="menuitem" data-c="mute" data-h="168" disabled>' + IC.mute + t('Vaigista 7 päevaks') + '</button>' +
+        '<button type="button" role="menuitem" data-c="ban" class="danger" disabled>' + IC.ban + t('Keela foorumis') + '</button>';
+      document.body.appendChild(cm);
+      // asukoht: hiire juures, aga ekraani sees (klaviatuuriga avades kaardi juures)
+      let x = e.clientX, y = e.clientY;
+      if (!x && !y) { const rc = (rep || art).getBoundingClientRect(); x = rc.left + 24; y = rc.top + 24; }
+      const w = cm.offsetWidth, h = cm.offsetHeight;
+      cm.style.left = Math.max(8, Math.min(x, innerWidth - w - 8)) + 'px';
+      cm.style.top = Math.max(8, y + h > innerHeight - 8 ? y - h : y) + 'px';
+      cm.querySelector('button').focus({ preventScroll: true });
+      let who = null;
+      whoIs(path).then((w) => {
+        if (!cm) return; who = w;
+        cm.querySelector('.fo-cm-who').textContent = w ? w.kasutaja : t('ei leitud');
+        if (w) cm.querySelectorAll('[data-c="mute"],[data-c="ban"]').forEach((b) => { b.disabled = false; });
+      }).catch(() => { if (cm) cm.querySelector('.fo-cm-who').textContent = t('ei leitud'); });
+      cm.addEventListener('click', async (ev) => {
+        const b = ev.target.closest('button'); if (!b || b.disabled) return;
+        const c = b.getAttribute('data-c'); cmClose();
+        try {
+          if (c === 'open') openPost(art);
+          else if (c === 'del') softDel(path);
+          else if (who) await blockNow(who.uid, who.kasutaja, c === 'ban', +b.getAttribute('data-h'));
+        } catch (err) { toast(t('Ei õnnestunud.'), null, 4000); }
+      });
+      cm.addEventListener('keydown', (ev) => {
+        const bs = [...cm.querySelectorAll('button:not([disabled])')], i = bs.indexOf(document.activeElement);
+        if (ev.key === 'Escape' || ev.key === 'Tab') { ev.preventDefault(); cmClose(); art.querySelector('.fo-open').focus({ preventScroll: true }); }
+        else if (ev.key === 'ArrowDown') { ev.preventDefault(); bs[(i + 1) % bs.length].focus(); }
+        else if (ev.key === 'ArrowUp') { ev.preventDefault(); bs[(i - 1 + bs.length) % bs.length].focus(); }
+      });
+    }
+    F.list.addEventListener('contextmenu', (e) => {
+      if (!A.isAdmin) return;
+      const art = e.target.closest('.fo-post'); if (!art) return;
+      // lingi, kirjutamiskasti ja valitud teksti peal jääb brauseri tavaline menüü
+      if (e.target.closest('a, textarea, input, .fo-rform, .fo-flagf')) return;
+      const sel = getSelection(); if (sel && String(sel).length) return;
+      e.preventDefault(); e.stopPropagation();
+      cmOpen(e, art, e.target.closest('.fo-reply'));
+    });
+    document.addEventListener('pointerdown', (e) => { if (cm && !cm.contains(e.target)) cmClose(); }, true);
+    ['scroll', 'resize', 'hashchange', 'blur'].forEach((ev) => window.addEventListener(ev, cmClose, { passive: true }));
     function adminBtns(path) {
       if (!A.isAdmin) return '';
       return '<span class="fo-adm"><button type="button" data-a="who" data-p="' + path + '">' + t('Kes?') + '</button><button type="button" data-a="del" data-p="' + path + '">' + t('Kustuta') + '</button></span>';
@@ -11956,6 +12109,7 @@ if (!FIREBASE_CONFIG) {
       const list = F.posts.filter((p) => visible(p) && (F.filt === 'kõik' || p.teema === F.filt) && (!q || (p.pealkiri + ' ' + p.tekst + ' ' + (p.anon ? '' : p.kasutaja)).toLowerCase().includes(q)));
       F.list.innerHTML = list.length ? list.map(card).join('')
         : '<div class="fo-empty"><p>' + (q ? t('Otsingule „{q}” ei leitud midagi.', { q: esc(F.q.trim()) }) : F.filt === 'kõik' ? t('Foorum on veel tühi. Alusta esimest teemat!') : t('Selles aines pole veel teemasid.')) + '</p></div>';
+      rehide();
     }
     async function openPost(art, force) {
       const body = art.querySelector('.fo-body'), btn = art.querySelector('.fo-open');
@@ -11980,6 +12134,7 @@ if (!FIREBASE_CONFIG) {
             '<div class="fo-formfoot"><label class="fo-anonl"><input type="checkbox" class="fo-ranon"> ' + t('Vasta anonüümselt') + '</label><span class="fo-cnt"></span><button type="submit" class="btn">' + t('Vasta') + '</button></div><p class="msg" role="status"></p></form>'
             : '<p class="fo-loginnote">' + t('Vastamiseks logi avalehel sisse.') + '</p>');
         const p = F.posts.find((x) => x.id === id); if (p) { p.n = rs.length; setCount(p); }
+        rehide();
         const f = box.querySelector('.fo-rform'); if (!f) return;
         counter(f.querySelector('textarea'), f.querySelector('.fo-cnt'));
         f.addEventListener('submit', async (e) => {
@@ -12060,8 +12215,7 @@ if (!FIREBASE_CONFIG) {
       if (!A.isAdmin) return;
       const path = ad.getAttribute('data-p');
       if (ad.getAttribute('data-a') === 'del') {
-        if (!confirm(t('Kustutada see jäädavalt?'))) return;
-        try { await delPath(path); await load(); loadAdmin(); } catch (err) { alert(t('Kustutamine ei õnnestunud.')); }
+        softDel(path);
       } else {
         const w = await whoIs(path).catch(() => null); if (!w) { alert(t('Autorit ei leitud.')); return; }
         modMenu(ad.parentNode, w);
@@ -12069,9 +12223,7 @@ if (!FIREBASE_CONFIG) {
     });
     const MODBTN = () => '<button type="button" data-h="1">' + t('vaigista 1 h') + '</button><button type="button" data-h="24">' + t('1 päev') + '</button><button type="button" data-h="168">' + t('7 päeva') + '</button><button type="button" data-k="1">' + t('keela') + '</button>';
     async function doBlock(b, uid, name) {
-      const keeld = b.hasAttribute('data-k');
-      if (!confirm(keeld ? t('Keelata {u} foorumis jäädavalt?', { u: name }) : t('Vaigistada {u}?', { u: name }))) return false;
-      await block(uid, name, keeld ? 'keeld' : 'vaigistus', +b.getAttribute('data-h'));
+      await blockNow(uid, name, b.hasAttribute('data-k'), +b.getAttribute('data-h'));
       return true;
     }
     function modMenu(where, w) {
@@ -12120,6 +12272,7 @@ if (!FIREBASE_CONFIG) {
           return itemCard(g.path, it, head, true, g.ids);
         }));
         tb.innerHTML = cards.length ? cards.join('') : '<p class="muted">' + t('Teateid pole.') + '</p>';
+        rehide();
         $('fo-adm-n').textContent = groups.size ? t('{n} teadet ootab', { n: groups.size }) : '';
         const ks = await getDocs(collection(db, 'foorumikeelud'));
         kb.innerHTML = ks.empty ? '<p class="muted">' + t('Kedagi pole vaigistatud ega keelatud.') + '</p>' : ks.docs.map((d) => {
@@ -12148,6 +12301,7 @@ if (!FIREBASE_CONFIG) {
       }));
       if (run !== F.scan) return;
       $('fo-auto').innerHTML = found.length ? cards.join('') : '<p class="muted">' + t('Keelatud sõnu ei leitud.') + '</p>';
+      rehide();
       $('fo-auto-n').textContent = found.length ? ' (' + found.length + ')' : '';
     }
     F.adm.addEventListener('click', async (e) => {
@@ -12162,12 +12316,8 @@ if (!FIREBASE_CONFIG) {
           if (await doBlock(b, row.getAttribute('data-uid'), row.getAttribute('data-name'))) { b.closest('.fo-rc-mod').innerHTML = '✓ ' + esc(row.getAttribute('data-name')) + ' ' + (b.hasAttribute('data-k') ? t('keelatud') : t('vaigistatud')); loadAdmin(); }
           return;
         }
-        if (a === 'delpost') { if (!confirm(t('Kustutada see jäädavalt?'))) return; await delPath(path).catch(() => {}); }
-        if (a === 'delpost' || a === 'ok') {
-          for (const id of ids) await deleteDoc(doc(db, 'foorumiteated', id));
-          if (a === 'delpost') await load();
-          await loadAdmin();
-        }
+        if (a === 'delpost') { softDel(path); return; }
+        if (a === 'ok') { for (const id of ids) await deleteDoc(doc(db, 'foorumiteated', id)); await loadAdmin(); }
       } catch (err) { alert(t('Ei õnnestunud.')); }
     });
 
