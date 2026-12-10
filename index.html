@@ -933,6 +933,7 @@ body{padding-bottom:80px}
 .fo-list{display:flex;flex-direction:column;gap:10px}
 .fo-post{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:4px 14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;transition:border-color .2s,box-shadow .2s}
 .fo-post:hover{border-color:var(--line2)}
+.fo-post:not(.is-open),.fo-post.is-open>.fo-ava,.fo-post.is-open>.fo-main>.fo-meta{cursor:pointer}
 .fo-post.is-open{border-color:color-mix(in srgb,var(--accent) 50%,var(--line));box-shadow:0 12px 28px -22px var(--accent)}
 .fo-ava{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font-weight:700;font-size:17px;line-height:1;color:var(--bright);background:hsl(var(--ah,230) 55% 50% / .3);border:1px solid hsl(var(--ah,230) 55% 55% / .55);flex:0 0 auto}
 .fo-ava.anon{background:var(--raised);border-color:var(--line2);color:var(--muted)}
@@ -12048,9 +12049,15 @@ if (!FIREBASE_CONFIG) {
       await setDoc(doc(db, 'foorumikeelud', uid), data);
     }
     F.list.addEventListener('click', async (e) => {
-      const o = e.target.closest('.fo-open, .fo-snip, .fo-count'); if (o) { openPost(o.closest('.fo-post')); return; }
       const fl = e.target.closest('.fo-flag'); if (fl) { flagForm(fl); return; }
-      const ad = e.target.closest('.fo-adm button'); if (!ad || !A.isAdmin) return;
+      const ad = e.target.closest('.fo-adm button');
+      if (!ad) {
+        // kogu kaart avab/sulgeb teema; avatud teema sisu (tekst, vastused, vormid) ei sulge
+        const art = e.target.closest('.fo-post'); if (!art || e.target.closest('.fo-body, a, input, textarea, select, label')) return;
+        const sel = getSelection(); if (sel && String(sel).length && !e.target.closest('.fo-open, .fo-count')) return;
+        openPost(art); return;
+      }
+      if (!A.isAdmin) return;
       const path = ad.getAttribute('data-p');
       if (ad.getAttribute('data-a') === 'del') {
         if (!confirm(t('Kustutada see jäädavalt?'))) return;
