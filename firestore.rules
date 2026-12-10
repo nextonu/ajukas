@@ -158,21 +158,23 @@ service cloud.firestore {
     }
 
     // Kohalolu ajalugu (graafik „Mis ajal lehel oldi”, näeb ainult admin): üks kirje päeva ja juhusliku
-    // brauseri-id kohta. Kirjes on päev (d), serveri kellaaeg (t) ja 5-minutiliste vahemike märgid:
+    // brauseri-id kohta. Kirjes on päev (d), serveri kellaaeg (t) ja minutite märgid (am, bm; vanad a, b = 5 min):
     // a = leht oli ekraanil, b = leht oli taustal. Midagi isiklikku ei salvestata. Lugeda ja vanu kirjeid
     // kustutada saab ainult admin (kustutab 14 päeva pärast, kui päevast on kokkuvõte tehtud).
     match /kohalugu/{id} {
       allow create, update: if id.matches('^[0-9]{8}_[0-9a-f]{19}$')
-        && request.resource.data.keys().hasOnly(['d', 'a', 'b', 't'])
+        && request.resource.data.keys().hasOnly(['d', 'a', 'b', 't', 'am', 'bm'])
         && request.resource.data.d == id.split('_')[0]
         && request.resource.data.t == request.time
         && (!('a' in request.resource.data) || (request.resource.data.a is map && request.resource.data.a.size() <= 288))
-        && (!('b' in request.resource.data) || (request.resource.data.b is map && request.resource.data.b.size() <= 288));
+        && (!('b' in request.resource.data) || (request.resource.data.b is map && request.resource.data.b.size() <= 288))
+        && (!('am' in request.resource.data) || (request.resource.data.am is map && request.resource.data.am.size() <= 1440))
+        && (!('bm' in request.resource.data) || (request.resource.data.bm is map && request.resource.data.bm.size() <= 1440));
       allow read, delete: if isAdmin();
     }
 
     // Kohalolu päevakokkuvõtted (teeb admini leht lõppenud päevadest; hoitakse alatiseks):
-    // {d, v, k} = iga 5 minuti kohta, mitu inimest vaatas ja mitu oli lehel kokku. Dokument „seis” = {kuni}.
+    // {d, m, v, k} = iga minuti kohta, mitu inimest vaatas ja mitu oli lehel kokku. Dokument „seis” = {kuni}.
     match /kohalugu_paev/{id} {
       allow read, write: if isAdmin();
     }

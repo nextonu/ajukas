@@ -467,10 +467,17 @@ ol{margin:0 0 12px;padding-left:1.4em}
 .lg-top{display:flex;align-items:center;justify-content:space-between;gap:6px 8px;flex-wrap:wrap}
 .lg-h{font-weight:600;color:var(--bright);font-size:14px}
 .lg-rng{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
-.lg-rng button,.lg-big{font:inherit;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--text);cursor:pointer}
+.lg-rng button{font:inherit;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--text);cursor:pointer}
+.lg-big{font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:6px;border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--bright);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.lg-big::before{content:"\2922";font-size:14px;line-height:1}
+.lg-big:hover{background:color-mix(in srgb,var(--accent) 28%,transparent)}
+.lg-ov .lg-big::before{content:"\2715";font-size:11px}
 .lg-rng button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .lg-nav{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:8px;min-height:26px}
 .lg-ctl{display:inline-flex;align-items:center;gap:4px}.lg-ctl[hidden]{display:none}
+.lg-tq{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);margin-left:auto}.lg-tq[hidden]{display:none}
+.lg-tq button{font:inherit;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--text);cursor:pointer}
+.lg-tq button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .lg-arw{font:inherit;font-size:16px;line-height:1;width:26px;height:26px;border-radius:6px;border:1px solid var(--line);background:none;color:var(--text);cursor:pointer;padding:0}
 .lg-arw:disabled{opacity:.3;cursor:default}
 #lg-date{font:inherit;font-size:12px;padding:3px 6px;border-radius:6px;border:1px solid var(--line);background:none;color:var(--text);max-width:132px}
@@ -1552,7 +1559,7 @@ sub{font-size:.72em;line-height:0}
     <div class="lgraf" id="lgraf">
       <div class="lg-top"><span class="lg-h">Mis ajal lehel oldi</span><button type="button" class="lg-big" id="lg-big">Suurelt</button></div>
       <div class="lg-rng" role="group" aria-label="Ajavahemik"><button type="button" data-m="h24" aria-pressed="true">24 h</button><button type="button" data-m="paev" aria-pressed="false">Päev</button><button type="button" data-m="nadal" aria-pressed="false">Nädal</button><button type="button" data-m="kuu" aria-pressed="false">Kuu</button><button type="button" data-m="aasta" aria-pressed="false">Aasta</button><button type="button" data-m="koik" aria-pressed="false">Kõik</button></div>
-      <div class="lg-nav"><span class="lg-ctl" id="lg-ctl" hidden><button type="button" class="lg-arw" id="lg-prev" aria-label="Eelmine">‹</button><input type="date" id="lg-date" aria-label="Vali kuupäev" min="2026-12-10"><button type="button" class="lg-arw" id="lg-next" aria-label="Järgmine">›</button></span><span class="lg-per" id="lg-per">Viimased 24 tundi</span></div>
+      <div class="lg-nav"><span class="lg-ctl" id="lg-ctl" hidden><button type="button" class="lg-arw" id="lg-prev" aria-label="Eelmine">‹</button><input type="date" id="lg-date" aria-label="Vali kuupäev" min="2026-12-10"><button type="button" class="lg-arw" id="lg-next" aria-label="Järgmine">›</button></span><span class="lg-per" id="lg-per">Viimased 24 tundi</span><span class="lg-tq" id="lg-tq" role="group" aria-label="Täpsus">Täpsus:<button type="button" data-q="1" aria-pressed="false">1 min</button><button type="button" data-q="5" aria-pressed="true">5 min</button><button type="button" data-q="15" aria-pressed="false">15 min</button></span></div>
       <div class="lg-wrap" id="lg-wrap"><svg id="lg-svg" role="img" aria-label="Graafik: mitu inimest oli korraga lehel"></svg><div class="lg-tip" id="lg-tip" hidden></div></div>
       <div class="lg-leg"><span><i style="background:var(--accent)"></i>vaatasid</span><span><i style="background:var(--muted)"></i>lehel kokku</span></div>
       <p class="muted lg-sum" id="lg-sum">Laen…</p>
@@ -10559,15 +10566,15 @@ if (!FIREBASE_CONFIG) {
   const lastBeat = { a: 0, b: 0 };
   const state = () => (document.visibilityState === 'visible' ? 'a' : 'b');
   const kid = (st) => PID.slice(0, 19) + st;
-  // ajalugu (graafik „Mis ajal lehel oldi”, näeb ainult admin): päeva kirjesse märgitakse 5-minutilised
-  // vahemikud, kus leht oli ekraanil (a) või taustal (b). Kirjes on ainult juhuslik id, kellaaeg ja need märgid.
+  // ajalugu (graafik „Mis ajal lehel oldi”, näeb ainult admin): päeva kirjesse märgitakse minutid (UTC 0–1439),
+  // kus leht oli ekraanil (am) või taustal (bm). Vanemates kirjetes (10.12.2026 hommik) on a/b = 5-minutilised vahemikud. Kirjes on ainult juhuslik id, kellaaeg ja need märgid.
   const histSent = new Set();
   const hist = (st) => {
-    const n = new Date(), d = n.toISOString().slice(0, 10).replace(/-/g, ''), sl = Math.floor((n.getUTCHours() * 60 + n.getUTCMinutes()) / 5);
-    const key = d + ':' + sl + st;
+    const n = new Date(), d = n.toISOString().slice(0, 10).replace(/-/g, ''), mi = n.getUTCHours() * 60 + n.getUTCMinutes();
+    const key = d + ':' + mi + st;
     if (histSent.has(key)) return;
     histSent.add(key);
-    setDoc(doc(db, 'kohalugu', d + '_' + PID.slice(0, 19)), { d, t: serverTimestamp(), [st]: { [sl]: true } }, { merge: true }).catch(() => {});
+    setDoc(doc(db, 'kohalugu', d + '_' + PID.slice(0, 19)), { d, t: serverTimestamp(), [st + 'm']: { [mi]: true } }, { merge: true }).catch(() => {});
   };
   const beat = (force) => {
     if (!PID || gone || !authKnown || meAdmin) return;
@@ -10629,11 +10636,11 @@ if (!FIREBASE_CONFIG) {
       const b = writeBatch(db); old.forEach((d) => b.delete(d.ref)); await b.commit();
     } catch (e) {}
   }
-  // admin: graafik „Mis ajal lehel oldi”. Iga 5 minuti kohta: mitu inimest oli korraga lehel (k) ja mitu neist vaatas (v).
-  // Lõppenud (UTC) päevadest teeb admini leht kokkuvõtte kohalugu_paev/{yyyymmdd} = {d, v:{slot:n}, k:{slot:n}}; neid hoitakse
+  // admin: graafik „Mis ajal lehel oldi”. Iga minuti kohta: mitu inimest oli korraga lehel (k) ja mitu neist vaatas (v).
+  // Lõppenud (UTC) päevadest teeb admini leht kokkuvõtte kohalugu_paev/{yyyymmdd} = {d, m:1, v:{minut:n}, k:{minut:n}}; neid hoitakse
   // alatiseks. Toorkirjed (kohalugu) kustutatakse 14 päeva pärast, kui see päev on juba kokku võetud.
-  const S5 = 3e5, PV = 864e5, ALGUS = new Date(2026, 11, 10).getTime();
-  const LG = { m: 'h24', ref: Date.now(), sum: new Map(), seen: new Set(), kuni: null, syncDay: '', raw: null, rawAt: 0, bk: [], tm: 0, seq: 0, ok: false };
+  const S1 = 6e4, S5 = 3e5, PV = 864e5, ALGUS = new Date(2026, 11, 10).getTime();
+  const LG = { m: 'h24', q: 5, ref: Date.now(), sum: new Map(), seen: new Set(), kuni: null, syncDay: '', raw: null, rawAt: 0, bk: [], tm: 0, seq: 0, ok: false };
   const dayKey = (ms) => new Date(ms).toISOString().slice(0, 10).replace(/-/g, '');
   const keyMs = (d) => Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8));
   const NADAL = ['P', 'E', 'T', 'K', 'N', 'R', 'L'];
@@ -10648,7 +10655,10 @@ if (!FIREBASE_CONFIG) {
     if (diff === 0) return 'täna'; if (diff === -1) return 'eile';
     return NADAL[new Date(ms).getDay()] + ' ' + kp(ms);
   };
-  const rowsOf = (snap) => { const r = []; snap.forEach((x) => { const v = x.data(); r.push({ p: x.id.split('_')[1], d: v.d, a: v.a || {}, b: v.b || {} }); }); return r; };
+  // 5-minutilised vahemikud (vanad kirjed) minutiteks + minutid
+  const exp5 = (o) => { const r = {}; for (const s in o || {}) for (let i = 0; i < 5; i++) r[s * 5 + i] = o[s]; return r; };
+  const mins = (o5, om) => Object.assign(exp5(o5), om || {});
+  const rowsOf = (snap) => { const r = []; snap.forEach((x) => { const v = x.data(); r.push({ p: x.id.split('_')[1], d: v.d, a: mins(v.a, v.am), b: mins(v.b, v.bm) }); }); return r; };
   const fromRaw = (rows) => {
     const days = new Map(), out = new Map();
     rows.forEach((r) => {
@@ -10672,7 +10682,7 @@ if (!FIREBASE_CONFIG) {
       const days = [...fromRaw(rowsOf(await getDocs(q)))];
       for (let i = 0; i < days.length || i === 0; i += 400) {
         const bt = writeBatch(db);
-        days.slice(i, i + 400).forEach(([d, x]) => { bt.set(doc(db, 'kohalugu_paev', d), { d, v: x.v, k: x.k }); LG.sum.set(d, x); LG.seen.add(d); });
+        days.slice(i, i + 400).forEach(([d, x]) => { bt.set(doc(db, 'kohalugu_paev', d), { d, m: 1, v: x.v, k: x.k }); LG.sum.set(d, x); LG.seen.add(d); });
         if (i + 400 >= days.length) bt.set(doc(db, 'kohalugu_paev', 'seis'), { kuni: yest });
         await bt.commit();
       }
@@ -10692,7 +10702,7 @@ if (!FIREBASE_CONFIG) {
     for (let t = keyMs(dayKey(a)); t <= keyMs(d1); t += PV) { const d = dayKey(t); if (d <= LG.kuni && !LG.seen.has(d)) need.push(d); }
     if (need.length) {
       const snap = await getDocs(query(collection(db, 'kohalugu_paev'), where('d', '>=', need[0]), where('d', '<=', need[need.length - 1])));
-      snap.forEach((x) => { const v = x.data(); if (v.d) LG.sum.set(v.d, { v: v.v || {}, k: v.k || {} }); });
+      snap.forEach((x) => { const v = x.data(); if (v.d) LG.sum.set(v.d, v.m ? { v: v.v || {}, k: v.k || {} } : { v: exp5(v.v), k: exp5(v.k) }); });
       need.forEach((d) => LG.seen.add(d));
     }
     if (d1 > LG.kuni && (!LG.raw || Date.now() - LG.rawAt > 12e4)) {
@@ -10701,7 +10711,7 @@ if (!FIREBASE_CONFIG) {
     }
   }
   function period() {
-    const nowC = Math.ceil(Date.now() / S5) * S5, r = new Date(LG.ref); r.setHours(0, 0, 0, 0);
+    const nowC = Math.ceil(Date.now() / S1) * S1, r = new Date(LG.ref); r.setHours(0, 0, 0, 0);
     let a, b, lbl;
     if (LG.m === 'h24') return { a: nowC - PV, b: nowC, lbl: 'Viimased 24 tundi' };
     if (LG.m === 'koik') return { a: ALGUS, b: Math.max(nowC, ALGUS + PV), lbl: 'Kõik alates ' + kp(ALGUS, true) };
@@ -10720,13 +10730,15 @@ if (!FIREBASE_CONFIG) {
     LG.ref = Math.min(Math.max(r.getTime(), ALGUS), Date.now());
   };
   const isoDay = (ms) => { const d = new Date(ms); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); };
+  // täpsust (1, 5 või 15 min) saab valida 24 h ja päeva vaates; pikemad vahemikud valivad tüki suuruse ise
+  const tqOn = () => LG.m === 'h24' || LG.m === 'paev';
   function navUpd() {
     const P = period(), on = LG.m !== 'h24' && LG.m !== 'koik';
-    $('lg-ctl').hidden = !on; $('lg-per').textContent = P.lbl;
+    $('lg-ctl').hidden = !on; $('lg-per').textContent = P.lbl; $('lg-tq').hidden = !tqOn();
     $('lg-prev').disabled = P.a <= ALGUS; $('lg-next').disabled = P.b > Date.now();
     $('lg-date').max = isoDay(Date.now()); $('lg-date').value = isoDay(LG.ref);
   }
-  const UNITS = [['5m', 3e5], ['15m', 9e5], ['1h', 36e5], ['3h', 108e5], ['6h', 216e5], ['d', PV], ['w', 7 * PV]];
+  const UNITS = [['1m', S1], ['5m', 3e5], ['15m', 9e5], ['1h', 36e5], ['3h', 108e5], ['6h', 216e5], ['d', PV], ['w', 7 * PV]];
   function histBuckets(a, end, u) {
     const st = [];
     if (u[0] === 'd' || u[0] === 'w') {
@@ -10738,17 +10750,20 @@ if (!FIREBASE_CONFIG) {
       for (; t < end; t += u[1]) st.push(t);
       st.push(t);
     }
-    const out = [];
+    // kõik minutid, kus keegi oli, aja järjekorras; siis iga tüki kohta suurim
+    const pts = [];
+    for (let base = keyMs(dayKey(a)); base < end; base += PV) {
+      const d = dayKey(base), cs = d <= LG.kuni ? LG.sum.get(d) : LG.raw && LG.raw.get(d);
+      if (!cs) continue;
+      for (const m in cs.k) { const t = base + m * S1; if (t >= a && t < end && cs.k[m]) pts.push({ t, k: cs.k[m], v: cs.v[m] || 0 }); }
+    }
+    pts.sort((x, y) => x.t - y.t);
+    const out = []; let j = 0;
     for (let i = 0; i + 1 < st.length; i++) {
       const s1 = Math.max(st[i], a), e1 = Math.min(st[i + 1], end); if (s1 >= e1) continue;
-      let best = { v: 0, k: 0, t: 0 }, dEnd = 0, base = 0, cs = null;
-      for (let t = Math.ceil(s1 / S5) * S5; t < e1; t += S5) {
-        if (t >= dEnd) { const d = dayKey(t); base = keyMs(d); dEnd = base + PV; cs = d <= LG.kuni ? LG.sum.get(d) : LG.raw && LG.raw.get(d); }
-        if (!cs) continue;
-        const sl = (t - base) / S5, k = cs.k[sl] || 0; if (!k) continue;
-        const v = cs.v[sl] || 0;
-        if (k > best.k || (k === best.k && v > best.v)) best = { v, k, t };
-      }
+      let best = { v: 0, k: 0, t: 0 };
+      while (j < pts.length && pts[j].t < s1) j++;
+      for (let q = j; q < pts.length && pts[q].t < e1; q++) { const p = pts[q]; if (p.k > best.k || (p.k === best.k && p.v > best.v)) best = p; }
       out.push({ t0: s1, t1: e1, v: best.v, k: best.k, t: best.t });
     }
     return out;
@@ -10775,9 +10790,9 @@ if (!FIREBASE_CONFIG) {
   function histDraw() {
     const wrap = $('lg-wrap'), svg = $('lg-svg'), W = wrap.clientWidth;
     if (!W || !LG.ok) return;
-    const P = period(), nowC = Math.ceil(Date.now() / S5) * S5, end = Math.min(P.b, nowC);
+    const P = period(), nowC = Math.ceil(Date.now() / S1) * S1, end = Math.min(P.b, nowC);
     const H = Math.round(svg.getBoundingClientRect().height) || 140, L = 26, R = 8, T = 8, Bm = 20, pw = W - L - R, ph = H - T - Bm;
-    const u = UNITS.find((x) => (P.b - P.a) / x[1] <= pw / 1.2) || UNITS[UNITS.length - 1];
+    const u = tqOn() ? UNITS.find((x) => x[1] === LG.q * S1) : UNITS.find((x) => x[1] >= 9e5 && (P.b - P.a) / x[1] <= pw / 1.2) || UNITS[UNITS.length - 1];
     const a0 = Math.max(P.a, ALGUS), bk = LG.bk = end > a0 ? histBuckets(a0, end, u) : [];
     const mx = Math.max(2, ...bk.map((x) => x.k)), st = mx <= 5 ? 1 : mx <= 10 ? 2 : mx <= 25 ? 5 : mx <= 50 ? 10 : 20, top = Math.ceil(mx / st) * st;
     const X = (t) => L + ((t - P.a) / (P.b - P.a)) * pw, Y = (v) => T + ph - (v * ph) / top;
@@ -10804,7 +10819,7 @@ if (!FIREBASE_CONFIG) {
     svg.appendChild(cross);
     const hit = el('rect', { x: L, y: 0, width: pw, height: H, fill: 'transparent' });
     svg.appendChild(hit);
-    const tip = $('lg-tip'), lyhike = u[1] <= S5;
+    const tip = $('lg-tip'), lyhike = u[1] <= S1;
     const hide = () => { cross.setAttribute('visibility', 'hidden'); tip.hidden = true; };
     const show = (ev) => {
       const r = svg.getBoundingClientRect(), px = ev.clientX - r.left, t = P.a + ((px - L) / pw) * (P.b - P.a);
@@ -10870,6 +10885,11 @@ if (!FIREBASE_CONFIG) {
         LG.m = btn.dataset.m;
         document.querySelectorAll('.lg-rng button').forEach((x) => x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'));
         histLoad();
+      }));
+      document.querySelectorAll('#lg-tq button').forEach((btn) => btn.addEventListener('click', () => {
+        LG.q = +btn.dataset.q;
+        document.querySelectorAll('#lg-tq button').forEach((x) => x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'));
+        histDraw();
       }));
       $('lg-prev').addEventListener('click', () => { shift(-1); histLoad(); });
       $('lg-next').addEventListener('click', () => { shift(1); histLoad(); });
