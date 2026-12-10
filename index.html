@@ -1699,10 +1699,11 @@ sub{font-size:.72em;line-height:0}
 <figure class="box tsitaat" id="tsitaat-m" hidden><p class="ts-h">Päeva tsitaat</p><blockquote></blockquote><figcaption></figcaption></figure>
 <div id="live-m"></div>
 <script>
-// „Praegu lehel” kast: arvutis igal lehel paremas alanurgas (saab väikeseks teha), telefonis avalehe kõige lõpus
+// „Praegu lehel” kast: arvutis avalehel päeva tsitaadi all, teistel lehtedel paremas alanurgas (saab väikeseks teha); telefonis avalehe kõige lõpus
 (function(){
   var mq = window.matchMedia('(max-width:860px)'), box = document.getElementById('live'), end = document.getElementById('live-m'), tg = document.getElementById('live-tg');
-  if (!box || !end || !tg) return;
+  var col = document.getElementById('tscol'), home = document.getElementById('v-home');
+  if (!box || !end || !tg || !col || !home) return;
   var KEY = 'ajukas-livedock', open;
   try { open = localStorage.getItem(KEY); } catch (e) {}
   open = open === null || open === undefined ? window.innerWidth >= 1700 : open === '1';
@@ -1715,9 +1716,16 @@ sub{font-size:.72em;line-height:0}
   tg.addEventListener('click', function(e){ e.stopPropagation(); setOpen(!open, true); });
   box.addEventListener('click', function(){ if (box.classList.contains('min')) setOpen(true, true); });
   function place(){
-    if (mq.matches) { end.appendChild(box); box.classList.remove('dock', 'min'); }
-    else { document.body.appendChild(box); box.classList.add('dock'); setOpen(open, false); }
+    if (mq.matches || !home.hidden) {
+      var to = mq.matches ? end : col;
+      if (box.parentNode !== to) to.appendChild(box);
+      if (box.classList.contains('dock')) { box.classList.remove('dock', 'min'); window.dispatchEvent(new Event('resize')); }
+    } else {
+      if (box.parentNode !== document.body) document.body.appendChild(box);
+      box.classList.add('dock'); setOpen(open, false);
+    }
   }
+  if (window.MutationObserver) new MutationObserver(place).observe(home, { attributes: true, attributeFilter: ['hidden'] });
   place(); if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
 })();
 </script>
