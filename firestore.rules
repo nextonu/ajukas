@@ -66,13 +66,22 @@ service cloud.firestore {
 
     // ===== FOORUM =====
     function userName() { return request.auth.token.email.split('@')[0]; }
-    // keelatud sõnad (terve sõna, suurtähed ei loe); sama nimekiri on ka lehe koodis
-    function clean(t) { return !t.lower().matches('(?s).*\\b(motherfuckers|motherfucker|debiilikud|pederastid|assholes|bastards|bullshit|debiilik|dickhead|idioodid|kurrradi|pederast|persesse|retarded|asshole|bastard|bitches|faggots|fuckers|fucking|hooraks|keppima|kuradid|kurradi|litsiks|munniga|munnist|neegrid|niggers|nussima|persest|pussies|retards|sitapea|situpea|värdjad|värdjas|faggot|fucked|fucker|fuckin|hoorad|idioot|keppis|kuradi|kurrat|litsid|munnid|neeger|neegri|niggas|nigger|nussib|nussis|pasane|persed|perses|perset|persse|retard|shitty|sitane|sitase|sitast|tussid|türaga|türale|türast|värdja|wanker|whores|bitch|cocks|cunts|dicks|dildo|fucks|hoora|kepib|kurat|litsi|munni|nigga|peded|perse|pussy|shits|sitta|sluts|tussi|tussu|türad|whore|cock|cunt|dick|fags|fuck|hoor|lits|munn|pasa|pask|pede|pers|porn|shit|sita|sitt|situ|slut|stfu|tuss|twat|türa|fag|fck|fuk)\\b.*') && !t.lower().matches('(?s).*(f+u+c+k+|s+h+i+t+|b+i+t+c+h+|c+u+n+t+|n+i+g+g+|w+h+o+r+e+|f+a+g+g+o+t+|p+u+s+s+y+|a+s+s+h+o+l+e+|d+i+c+k+h+e+a+d+|m+o+t+h+e+r+f+).*'); }
+    // keelatud sõnad (sama nimekiri on lehe koodis, badWord). Kontrollitakse teksti nii, nagu see on, ja teisendatult:
+    // numbrid tähtedeks (1 → i, 0 → o …), märgid sõna seest ära (_pu-ts_), üksikutest tähtedest rida kokku (t ü r a).
+    // Tähed võivad korduda (türaaa), suur- ja väiketähed on samad, inglise tüved ja pornolehed ka sõna sees.
+    function fNorm(t) { return t.lower().replace('[\\x{200b}-\\x{200f}\\x{2060}\\x{feff}\\x{ad}]', '').replace('0', 'o').replace('1', 'i').replace('3', 'e').replace('4', 'a').replace('5', 's').replace('7', 't').replace('@', 'a').replace('[$]', 's').replace('!', 'i'); }
+    function fHas(t) { return t.matches('(?si)(.*[^\\pL\\pN])?(m+o+t+h+e+r+f+u+c+k+e+r+s+|m+o+t+h+e+r+f+u+c+k+e+r+|p+e+r+s+e+v+e+s+t+i+d+|d+e+b+i+i+l+i+k+u+d+|p+e+d+e+r+a+s+t+i+d+|s+u+k+a+\\-+b+l+y+a+t+|p+e+e+n+i+s+e+i+d+|p+e+r+s+e+v+e+s+t+|i+d+i+o+o+d+i+k+s+|a+s+s+h+o+l+e+s+|b+a+s+t+a+r+d+s+|b+u+l+l+s+h+i+t+|d+e+b+i+i+l+i+k+|d+i+c+k+h+e+a+d+|i+d+i+o+o+d+i+d+|k+u+r+r+r+a+d+i+|p+e+d+e+r+a+s+t+|p+e+r+s+e+s+s+e+|r+e+t+a+r+d+e+d+|p+e+n+i+s+e+s+t+|t+ü+r+a+d+e+l+e+|m+u+n+n+i+k+a+s+|l+i+t+s+a+k+a+s+|t+u+s+s+a+k+a+s+|p+e+r+s+e+a+u+k+|d+e+b+i+i+l+n+e+|b+o+l+l+o+c+k+s+|a+r+s+e+h+o+l+e+|b+i+t+c+h+a+s+s+|a+s+s+h+o+l+e+|b+a+s+t+a+r+d+|b+i+t+c+h+e+s+|f+a+g+g+o+t+s+|f+u+c+k+e+r+s+|f+u+c+k+i+n+g+|h+o+o+r+a+k+s+|k+e+p+p+i+m+a+|k+u+r+a+d+i+d+|k+u+r+r+a+d+i+|l+i+t+s+i+k+s+|m+u+n+n+i+g+a+|m+u+n+n+i+s+t+|n+e+e+g+r+i+d+|n+i+g+g+e+r+s+|n+u+s+s+i+m+a+|p+e+r+s+e+s+t+|p+u+s+s+i+e+s+|r+e+t+a+r+d+s+|s+i+t+a+p+e+a+|s+i+t+u+p+e+a+|v+ä+r+d+j+a+d+|v+ä+r+d+j+a+s+|p+u+t+s+i+g+a+|p+e+e+n+i+s+e+|p+e+e+n+i+s+t+|t+ü+r+a+s+s+e+|m+u+n+n+i+l+e+|m+u+n+n+i+k+s+|m+u+n+n+p+e+a+|p+e+d+e+k+a+s+|p+e+d+e+k+a+d+|p+a+s+a+p+e+a+|j+o+b+u+k+a+s+|p+i+z+d+e+t+s+|j+o+b+a+n+õ+i+|p+i+d+a+r+a+s+|p+i+d+o+r+a+s+|t+i+t+t+i+e+s+|w+a+n+k+i+n+g+|d+u+m+b+a+s+s+|j+a+c+k+a+s+s+|f+a+g+g+o+t+|f+u+c+k+e+d+|f+u+c+k+e+r+|f+u+c+k+i+n+|h+o+o+r+a+d+|i+d+i+o+o+t+|k+e+p+p+i+s+|k+u+r+a+d+i+|k+u+r+r+a+t+|l+i+t+s+i+d+|m+u+n+n+i+d+|n+e+e+g+e+r+|n+e+e+g+r+i+|n+i+g+g+a+s+|n+i+g+g+e+r+|n+u+s+s+i+b+|n+u+s+s+i+s+|p+a+s+a+n+e+|p+e+r+s+e+d+|p+e+r+s+e+s+|p+e+r+s+e+t+|p+e+r+s+s+e+|r+e+t+a+r+d+|s+h+i+t+t+y+|s+i+t+a+n+e+|s+i+t+a+s+e+|s+i+t+a+s+t+|t+u+s+s+i+d+|t+ü+r+a+g+a+|t+ü+r+a+l+e+|t+ü+r+a+s+t+|v+ä+r+d+j+a+|w+a+n+k+e+r+|w+h+o+r+e+s+|p+u+t+s+i+d+|p+u+t+s+i+s+|n+o+k+u+g+a+|p+e+e+n+i+s+|p+e+n+i+s+e+|t+ü+r+a+n+i+|t+y+r+a+g+a+|p+e+d+e+k+a+|t+u+s+s+u+d+|t+õ+b+r+a+s+|d+e+b+i+i+l+|p+i+z+d+e+c+|n+a+h+h+u+i+|g+a+n+d+o+n+|b+i+t+c+h+|c+o+c+k+s+|c+u+n+t+s+|d+i+c+k+s+|d+i+l+d+o+|f+u+c+k+s+|h+o+o+r+a+|k+e+p+i+b+|k+u+r+a+t+|l+i+t+s+i+|m+u+n+n+i+|n+i+g+g+a+|p+e+d+e+d+|p+e+r+s+e+|p+u+s+s+y+|s+h+i+t+s+|s+i+t+t+a+|s+l+u+t+s+|t+u+s+s+i+|t+u+s+s+u+|t+ü+r+a+d+|w+h+o+r+e+|p+u+t+s+i+|p+u+t+s+u+|n+o+k+u+t+|n+o+k+u+d+|p+e+n+i+s+|t+ü+r+a+s+|t+ü+r+a+t+|m+u+n+n+e+|p+e+d+e+t+|r+a+i+s+k+|r+a+i+b+e+|j+o+b+u+d+|n+u+s+s+i+|k+e+p+p+i+|b+l+y+a+t+|b+l+j+a+t+|b+l+y+a+d+|b+l+j+a+d+|p+i+z+d+a+|n+a+h+u+i+|n+a+h+u+j+|j+e+b+a+t+|m+u+d+a+k+|p+i+d+o+r+|p+i+d+a+r+|v+i+t+t+u+|b+o+o+b+s+|h+o+r+n+y+|n+u+d+e+s+|c+o+c+k+|c+u+n+t+|d+i+c+k+|f+a+g+s+|f+u+c+k+|h+o+o+r+|l+i+t+s+|m+u+n+n+|p+a+s+a+|p+a+s+k+|p+e+d+e+|p+e+r+s+|p+o+r+n+|s+h+i+t+|s+i+t+a+|s+i+t+t+|s+i+t+u+|s+l+u+t+|s+t+f+u+|t+u+s+s+|t+w+a+t+|t+ü+r+a+|p+u+t+s+|n+o+k+u+|t+y+r+a+|j+o+b+u+|t+i+t+s+|m+i+l+f+|w+a+n+k+|a+r+s+e+|f+a+g+|f+c+k+|f+u+k+|h+u+j+|h+u+y+|x+u+j+|x+u+i+|c+u+m+|k+y+s+|x+x+x+)([^\\pL\\pN].*)?') || t.matches('(?si).*(f+u+c+k+|s+h+i+t+|b+i+t+c+h+|c+u+n+t+|n+i+g+g+|w+h+o+r+e+|f+a+g+g+o+t+|p+u+s+s+y+|a+s+s+h+o+l+e+|d+i+c+k+h+e+a+d+|m+o+t+h+e+r+f+|p+o+r+n+|h+e+n+t+a+i+|x+v+i+d+e+o+|x+n+x+x+|x+h+a+m+s+t+e+r+|o+n+l+y+f+a+n+s+|r+e+d+t+u+b+e+|b+r+a+z+z+e+r+s+|c+h+a+t+u+r+b+a+t+e+|r+u+l+e+3+4+|y+o+u+j+i+z+z+|s+p+a+n+k+b+a+n+g+).*'); }
+    function clean(t) {
+      let n = fNorm(t);
+      let j = n.replace('[._*~+|/\'"`^-]+', '');
+      return !fHas(t) && !fHas(n) && !fHas(j) && !t.matches('(?si).*(бля|сука|суки|пизд|хуй|хуя|хуе|нахуй|ебат|ебан|ёбан|мудак|пидор|пидар|гандон|шлюх).*')
+        && !(n.matches('(?s)(.*[^\\pL\\pN])?\\pL([ ._*~+|/-]+\\pL){2,}([^\\pL\\pN].*)?') && n.replace('[^\\pL]+', '').matches('(?si).*(t+ü+r+a+|p+u+t+s+|n+o+k+u+|m+u+n+n+|t+u+s+s+|p+e+r+s+e+|k+u+r+a+t+|p+e+e+n+i+s+|p+e+n+i+s+|p+a+s+k+|s+i+t+t+|h+o+o+r+|f+u+c+k+|s+h+i+t+|p+o+r+n+|b+i+t+c+h+|c+u+n+t+|n+i+g+g+|x+x+x+).*'));
+    }
     function notBlocked() {
       let k = /databases/$(database)/documents/foorumikeelud/$(request.auth.uid);
       return !exists(k) || (get(k).data.tyyp == 'vaigistus' && get(k).data.kuni < request.time);
     }
-    // postitus peab olema samas partiis, kus uuendatakse foorumikasutajad/{uid}.viimane (see lubab uut kirjet alles 20 s pärast)
+    // postitus peab olema samas partiis, kus uuendatakse foorumikasutajad/{uid}.viimane (see lubab uut kirjet alles 2 s pärast)
     function rateOk() {
       return getAfter(/databases/$(database)/documents/foorumikasutajad/$(request.auth.uid)).data.viimane == request.time;
     }
@@ -125,7 +134,7 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['viimane']) && request.resource.data.viimane == request.time;
       allow update: if request.auth != null && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['viimane']) && request.resource.data.viimane == request.time
-        && resource.data.viimane < request.time - duration.value(20, 's');
+        && resource.data.viimane < request.time - duration.value(2, 's');
     }
     match /foorumikeelud/{uid} {
       allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);

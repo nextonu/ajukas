@@ -8,6 +8,7 @@ Teavitaja konto saab firestore.rules järgi ainult soovitusi lugeda ja märkida 
 """
 import datetime as dt
 import json
+import re
 import os
 import sys
 import urllib.error
@@ -107,6 +108,21 @@ def main():
 FOORUM = 'https://nextonu.github.io/ajukas/#foorum'
 
 
+def teatatud(tee, token):
+    """Teatatud postituse sisu Discordi jaoks: teema pealkiri ja tekst (foorum on avalik, autorit siin ei näidata)."""
+    if not re.fullmatch(r'foorum/[A-Za-z0-9]+(/vastused/[A-Za-z0-9]+)?', tee or ''):
+        return '-'
+    try:
+        d = req(f'{DOCS}/{tee}', token=token).get('fields', {})
+        osad = tee.split('/')
+        if len(osad) > 2:
+            p = req(f'{DOCS}/foorum/{osad[1]}', token=token).get('fields', {})
+            return 'Vastus teemas „' + val(p, 'pealkiri')[:150] + '”:\n> ' + val(d, 'tekst')[:1200].replace('\n', '\n> ')
+        return 'Teema „' + val(d, 'pealkiri')[:150] + '”:\n> ' + val(d, 'tekst')[:1200].replace('\n', '\n> ')
+    except urllib.error.HTTPError as e:
+        return 'Postitust ei leitud (' + str(e.code) + '), võib-olla juba kustutatud.'
+
+
 def foorum(hook, token, since):
     """Foorumi uued küsimused ja teated Discordi (et rikkumised jõuaksid kohe lehe tegijani)."""
     for col, kind in (('foorum', 'post'), ('foorumiteated', 'teade')):
@@ -128,10 +144,11 @@ def foorum(hook, token, since):
             if sent < MAX_MESSAGES:
                 if kind == 'post':
                     autor = 'Anonüümne' if val(f, 'anon', False) is True else val(f, 'kasutaja')
-                    embed = {'title': 'Foorumis uus küsimus: ' + val(f, 'pealkiri')[:200], 'url': FOORUM, 'description': val(f, 'tekst')[:1500],
+                    embed = {'title': 'Foorumis uus teema: ' + val(f, 'pealkiri')[:200], 'url': FOORUM, 'description': val(f, 'tekst')[:1500],
                              'color': 0x6CB6FF, 'fields': [{'name': 'Teema', 'value': val(f, 'teema') or '-', 'inline': True}, {'name': 'Autor', 'value': autor or '-', 'inline': True}]}
                 else:
-                    embed = {'title': '⚑ Teade foorumis', 'url': FOORUM, 'description': val(f, 'pohjus')[:1500] or '-', 'color': 0xF48771,
+                    embed = {'title': '⚑ Teade foorumis: ' + (val(f, 'pohjus')[:200] or '-'), 'url': FOORUM, 'color': 0xF48771,
+                             'description': teatatud(val(f, 'tee'), token)[:1500],
                              'fields': [{'name': 'Kus', 'value': val(f, 'tee')[:200], 'inline': False}]}
                 discord(hook, {'username': 'Ajukas', 'embeds': [embed]})
                 sent += 1

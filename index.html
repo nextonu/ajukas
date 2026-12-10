@@ -899,43 +899,123 @@ body{padding-bottom:80px}
 @media (prefers-reduced-motion:reduce){#zap,#zap img{animation:none}#zap .zap-flash{display:none}}
 .fo-rules summary{cursor:pointer;color:var(--text)}
 .fo-rules ul{margin:8px 0 0;padding-left:20px}
-.fo-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
-.fo-bar .btn{font-size:14px;padding:8px 16px}
-.fo-bar select{width:auto;min-width:200px;max-width:100%}
-.fo-new{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
-.fo-new label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
-.fo-new input:not([type=checkbox]),.fo-new textarea,.fo-rform textarea{font:inherit;font-size:15px;background:var(--bg);color:var(--bright);border:1px solid var(--line2);border-radius:4px;padding:8px 10px}
-.fo-anonl{display:inline-flex!important;flex-direction:row!important;align-items:center;justify-content:flex-start;gap:8px!important;width:fit-content;cursor:pointer;color:var(--text)!important}
-.fo-anonl input{width:18px!important;height:18px;min-width:0;margin:0;flex:0 0 auto;accent-color:var(--accent);cursor:pointer}
-.fo-list{display:flex;flex-direction:column;gap:8px}
-.fo-post{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;transition:border-color .3s}
-.fo-post.fo-hl{border-color:var(--warn)}
+.fo-rules li{margin:3px 0}
+.fo-hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin:0 0 12px}
+.fo-hero .pagetitle{margin-bottom:6px}
+.fo-hero .lead{margin:0}
+.fo-newbtn{font-size:15px!important;font-weight:600;padding:10px 20px!important;border-radius:999px!important;box-shadow:0 10px 24px -14px var(--accent);white-space:nowrap}
+.fo-newbtn[aria-expanded=true]{background:var(--raised);color:var(--text);box-shadow:none;outline:1px solid var(--line2)}
+.fo-loginnote{font-size:14px;color:var(--muted);margin:0 0 12px}
+.fo-bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;margin:16px 0 12px}
+.fo-chips{display:flex;flex-wrap:wrap;gap:6px}
+.fo-chips button{font:inherit;font-size:13.5px;line-height:1.3;padding:5px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);color:var(--text);cursor:pointer;transition:border-color .15s,background .15s}
+.fo-chips button[style]{border-color:hsl(var(--tc) 50% / .5)}
+.fo-chips button:hover{border-color:var(--bright)}
+.fo-chips button span{color:var(--muted);font-size:12px;margin-left:2px}
+.fo-chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.fo-chips button[aria-pressed=true] span{color:inherit;opacity:.8}
+.fo-search input{font:inherit;font-size:14px;width:230px;max-width:100%;box-sizing:border-box;background:var(--panel);color:var(--bright);border:1px solid var(--line2);border-radius:999px;padding:7px 14px}
+.fo-search input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.fo-new{display:flex;flex-direction:column;gap:12px;margin:0 0 16px;background:var(--panel);border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:12px;padding:16px 18px}
+.fo-new h3{margin:0;font-size:17px;color:var(--bright)}
+.fo-grid{display:grid;grid-template-columns:190px minmax(0,1fr);gap:12px}
+.fo-new label{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.fo-new select{width:100%}
+.fo-new input:not([type=checkbox]),.fo-new textarea,.fo-rform textarea,.fo-whyx{font:inherit;font-size:15px;font-weight:400;background:var(--bg);color:var(--bright);border:1px solid var(--line2);border-radius:8px;padding:9px 12px;box-sizing:border-box;width:100%}
+.fo-new textarea,.fo-rform textarea{resize:vertical;min-height:80px;line-height:1.5}
+.fo-new input:focus,.fo-new textarea:focus,.fo-rform textarea:focus,.fo-whyx:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.fo-formfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px 10px}
+.fo-formfoot .fo-anonl{margin-right:auto}
+.fo-formfoot .btn{border-radius:999px;padding:7px 16px}
+.fo-cnt{font-size:12px;color:var(--muted);font-family:var(--mono)}
+.fo-anonl{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:8px!important;width:fit-content;cursor:pointer;font-size:13.5px!important;font-weight:400!important;color:var(--text)!important}
+.fo-anonl input{width:17px!important;height:17px;min-width:0;margin:0;flex:0 0 auto;accent-color:var(--accent);cursor:pointer}
+.fo-list{display:flex;flex-direction:column;gap:10px}
+.fo-post{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:4px 14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;transition:border-color .2s,box-shadow .2s}
+.fo-post:hover{border-color:var(--line2)}
+.fo-post.is-open{border-color:color-mix(in srgb,var(--accent) 50%,var(--line));box-shadow:0 12px 28px -22px var(--accent)}
+.fo-ava{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font-weight:700;font-size:17px;line-height:1;color:var(--bright);background:hsl(var(--ah,230) 55% 50% / .3);border:1px solid hsl(var(--ah,230) 55% 55% / .55);flex:0 0 auto}
+.fo-ava.anon{background:var(--raised);border-color:var(--line2);color:var(--muted)}
+.fo-ava.sm{width:30px;height:30px;font-size:13px}
+.fo-main{min-width:0}
 .fo-meta{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
-.fo-meta b{color:var(--text)}
+.fo-name{color:var(--text);font-weight:600;background:none;padding:0}
 .fo-anon{font-style:italic}
-.fo-teema{font-family:var(--mono);font-size:11.5px;color:var(--bright);border:1px solid var(--line2);border-radius:3px;padding:0 6px;margin-right:4px}
-.fo-title{margin:6px 0 2px;font-size:17px}
-.fo-open{all:unset;cursor:pointer;color:var(--bright);font-weight:700}
-.fo-open:hover,.fo-open:focus-visible{text-decoration:underline}
-.fo-text{white-space:pre-wrap;margin:8px 0;color:var(--text);overflow-wrap:anywhere}
-.fo-foot{font-size:12.5px;color:var(--muted);font-family:var(--mono)}
-.fo-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 8px}
-.fo-acts button,.fo-adm button{font:inherit;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);background:var(--raised);color:var(--muted);cursor:pointer}
+.fo-dot{opacity:.6}
+.fo-chip{font-size:12px;font-weight:600;line-height:1.5;color:var(--bright);background:hsl(var(--tc) 50% / .18);border:1px solid hsl(var(--tc) 50% / .45);border-radius:999px;padding:0 9px;margin-right:2px}
+.fo-title{margin:5px 0 2px;font-size:17.5px;line-height:1.35}
+.fo-open{all:unset;cursor:pointer;color:var(--bright);font-weight:700;overflow-wrap:anywhere}
+.fo-open:hover{text-decoration:underline;text-underline-offset:3px}
+.fo-open:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+.fo-snip{margin:2px 0 0;font-size:14.5px;line-height:1.5;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;cursor:pointer}
+.fo-post.is-open .fo-snip{display:none}
+.fo-count{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:13px;color:var(--muted);background:var(--raised);border:1px solid var(--line);border-radius:999px;padding:4px 11px;cursor:pointer;min-width:52px;justify-content:center}
+.fo-count:hover{color:var(--bright);border-color:var(--line2)}
+.fo-count svg{width:15px;height:15px}
+.fo-body{margin-top:4px}
+.fo-text{white-space:pre-wrap;margin:10px 0 6px;font-size:15.5px;line-height:1.6;color:var(--text);overflow-wrap:anywhere}
+.fo-a{color:var(--bright);text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.fo-a::after{content:" ↗";font-size:.85em;color:var(--muted)}
+.fo-url{font-family:var(--mono);font-size:.88em;color:var(--muted);background:var(--raised);border:1px dashed var(--line2);border-radius:4px;padding:0 5px;cursor:help}
+.fo-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.fo-acts button,.fo-adm button,.fo-rc-acts button{font:inherit;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line2);background:var(--raised);color:var(--muted);cursor:pointer}
 .fo-flag:hover{color:var(--err);border-color:var(--err)}
 .fo-adm{display:inline-flex;flex-wrap:wrap;gap:4px}
 .fo-adm button{border-color:var(--warn);color:var(--warn)}
 .fo-mod{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12.5px}
-.fo-mod button{font:inherit;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--err);background:none;color:var(--err);cursor:pointer}
-.fo-replies{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
-.fo-reply{border-left:2px solid var(--line2);padding:4px 0 2px 12px;margin:8px 0}
-.fo-rform{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-.fo-rform .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.fo-rform .fo-anonl{font-size:13px;color:var(--muted);display:flex}
-.fo-adminbox{margin-bottom:14px;border-color:var(--warn)}
-.fo-adminbox h3{margin:0 0 6px;font-size:15px}
-.fo-adminbox h3+div{margin-bottom:12px}
+.fo-mod button,.fo-rc-mod button{font:inherit;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--err);background:none;color:var(--err);cursor:pointer}
+.fo-replies{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.fo-rh{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--muted)}
+.fo-reply{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;margin:0 0 10px;border-radius:12px}
+.fo-rmain{min-width:0;background:var(--raised);border:1px solid var(--line);border-radius:4px 12px 12px 12px;padding:8px 12px}
+.fo-rmain .fo-text{margin:4px 0 2px;font-size:15px}
+.fo-rmain .fo-acts{margin:4px 0 0}
+.fo-hidden{margin:2px 0;font-style:italic;color:var(--muted);font-size:14px}
+.fo-rform{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.fo-isbad>.fo-main,.fo-reply.fo-isbad .fo-rmain{outline:1px dashed var(--err);outline-offset:4px;border-radius:6px}
+.fo-flagged{font-size:11.5px;font-weight:700;line-height:1.5;color:var(--err);border:1px solid var(--err);border-radius:999px;padding:0 8px;white-space:nowrap}
+.fo-hl{animation:fohl 2.8s ease}
+@keyframes fohl{0%,45%{box-shadow:0 0 0 3px var(--warn)}100%{box-shadow:0 0 0 0 transparent}}
+.fo-flagf{display:flex;flex-direction:column;gap:8px;margin:4px 0 8px;padding:10px 12px;background:var(--bg);border:1px solid var(--line2);border-radius:10px;font-size:14px}
+.fo-flagf p{margin:0}.fo-ff-h{font-weight:600;color:var(--bright)}
+.fo-why{display:flex;flex-wrap:wrap;gap:6px}
+.fo-why label{display:inline-flex;align-items:center;font-size:13px;border:1px solid var(--line2);border-radius:999px;padding:3px 11px;cursor:pointer;color:var(--text)}
+.fo-why input{position:absolute;opacity:0;pointer-events:none}
+.fo-why label:has(input:checked){background:var(--err);border-color:var(--err);color:#111;font-weight:600}
+.fo-why label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.fo-whyx{font-size:14px!important;padding:7px 10px!important}
+.fo-empty{text-align:center;padding:34px 12px;color:var(--muted);border:1px dashed var(--line2);border-radius:12px}
+.fo-empty p{margin:0}
+.fo-adminbox{margin:0 0 16px;background:var(--panel);border:1px solid var(--warn);border-radius:12px;padding:14px 16px}
+.fo-adm-h{display:flex;align-items:center;gap:10px}
+.fo-adm-h h3{margin:0;font-size:16px;color:var(--bright)}
+.fo-adm-n{font-size:12.5px;font-weight:700;color:#111;background:var(--warn);border-radius:999px;padding:0 9px}
+.fo-adm-n:empty{display:none}
+.fo-adminbox h4{margin:16px 0 8px;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.fo-rcard{margin:0 0 8px;padding:10px 12px;background:var(--bg);border:1px solid var(--line2);border-radius:10px}
+.fo-rc-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;color:var(--muted)}
+.fo-badge{font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px}
+.fo-badge.rep{color:#111;background:var(--warn)}
+.fo-badge.auto{color:#111;background:var(--err)}
+.fo-rc-why{color:var(--bright);font-weight:600}
+.fo-rc-ctx{margin:6px 0;font-size:13px;color:var(--muted)}
+.fo-rc-ctx b{color:var(--text);background:none;padding:0}
+.fo-rc-q{margin:0 0 8px;padding:8px 12px;max-height:220px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px;line-height:1.5;color:var(--text);background:var(--panel);border-left:3px solid var(--warn);border-radius:0 8px 8px 0}
+.fo-rc-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.fo-rc-acts button[data-a=go]{color:var(--text)}
+.fo-rc-acts .danger{border-color:var(--err);color:var(--err)}
+.fo-rc-mod{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12.5px;color:var(--muted);margin:0 4px}
 .fo-rep{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:13px;padding:6px 0;border-bottom:1px solid var(--line)}
-.fo-rep code{font-size:11px;color:var(--muted)}
+@media (max-width:600px){
+  .fo-grid{grid-template-columns:1fr}
+  .fo-post{grid-template-columns:32px minmax(0,1fr);padding:12px;gap:4px 10px}
+  .fo-post .fo-ava{width:32px;height:32px;font-size:14px}
+  .fo-count{grid-column:2;justify-self:start;margin-top:4px}
+  .fo-search,.fo-search input{width:100%}
+  .fo-reply{grid-template-columns:26px minmax(0,1fr);gap:8px}
+  .fo-ava.sm{width:26px;height:26px;font-size:12px}
+  .fo-new{padding:14px}
+}
 /* tööriistad: proovitöö, ajajoone mäng, nimetamise treener, kuulamistest, spikker */
 .tmodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:6px 0 22px}
 .tmode-btn{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:3px;align-items:center;text-align:left;font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer}
@@ -4964,11 +5044,11 @@ H — C — C — C — H
   <div class="tmodes" role="group" aria-label="Testi tüüp"><button type="button" class="tmode-btn" data-m="ylesanded" aria-pressed="true"><span class="ti" aria-hidden="true">✎</span><span class="tt">Ülesanded</span><span class="td">Õpiku ülesanded (lk 143–159) ja tunnikontrolli moodi ülesanded. Lahenda ise, siis ava lahendus.</span></button><button type="button" class="tmode-btn" data-m="kys" aria-pressed="false"><span class="ti" aria-hidden="true">?</span><span class="tt">Küsimused</span><span class="td">Mõtle vastus läbi, ava see ja märgi, kas teadsid.</span></button><button type="button" class="tmode-btn" data-m="proov" aria-pressed="false"><span class="ti" aria-hidden="true">⏱</span><span class="tt">Proovitöö</span><span class="td">10 juhuslikku küsimust ja taimer. Lõpus hindad ennast ise.</span></button></div>
   <div class="ttopic" data-quiz="mata3" data-order="Logaritm|Eksponentvõrrand|Logaritmvõrrand|Võrratus" role="group" aria-label="Teema"></div>
   <div class="tmode" data-m="ylesanded"><h3>Ülesanded</h3>
-  <div class="sg-type yl-set" role="group" aria-label="Millised ülesanded"><span>Ülesanded:</span><button type="button" data-v="pohi" aria-pressed="true">Ainult vajalik <span class="yl-n"></span></button><button type="button" data-v="koik" aria-pressed="false">Koos lisaga <span class="yl-n"></span></button></div><p class="sol-hint yl-hint">Ainult vajalik: õpetaja kordamislehe ülesanded (seal on kõik võtted olemas) ja logaritmi omadused. Lisa: õpiku ja tunni harjutused samade võtete peale, II taseme ülesanded ja graafikud.</p><div class="sg-type sol-mode" role="group" aria-label="Lahenduste pikkus"><span>Lahendused:</span><button type="button" data-v="pikk" aria-pressed="true">Pikalt, iga samm</button><button type="button" data-v="lyh" aria-pressed="false">Lühidalt</button></div><p class="sol-hint">Klõpsa lahenduse kastil, siis avaneb see suurelt ekraani keskel. Sulgemiseks klõpsa uuesti või vajuta Esc.</p>
+  <div class="sg-type yl-set" role="group" aria-label="Millised ülesanded"><span>Ülesanded:</span><button type="button" data-v="pohi" aria-pressed="true">Ainult vajalik <span class="yl-n"></span></button><button type="button" data-v="koik" aria-pressed="false">Koos lisaga <span class="yl-n"></span></button></div><p class="sol-hint yl-hint">Ainult vajalik: õpetaja kordamislehe ülesanded (seal on kõik võtted olemas), graafikute joonestamine (õpetaja paneb selle töösse) ja logaritmi omadused. Lisa: õpiku ja tunni harjutused samade võtete peale, II taseme ülesanded ja graafiline lahendamine.</p><div class="sg-type sol-mode" role="group" aria-label="Lahenduste pikkus"><span>Lahendused:</span><button type="button" data-v="pikk" aria-pressed="true">Pikalt, iga samm</button><button type="button" data-v="lyh" aria-pressed="false">Lühidalt</button></div><p class="sol-hint">Klõpsa lahenduse kastil, siis avaneb see suurelt ekraani keskel. Sulgemiseks klõpsa uuesti või vajuta Esc.</p>
   <p class="muted">Numbrid on õpikust „Gümnaasiumi lai matemaatika III”. Lahendused on teinud Ajukas, mitte õpetaja. Lahenda kõigepealt vihikusse ja kirjuta tehted välja, nagu töös.</p>
-    <article class="exq" data-lisa data-t="Eksponentvõrrand"><h4><span class="n">G1</span>Joonesta eksponentfunktsioon</h4><div class="task">Koosta väärtuste tabel ja joonesta samale teljestikule:<ul class="tlist"><li><b class="tl-n">a)</b> <span class="mx mxn">y = 3<sup>x</sup></span></li><li><b class="tl-n">b)</b> <span class="mx mxn">y = (<span class="frac"><span>1</span><span>3</span></span>)<sup>x</sup></span></li></ul></div><details><summary>Näita lahendust</summary><div class="sol"><div class="vtbl-w"><table class="vtbl"><tr><th>x</th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td></tr><tr><th>3<sup>x</sup></th><td><sup>1</sup>⁄<sub>9</sub></td><td>⅓</td><td>1</td><td>3</td><td>9</td></tr></table></div><div class="vtbl-w"><table class="vtbl"><tr><th>x</th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td></tr><tr><th>(⅓)<sup>x</sup></th><td>9</td><td>3</td><td>1</td><td>⅓</td><td><sup>1</sup>⁄<sub>9</sub></td></tr></table></div><div class="fgraph" data-g='{"x":[-3,3],"y":[-1,9],"fns":[["pow(3,x)","y = 3ˣ"],["pow(1/3,x)","y = (⅓)ˣ"]],"pts":[[0,1,"(0; 1)"],[1,3,""],[2,9,""],[-1,3,""],[-2,9,""]]}'></div><p>Mõlemad läbivad punkti (0; 1), asümptoot on <span class="mx mxn">y = 0</span>. <span class="mx mxn">3<sup>x</sup></span> kasvab, <span class="mx mxn">(⅓)<sup>x</sup></span> kahaneb, need on y-telje suhtes sümmeetrilised.</p></div></details></article>
-  <article class="exq" data-lisa data-t="Logaritm"><h4><span class="n">G2</span>Joonesta logaritmfunktsioon</h4><div class="task">Koosta väärtuste tabel ja joonesta <span class="mx mxn">y = log<sub>3</sub> x</span>. Kirjuta määramispiirkond, muutumispiirkond ja asümptoot.</div><details><summary>Näita lahendust</summary><div class="sol"><div class="vtbl-w"><table class="vtbl"><tr><th>x</th><td><sup>1</sup>⁄<sub>9</sub></td><td>⅓</td><td>1</td><td>3</td><td>9</td></tr><tr><th>y</th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td></tr></table></div><div class="fgraph" data-g='{"x":[-1,10],"y":[-3,3],"fns":[["Math.log(x)/Math.log(3)","y = log₃ x"]],"pts":[[1,0,"(1; 0)"],[3,1,""],[9,2,""],[0.3333,-1,""],[0.1111,-2,""]]}'></div><p><b>X = (0; ∞)</b>, <b>Y = R</b>, asümptoot <span class="mx mxn">x = 0</span>. Kasvav, sest alus 3 &gt; 1. Läbib punkti (1; 0).</p></div></details></article>
-  <article class="exq" data-lisa data-t="Eksponentvõrrand"><h4><span class="n">G3</span>Nihutatud graafikud</h4><div class="task">Joonesta põhigraafiku nihutamise abil ja kirjuta asümptoot:<ul class="tlist"><li><b class="tl-n">a)</b> <span class="mx mxn">y = 2<sup>x + 1</sup> − 2</span></li><li><b class="tl-n">b)</b> <span class="mx mxn">y = log<sub>2</sub> (x − 1)</span></li></ul></div><details><summary>Näita lahendust</summary><div class="sol"><ol><li class="sg">a) <span class="mx mxn">y = 2<sup>x</sup></span> nihuta <b>1 vasakule</b> ja <b>2 alla</b>.<span class="st"><span class="sa"></span><span class="sm">Asümptoot <span class="mx mxn">y = −2</span>. Punkt (0; 1) → (−1; −1). Lõikab y-telge: <span class="mx mxn">2¹ − 2 = 0</span>, seega (0; 0).</span></span></li><li class="sg">b) <span class="mx mxn">y = log<sub>2</sub> x</span> nihuta <b>1 paremale</b>.<span class="st"><span class="sa"></span><span class="sm">Asümptoot <span class="mx mxn">x = 1</span>, X = (1; ∞). Punkt (1; 0) → (2; 0), (2; 1) → (3; 1), (4; 2) → (5; 2).</span></span></li></ol><div class="fgraph" data-g='{"x":[-4,6],"y":[-3,4],"fns":[["pow(2,x+1)-2","y = 2ˣ⁺¹ − 2"],["Math.log2(x-1)","y = log₂(x − 1)"]],"pts":[[-1,-1,"(−1; −1)"],[0,0,""],[2,0,"(2; 0)"],[3,1,""],[5,2,""]]}'></div></div></details></article>
+    <article class="exq" data-t="Eksponentvõrrand"><h4><span class="n">G1</span>Joonesta eksponentfunktsioon</h4><div class="task">Koosta väärtuste tabel ja joonesta samale teljestikule:<ul class="tlist"><li><b class="tl-n">a)</b> <span class="mx mxn">y = 3<sup>x</sup></span></li><li><b class="tl-n">b)</b> <span class="mx mxn">y = (<span class="frac"><span>1</span><span>3</span></span>)<sup>x</sup></span></li></ul></div><details><summary>Näita lahendust</summary><div class="sol"><div class="vtbl-w"><table class="vtbl"><tr><th>x</th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td></tr><tr><th>3<sup>x</sup></th><td><sup>1</sup>⁄<sub>9</sub></td><td>⅓</td><td>1</td><td>3</td><td>9</td></tr></table></div><div class="vtbl-w"><table class="vtbl"><tr><th>x</th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td></tr><tr><th>(⅓)<sup>x</sup></th><td>9</td><td>3</td><td>1</td><td>⅓</td><td><sup>1</sup>⁄<sub>9</sub></td></tr></table></div><div class="fgraph" data-g='{"x":[-3,3],"y":[-1,9],"fns":[["pow(3,x)","y = 3ˣ"],["pow(1/3,x)","y = (⅓)ˣ"]],"pts":[[0,1,"(0; 1)"],[1,3,""],[2,9,""],[-1,3,""],[-2,9,""]]}'></div><p>Mõlemad läbivad punkti (0; 1), asümptoot on <span class="mx mxn">y = 0</span>. <span class="mx mxn">3<sup>x</sup></span> kasvab, <span class="mx mxn">(⅓)<sup>x</sup></span> kahaneb, need on y-telje suhtes sümmeetrilised.</p></div></details></article>
+  <article class="exq" data-t="Logaritm"><h4><span class="n">G2</span>Joonesta logaritmfunktsioon</h4><div class="task">Koosta väärtuste tabel ja joonesta <span class="mx mxn">y = log<sub>3</sub> x</span>. Kirjuta määramispiirkond, muutumispiirkond ja asümptoot.</div><details><summary>Näita lahendust</summary><div class="sol"><div class="vtbl-w"><table class="vtbl"><tr><th>x</th><td><sup>1</sup>⁄<sub>9</sub></td><td>⅓</td><td>1</td><td>3</td><td>9</td></tr><tr><th>y</th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td></tr></table></div><div class="fgraph" data-g='{"x":[-1,10],"y":[-3,3],"fns":[["Math.log(x)/Math.log(3)","y = log₃ x"]],"pts":[[1,0,"(1; 0)"],[3,1,""],[9,2,""],[0.3333,-1,""],[0.1111,-2,""]]}'></div><p><b>X = (0; ∞)</b>, <b>Y = R</b>, asümptoot <span class="mx mxn">x = 0</span>. Kasvav, sest alus 3 &gt; 1. Läbib punkti (1; 0).</p></div></details></article>
+  <article class="exq" data-t="Eksponentvõrrand"><h4><span class="n">G3</span>Nihutatud graafikud</h4><div class="task">Joonesta põhigraafiku nihutamise abil ja kirjuta asümptoot:<ul class="tlist"><li><b class="tl-n">a)</b> <span class="mx mxn">y = 2<sup>x + 1</sup> − 2</span></li><li><b class="tl-n">b)</b> <span class="mx mxn">y = log<sub>2</sub> (x − 1)</span></li></ul></div><details><summary>Näita lahendust</summary><div class="sol"><ol><li class="sg">a) <span class="mx mxn">y = 2<sup>x</sup></span> nihuta <b>1 vasakule</b> ja <b>2 alla</b>.<span class="st"><span class="sa"></span><span class="sm">Asümptoot <span class="mx mxn">y = −2</span>. Punkt (0; 1) → (−1; −1). Lõikab y-telge: <span class="mx mxn">2¹ − 2 = 0</span>, seega (0; 0).</span></span></li><li class="sg">b) <span class="mx mxn">y = log<sub>2</sub> x</span> nihuta <b>1 paremale</b>.<span class="st"><span class="sa"></span><span class="sm">Asümptoot <span class="mx mxn">x = 1</span>, X = (1; ∞). Punkt (1; 0) → (2; 0), (2; 1) → (3; 1), (4; 2) → (5; 2).</span></span></li></ol><div class="fgraph" data-g='{"x":[-4,6],"y":[-3,4],"fns":[["pow(2,x+1)-2","y = 2ˣ⁺¹ − 2"],["Math.log2(x-1)","y = log₂(x − 1)"]],"pts":[[-1,-1,"(−1; −1)"],[0,0,""],[2,0,"(2; 0)"],[3,1,""],[5,2,""]]}'></div></div></details></article>
   <article class="exq" data-t="Eksponentvõrrand"><h4><span class="n">K1</span>Liitprotsent (kordamislehelt)</h4><div class="task"><ul class="tlist"><li><b class="tl-n">a)</b> 5000 $ pandi panka 15 aastaks ja sellest sai 9005 $. Kui suur oli aastaintress? Ümarda täisarvuks.</li><li><b class="tl-n">b)</b> 5000 € pandi panka 4% aastaintressiga. Mitu aastat peab vähemalt ootama, et summa oleks üle 10 000 €?</li><li><b class="tl-n">c)</b> Auto hind langeb igal aastal 10%. Mitme aasta pärast on see esimest korda alla poole algsest hinnast?</li></ul></div><details><summary>Näita lahendust</summary><div class="sol"><ol class="sol-pikk"><li class="sw"><span class="sw-q">a) 5000 dollarit → 9005 dollarit 15 aastaga. Leia intress p.</span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">5000 · (1 + <span class="frac"><span>p</span><span>100</span></span>)<sup>15</sup> = 9005</span></span><i>liitprotsendi valem <span class="mx mxn">A = A₀ · q<sup>n</sup></span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">(1 + <span class="frac"><span>p</span><span>100</span></span>)<sup>15</sup> = 1,801</span></span><i><span class="mx mxn">: 5000</span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">1 + <span class="frac"><span>p</span><span>100</span></span> = 1,801<sup>1/15</sup></span></span><i>15. astme juur</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">1 + <span class="frac"><span>p</span><span>100</span></span> ≈ 1,040</span></span><i>kalkulaatoriga</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn"><span class="frac"><span>p</span><span>100</span></span> ≈ 0,040</span></span><i><span class="mx mxn">− 1</span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn"><b>p ≈ 4%</b></span></span><i><span class="mx mxn">· 100</span></i></span></li><li class="sw"><span class="sw-q">b) 5000 €, 4% aastas. Millal üle 10 000 €?</span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">5000 · 1,04<sup>n</sup> &gt; 10 000</span></span><i><span class="mx mxn">q = 1 + 0,04 = 1,04</span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">1,04<sup>n</sup> &gt; 2</span></span><i><span class="mx mxn">: 5000</span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">n · log 1,04 &gt; log 2</span></span><i>logaritmi mõlemad pooled</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">n &gt; <span class="frac"><span>log 2</span><span>log 1,04</span></span></span></span><i><span class="mx mxn">: log 1,04</span> (positiivne, märk jääb)</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">n &gt; 17,7</span></span><i><span class="mx mxn"><span class="frac"><span>0,301</span><span>0,017</span></span></span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn"><b>18 aastat</b></span></span><i>aastaid on täisarv</i></span></li><li class="sw"><span class="sw-q">c) Hind langeb 10% aastas. Millal alla poole?</span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">A · 0,9<sup>n</sup> &lt; 0,5A</span></span><i><span class="mx mxn">q = 1 − 0,1 = 0,9</span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">0,9<sup>n</sup> &lt; 0,5</span></span><i><span class="mx mxn">: A</span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">n · log 0,9 &lt; log 0,5</span></span><i>logaritmi mõlemad pooled</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">n &gt; <span class="frac"><span>log 0,5</span><span>log 0,9</span></span></span></span><i><span class="mx mxn">: log 0,9</span> (negatiivne, märk pöördub!)</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">n &gt; 6,6</span></span><i><span class="mx mxn"><span class="frac"><span>−0,301</span><span>−0,046</span></span></span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn"><b>7 aasta pärast</b></span></span><i>aastaid on täisarv</i></span></li></ol><ol class="sol-lyh"><li class="sg">a) <span class="mx mxn">5000 · (1 + <span class="frac"><span>p</span><span>100</span></span>)<sup>15</sup> = 9005</span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">(1 + <span class="frac"><span>p</span><span>100</span></span>)<sup>15</sup> = 1,801</span>, seega <span class="mx mxn">1 + <span class="frac"><span>p</span><span>100</span></span> = 1,801<sup>1/15</sup> ≈ 1,040</span></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn"><b>p ≈ 4%</b></span></span></span></li><li class="sg">b) <span class="mx mxn">5000 · 1,04<sup>n</sup> &gt; 10 000</span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">1,04<sup>n</sup> &gt; 2</span></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">n &gt; <span class="frac"><span>log 2</span><span>log 1,04</span></span> ≈ 17,7</span></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn"><b>18 aastat</b></span></span></span></li><li class="sg">c) <span class="mx mxn">A · 0,9<sup>n</sup> &lt; 0,5A</span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">0,9<sup>n</sup> &lt; 0,5</span>.</span></span><span class="st"><span class="sa"></span><span class="sm">Logaritmides jagad negatiivse arvuga <span class="mx mxn">log 0,9</span>, seega märk pöördub: <span class="mx mxn">n &gt; <span class="frac"><span>log 0,5</span><span>log 0,9</span></span> ≈ 6,6</span></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn"><b>7 aasta pärast</b></span></span></span></li></ol></div></details></article>
   <article class="exq" data-t="Eksponentvõrrand"><h4><span class="n">K2</span>Eksponentvõrrandid (kordamislehelt)</h4><div class="task">Lahenda:<ul class="tlist"><li><b class="tl-n">a)</b> <span class="mx mxn">(<span class="frac"><span>3</span><span>7</span></span>)<sup>3x−7</sup> = (<span class="frac"><span>7</span><span>3</span></span>)<sup>7x−3</sup></span></li><li><b class="tl-n">b)</b> <span class="mx mxn">2<sup>x</sup> + 2<sup>x−1</sup> + 2<sup>x−2</sup> = 56</span></li><li><b class="tl-n">c)</b> <span class="mx mxn">2<sup>x−1</sup> · 5<sup>x−1</sup> = 10<sup>2x+2</sup></span></li><li><b class="tl-n">d)</b> <span class="mx mxn">17<sup>3x²+x−2</sup> = 1</span></li><li><b class="tl-n">e)</b> <span class="mx mxn">4<sup>x</sup> − 2<sup>x+3</sup> + 12 = 0</span></li><li><b class="tl-n">k)</b> <span class="mx mxn">5<sup>x+1</sup> + 4 · 5<sup>x−2</sup> + 5<sup>x−3</sup> = 25<sup>−1</sup> · 646</span></li></ul></div><details><summary>Näita lahendust</summary><div class="sol"><ol class="sol-pikk"><li class="sw"><span class="sw-q">a) <span class="mx mxn">(<span class="frac"><span>3</span><span>7</span></span>)<sup>3x−7</sup> = (<span class="frac"><span>7</span><span>3</span></span>)<sup>7x−3</sup></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">(<span class="frac"><span>3</span><span>7</span></span>)<sup>3x−7</sup> = ((<span class="frac"><span>3</span><span>7</span></span>)<sup>−1</sup>)<sup>7x−3</sup></span></span><i><span class="mx mxn"><span class="frac"><span>7</span><span>3</span></span> = (<span class="frac"><span>3</span><span>7</span></span>)<sup>−1</sup></span> (ümberpööratud murd)</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">(<span class="frac"><span>3</span><span>7</span></span>)<sup>3x−7</sup> = (<span class="frac"><span>3</span><span>7</span></span>)<sup>−7x+3</sup></span></span><i>aste astmes: astendajad korruta</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">3x − 7 = −7x + 3</span></span><i>alused võrdsed ⇒ astendajad võrdsed</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">10x = 10</span></span><i><span class="mx mxn">+7x</span> ja <span class="mx mxn">+7</span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn"><b>x = 1</b></span></span><i><span class="mx mxn">: 10</span></i></span></li><li class="sw"><span class="sw-q">b) <span class="mx mxn">2<sup>x</sup> + 2<sup>x−1</sup> + 2<sup>x−2</sup> = 56</span></span><span class="st nt"><span class="sa"></span><span class="sm">Kirjuta iga liige väikseima astme <span class="mx mxn">2<sup>x−2</sup></span> kaudu:</span></span><span class="st"><span class="sa"></span><span class="sm"><span class="mx mxn">2<sup>x</sup> = 2² · 2<sup>x−2</sup> = 4 · 2<sup>x−2</sup></span></span><i>sest <span class="mx mxn">2 + (x − 2) = x</span></i></span><span class="st"><span class="sa"></span><span class="sm"><span class="mx mxn">2<sup>x−1</sup> = 2 · 2<sup>x−2</sup></span></span><i>sest <span class="mx mxn">1 + (x − 2) = x − 1</span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">4 · 2<sup>x−2</sup> + 2 · 2<sup>x−2</sup> + 1 · 2<sup>x−2</sup> = 56</span></span><i>pane võrrandisse</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">2<sup>x−2</sup> · (4 + 2 + 1) = 56</span></span><i><span class="mx mxn">2<sup>x−2</sup></span> sulgude ette</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">7 · 2<sup>x−2</sup> = 56</span></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">2<sup>x−2</sup> = 8</span></span><i><span class="mx mxn">: 7</span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">2<sup>x−2</sup> = 2³</span></span><i><span class="mx mxn">8 = 2³</span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">x − 2 = 3</span></span><i>alused võrdsed</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn"><b>x = 5</b></span></span><i><span class="mx mxn">+ 2</span></i></span></li><li class="sw"><span class="sw-q">c) <span class="mx mxn">2<sup>x−1</sup> · 5<sup>x−1</sup> = 10<sup>2x+2</sup></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">(2 · 5)<sup>x−1</sup> = 10<sup>2x+2</sup></span></span><i>sama astendaja: <span class="mx mxn">a<sup>n</sup> · b<sup>n</sup> = (ab)<sup>n</sup></span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">10<sup>x−1</sup> = 10<sup>2x+2</sup></span></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">x − 1 = 2x + 2</span></span><i>alused võrdsed</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">−x = 3</span></span><i><span class="mx mxn">−2x</span> ja <span class="mx mxn">+1</span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn"><b>x = −3</b></span></span><i><span class="mx mxn">: (−1)</span></i></span></li><li class="sw"><span class="sw-q">d) <span class="mx mxn">17<sup>3x²+x−2</sup> = 1</span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">17<sup>3x²+x−2</sup> = 17⁰</span></span><i>iga arv astmes 0 on 1</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">3x² + x − 2 = 0</span></span><i>alused võrdsed</i></span><span class="st"><span class="sa"></span><span class="sm"><span class="mx mxn">a = 3,  b = 1,  c = −2</span></span><i>ruutvõrrand <span class="mx mxn">ax² + bx + c = 0</span>: loe välja a, b, c</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">x = <span class="frac"><span>−1 ± √(1² − 4 · 3 · (−2))</span><span>2 · 3</span></span></span></span><i>lahendivalem <span class="mx mxn">x = <span class="frac"><span>−b ± √(b² − 4ac)</span><span>2a</span></span></span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">x = <span class="frac"><span>−1 ± √25</span><span>6</span></span> = <span class="frac"><span>−1 ± 5</span><span>6</span></span></span></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn"><b>x₁ = −1, x₂ = <span class="frac"><span>2</span><span>3</span></span></b></span></span><i><span class="mx mxn"><span class="frac"><span>−6</span><span>6</span></span></span> ja <span class="mx mxn"><span class="frac"><span>4</span><span>6</span></span></span></i></span></li><li class="sw"><span class="sw-q">e) <span class="mx mxn">4<sup>x</sup> − 2<sup>x+3</sup> + 12 = 0</span></span><span class="st nt"><span class="sa"></span><span class="sm">Kirjuta kõik alusega 2:</span></span><span class="st"><span class="sa"></span><span class="sm"><span class="mx mxn">4<sup>x</sup> = (2²)<sup>x</sup> = (2<sup>x</sup>)²</span></span><i><span class="mx mxn">4 = 2²</span></i></span><span class="st"><span class="sa"></span><span class="sm"><span class="mx mxn">2<sup>x+3</sup> = 2³ · 2<sup>x</sup> = 8 · 2<sup>x</sup></span></span><i><span class="mx mxn">a<sup>m+n</sup> = a<sup>m</sup> · a<sup>n</sup></span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">(2<sup>x</sup>)² − 8 · 2<sup>x</sup> + 12 = 0</span></span><i>pane võrrandisse</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">t² − 8t + 12 = 0</span></span><i>tähista <span class="mx mxn">t = 2<sup>x</sup></span></i></span><span class="st"><span class="sa"></span><span class="sm"><span class="mx mxn">a = 1,  b = −8,  c = 12</span></span><i>ruutvõrrand <span class="mx mxn">ax² + bx + c = 0</span>: loe välja a, b, c</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">t = <span class="frac"><span>−(−8) ± √((−8)² − 4 · 1 · 12)</span><span>2 · 1</span></span></span></span><i>lahendivalem <span class="mx mxn">x = <span class="frac"><span>−b ± √(b² − 4ac)</span><span>2a</span></span></span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">t = <span class="frac"><span>8 ± √(64 − 48)</span><span>2</span></span> = <span class="frac"><span>8 ± 4</span><span>2</span></span></span></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">t₁ = 6, t₂ = 2</span></span></span><span class="st nt"><span class="sa"></span><span class="sm">Pane <span class="mx mxn">2<sup>x</sup></span> tagasi:</span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">2<sup>x</sup> = 2 <span class="ar">⇒</span> x = 1</span></span><i><span class="mx mxn">2 = 2¹</span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">2<sup>x</sup> = 6 <span class="ar">⇒</span> x = log<sub>2</sub> 6 ≈ 2,58</span></span><i>logaritmi definitsioon</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn"><b>x₁ = 1, x₂ = log₂ 6</b></span></span></span></li><li class="sw"><span class="sw-q">k) <span class="mx mxn">5<sup>x+1</sup> + 4 · 5<sup>x−2</sup> + 5<sup>x−3</sup> = 25<sup>−1</sup> · 646</span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">5<sup>x+1</sup> + 4 · 5<sup>x−2</sup> + 5<sup>x−3</sup> = <span class="frac"><span>646</span><span>25</span></span></span></span><i><span class="mx mxn">25<sup>−1</sup> = <span class="frac"><span>1</span><span>25</span></span></span></i></span><span class="st nt"><span class="sa"></span><span class="sm">Kirjuta iga liige väikseima astme <span class="mx mxn">5<sup>x−3</sup></span> kaudu:</span></span><span class="st"><span class="sa"></span><span class="sm"><span class="mx mxn">5<sup>x+1</sup> = 5⁴ · 5<sup>x−3</sup> = 625 · 5<sup>x−3</sup></span></span><i>sest <span class="mx mxn">4 + (x − 3) = x + 1</span></i></span><span class="st"><span class="sa"></span><span class="sm"><span class="mx mxn">5<sup>x−2</sup> = 5 · 5<sup>x−3</sup></span></span><i>sest <span class="mx mxn">1 + (x − 3) = x − 2</span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">625 · 5<sup>x−3</sup> + 4 · 5 · 5<sup>x−3</sup> + 1 · 5<sup>x−3</sup> = <span class="frac"><span>646</span><span>25</span></span></span></span><i>pane võrrandisse</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">5<sup>x−3</sup> · (625 + 20 + 1) = <span class="frac"><span>646</span><span>25</span></span></span></span><i><span class="mx mxn">5<sup>x−3</sup></span> sulgude ette</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">646 · 5<sup>x−3</sup> = <span class="frac"><span>646</span><span>25</span></span></span></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">5<sup>x−3</sup> = <span class="frac"><span>1</span><span>25</span></span></span></span><i><span class="mx mxn">: 646</span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">5<sup>x−3</sup> = 5<sup>−2</sup></span></span><i><span class="mx mxn"><span class="frac"><span>1</span><span>25</span></span> = <span class="frac"><span>1</span><span>5²</span></span> = 5<sup>−2</sup></span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">x − 3 = −2</span></span><i>alused võrdsed</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn"><b>x = 1</b></span></span><i><span class="mx mxn">+ 3</span></i></span></li></ol><ol class="sol-lyh"><li class="sg">a) <span class="mx mxn"><span class="frac"><span>7</span><span>3</span></span> = (<span class="frac"><span>3</span><span>7</span></span>)<sup>−1</sup></span>, seega <span class="mx mxn">3x − 7 = −(7x − 3)</span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">10x = 10</span></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn"><b>x = 1</b></span></span></span></li><li class="sg">b) <span class="mx mxn">2<sup>x−2</sup>(4 + 2 + 1) = 56</span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">2<sup>x−2</sup> = 8 = 2³</span></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn"><b>x = 5</b></span></span></span></li><li class="sg">c) <span class="mx mxn">(2 · 5)<sup>x−1</sup> = 10<sup>2x+2</sup></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">x − 1 = 2x + 2</span></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn"><b>x = −3</b></span></span></span></li><li class="sg">d) <span class="mx mxn">1 = 17⁰</span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">3x² + x − 2 = 0</span></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn"><b>x₁ = −1, x₂ = <span class="frac"><span>2</span><span>3</span></span></b></span></span></span></li><li class="sg">e) <span class="mx mxn">t = 2<sup>x</sup>: t² − 8t + 12 = 0</span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">t = 2 või t = 6</span></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn"><b>x₁ = 1, x₂ = log<sub>2</sub> 6 ≈ 2,58</b></span></span></span></li><li class="sg">k) <span class="mx mxn">5<sup>x−3</sup>(625 + 20 + 1) = <span class="frac"><span>646</span><span>25</span></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">5<sup>x−3</sup> = 5<sup>−2</sup></span></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn"><b>x = 1</b></span></span></span></li></ol></div></details></article>
   <article class="exq" data-t="Logaritmvõrrand"><h4><span class="n">K3</span>Logaritmvõrrandid (kordamislehelt)</h4><div class="task">Lahenda:<ul class="tlist"><li><b class="tl-n">f)</b> <span class="mx mxn">log (2x + 2) + log (15 − x) = 1 + log 3</span></li><li><b class="tl-n">g)</b> <span class="mx mxn">log<sub>x</sub> (2x² − 7x + 12) = 2</span></li><li><b class="tl-n">h)</b> <span class="mx mxn">log<sub>5</sub> <span class="frac"><span>x + 1</span><span>10</span></span> = log<sub>5</sub> <span class="frac"><span>2</span><span>x</span></span></span></li><li><b class="tl-n">i)</b> <span class="mx mxn">log<sub>2</sub>² x + 5 log<sub>2</sub> x + log<sub>2</sub> 64 = 0</span></li><li><b class="tl-n">j)</b> <span class="mx mxn">ln² x − 6 ln x = ln x² − 15</span></li></ul></div><details><summary>Näita lahendust</summary><div class="sol"><ol class="sol-pikk"><li class="sw"><span class="sw-q">f) <span class="mx mxn">log (2x + 2) + log (15 − x)</span> <span class="mx mxn">= 1 + log 3</span></span><span class="st nt"><span class="sa"></span><span class="sm">Määramispiirkond: <span class="mx mxn">2x + 2 &gt; 0</span> ja <span class="mx mxn">15 − x &gt; 0</span>, seega <span class="mx mxn">−1 &lt; x &lt; 15</span>.</span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">log ((2x + 2)(15 − x)) = 1 + log 3</span></span><i>summa → korrutis</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">log ((2x + 2)(15 − x)) = log 30</span></span><i><span class="mx mxn">1 = log 10</span> ja <span class="mx mxn">log 10 + log 3 = log 30</span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">(2x + 2)(15 − x) = 30</span></span><i>sama alus ⇒ logaritmitavad võrdsed</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">30x − 2x² + 30 − 2x = 30</span></span><i>ava sulud</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">−2x² + 28x = 0</span></span><i><span class="mx mxn">− 30</span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">−2x(x − 14) = 0</span></span><i><span class="mx mxn">−2x</span> sulgude ette</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">x₁ = 0, x₂ = 14</span></span><i>korrutis on 0, kui üks tegur on 0</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn"><b>x₁ = 0, x₂ = 14</b></span></span><i>mõlemad on vahemikus <span class="mx mxn">−1 &lt; x &lt; 15</span></i></span></li><li class="sw"><span class="sw-q">g) <span class="mx mxn">log<sub>x</sub> (2x² − 7x + 12) = 2</span></span><span class="st nt"><span class="sa"></span><span class="sm">Alus peab olema <span class="mx mxn">x &gt; 0</span> ja <span class="mx mxn">x ≠ 1</span>.</span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">2x² − 7x + 12 = x²</span></span><i>definitsioon: <span class="mx mxn">log<sub>a</sub> b = c</span> ⇒ <span class="mx mxn">b = a<sup>c</sup></span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">x² − 7x + 12 = 0</span></span><i><span class="mx mxn">− x²</span></i></span><span class="st"><span class="sa"></span><span class="sm"><span class="mx mxn">a = 1,  b = −7,  c = 12</span></span><i>ruutvõrrand <span class="mx mxn">ax² + bx + c = 0</span>: loe välja a, b, c</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">x = <span class="frac"><span>−(−7) ± √((−7)² − 4 · 1 · 12)</span><span>2 · 1</span></span></span></span><i>lahendivalem <span class="mx mxn">x = <span class="frac"><span>−b ± √(b² − 4ac)</span><span>2a</span></span></span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">x = <span class="frac"><span>7 ± √(49 − 48)</span><span>2</span></span> = <span class="frac"><span>7 ± 1</span><span>2</span></span></span></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn"><b>x₁ = 4, x₂ = 3</b></span></span><i>mõlemad on &gt; 0 ja ≠ 1</i></span><span class="st nt"><span class="sa"></span><span class="sm">Ilma valemita (Viète): otsi kaks arvu, mille summa on 7 ja korrutis 12. Need on 3 ja 4.</span></span></li><li class="sw"><span class="sw-q">h) <span class="mx mxn">log<sub>5</sub> <span class="frac"><span>x + 1</span><span>10</span></span> = log<sub>5</sub> <span class="frac"><span>2</span><span>x</span></span></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn"><span class="frac"><span>x + 1</span><span>10</span></span> = <span class="frac"><span>2</span><span>x</span></span></span></span><i>sama alus ⇒ logaritmitavad võrdsed</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">x(x + 1) = 20</span></span><i>ristkorrutis</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">x² + x − 20 = 0</span></span><i>ava sulud, <span class="mx mxn">− 20</span></i></span><span class="st"><span class="sa"></span><span class="sm"><span class="mx mxn">a = 1,  b = 1,  c = −20</span></span><i>ruutvõrrand <span class="mx mxn">ax² + bx + c = 0</span>: loe välja a, b, c</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">x = <span class="frac"><span>−1 ± √(1² − 4 · 1 · (−20))</span><span>2 · 1</span></span></span></span><i>lahendivalem <span class="mx mxn">x = <span class="frac"><span>−b ± √(b² − 4ac)</span><span>2a</span></span></span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">x = <span class="frac"><span>−1 ± √(1 + 80)</span><span>2</span></span> = <span class="frac"><span>−1 ± 9</span><span>2</span></span></span></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">x₁ = 4, x₂ = −5</span></span></span><span class="st nt"><span class="sa"></span><span class="sm">Ilma valemita (Viète): kaks arvu, mille summa on −1 ja korrutis −20, on 4 ja −5.</span></span><span class="st nt"><span class="sa"></span><span class="sm">Kontroll: <span class="mx mxn">x = −5</span> korral <span class="mx mxn"><span class="frac"><span>2</span><span>−5</span></span> &lt; 0</span>, logaritmi pole. <span class="mx mxn">x = 4</span> sobib.</span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn"><b>x = 4</b></span></span></span></li><li class="sw"><span class="sw-q">i) <span class="mx mxn">log<sub>2</sub>² x + 5 log<sub>2</sub> x + log<sub>2</sub> 64 = 0</span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">log<sub>2</sub>² x + 5 log<sub>2</sub> x + 6 = 0</span></span><i><span class="mx mxn">log<sub>2</sub> 64 = 6</span>, sest <span class="mx mxn">2⁶ = 64</span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">t² + 5t + 6 = 0</span></span><i>tähista <span class="mx mxn">t = log<sub>2</sub> x</span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">(t + 2)(t + 3) = 0</span></span><i>tegurda (või <span class="mx mxn">D</span> valemiga)</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">t₁ = −2, t₂ = −3</span></span></span><span class="st nt"><span class="sa"></span><span class="sm">Pane <span class="mx mxn">log<sub>2</sub> x</span> tagasi:</span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">log<sub>2</sub> x = −2 <span class="ar">⇒</span> x = 2<sup>−2</sup> = <span class="frac"><span>1</span><span>4</span></span></span></span><i>definitsioon</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">log<sub>2</sub> x = −3 <span class="ar">⇒</span> x = 2<sup>−3</sup> = <span class="frac"><span>1</span><span>8</span></span></span></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn"><b>x₁ = <span class="frac"><span>1</span><span>4</span></span>, x₂ = <span class="frac"><span>1</span><span>8</span></span></b></span></span></span></li><li class="sw"><span class="sw-q">j) <span class="mx mxn">ln² x − 6 ln x = ln x² − 15</span></span><span class="st nt"><span class="sa"></span><span class="sm">Määramispiirkond: <span class="mx mxn">x &gt; 0</span>.</span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">ln² x − 6 ln x = 2 ln x − 15</span></span><i><span class="mx mxn">ln x² = 2 ln x</span> (aste ette)</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">ln² x − 8 ln x + 15 = 0</span></span><i><span class="mx mxn">− 2 ln x</span>, <span class="mx mxn">+ 15</span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">t² − 8t + 15 = 0</span></span><i>tähista <span class="mx mxn">t = ln x</span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">(t − 3)(t − 5) = 0</span></span><i>tegurda</i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">t₁ = 3, t₂ = 5</span></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">ln x = 3 <span class="ar">⇒</span> x = e³</span></span><i><span class="mx mxn">ln</span> alus on <span class="mx mxn">e</span></i></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">ln x = 5 <span class="ar">⇒</span> x = e⁵</span></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn"><b>x₁ = e³, x₂ = e⁵</b></span></span></span></li></ol><ol class="sol-lyh"><li class="sg">f) <span class="mx mxn">log ((2x + 2)(15 − x)) = log 30</span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">−2x² + 28x = 0</span></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">x₁ = 0, x₂ = 14</span>.</span></span><span class="st"><span class="sa"></span><span class="sm">Mõlemad sobivad (logaritmitavad positiivsed).</span></span><span class="st"><span class="sa"></span><span class="sm"><b>V: x₁ = 0, x₂ = 14</b></span></span></li><li class="sg">g) <span class="mx mxn">2x² − 7x + 12 = x²</span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">x² − 7x + 12 = 0</span></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn"><b>x₁ = 3, x₂ = 4</b></span> (alus on positiivne ja ei ole 1)</span></span></li><li class="sg">h) <span class="mx mxn"><span class="frac"><span>x + 1</span><span>10</span></span> = <span class="frac"><span>2</span><span>x</span></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">x² + x − 20 = 0</span></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">x = 4 või x = −5</span>.</span></span><span class="st"><span class="sa"></span><span class="sm"><span class="mx mxn">x = −5</span> ei sobi (<span class="mx mxn"><span class="frac"><span>2</span><span>−5</span></span></span> &lt; 0).</span></span><span class="st"><span class="sa"></span><span class="sm"><b>x = 4</b></span></span></li><li class="sg">i) <span class="mx mxn">log<sub>2</sub> 64 = 6</span>.<span class="st"><span class="sa"></span><span class="sm"><span class="mx mxn">t² + 5t + 6 = 0</span></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">t = −2 või t = −3</span></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn"><b>x₁ = <span class="frac"><span>1</span><span>4</span></span>, x₂ = <span class="frac"><span>1</span><span>8</span></span></b></span></span></span></li><li class="sg">j) <span class="mx mxn">ln x² = 2 ln x</span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">t² − 8t + 15 = 0</span></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn">t = 3 või t = 5</span></span></span><span class="st"><span class="sa">⇒</span><span class="sm"><span class="mx mxn"><b>x₁ = e³, x₂ = e⁵</b></span></span></span></li></ol></div></details></article>
@@ -7151,32 +7231,40 @@ H — C — C — C — H
   <div class="pagehead">
     <a class="back" href="#"><span aria-hidden="true">←</span> Avaleht</a>
   </div>
-  <h2 class="pagetitle">Foorum</h2>
-  <p class="lead">Küsi õppimise kohta ja aita teisi. Lugeda saavad kõik, küsida ja vastata sisse loginud kasutajad.</p>
+  <div class="fo-hero">
+    <div><h2 class="pagetitle">Foorum</h2>
+    <p class="lead">Küsi õppimise kohta ja aita teisi. Lugeda saavad kõik, kirjutada sisse loginud kasutajad.</p></div>
+    <button type="button" class="btn fo-newbtn" id="fo-newbtn" aria-expanded="false" aria-controls="fo-new" hidden>+ Uus teema</button>
+  </div>
+  <p class="fo-loginnote" id="fo-login" hidden>Teema alustamiseks ja vastamiseks <a href="#">logi avalehel sisse</a>.</p>
   <details class="fo-rules"><summary>Foorumi reeglid</summary><ul>
-    <li>Ole viisakas. Vandesõnad ja solvangud on keelatud ja neid ei saa postitada.</li>
+    <li>Ole viisakas. Vandesõnad ja solvangud on keelatud ja neid ei saa postitada (ka mitte tühikute, numbrite või märkidega peidetult).</li>
     <li>Ära jaga kontrolltööde vastuseid ega kellegi isikuandmeid.</li>
     <li>Anonüümselt postitades näevad teised sinu nime asemel „Anonüümne”.</li>
-    <li>Postituste vahel peab olema vähemalt 20 sekundit.</li>
+    <li>Lingile saab vajutada ainult siis, kui see viib tuntud turvalisele lehele (nt Vikipeedia, YouTube, ERR, Khan Academy, GeoGebra). Muud lingid on näha tavalise tekstina.</li>
+    <li>Postituste vahel peab olema vähemalt 2 sekundit.</li>
     <li>Kui midagi on valesti, vajuta ⚑ Teata. Reegleid rikkuvad postitused kustutatakse ja kirjutaja võidakse vaigistada või foorumist keelata.</li>
   </ul><p class="muted" style="font-size:12px;margin:8px 0 0">Äikeseheli: Richard Humphries, „Nosferatu thunderclap”, <a href="https://commons.wikimedia.org/wiki/File:Nosferatu_thunderclap_-_Richard_Humphries.wav" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY 4.0 (lõigatud).</p></details>
-  <section class="box fo-adminbox" id="fo-admin" hidden>
-    <h3>Admin: teated</h3><div id="fo-reports"></div>
-    <h3>Vaigistatud ja keelatud</h3><div id="fo-blocks"></div>
+  <section class="fo-adminbox" id="fo-admin" hidden>
+    <div class="fo-adm-h"><h3>Admin</h3><span class="fo-adm-n" id="fo-adm-n"></span></div>
+    <h4>Teated</h4><div id="fo-reports"></div>
+    <h4>Filter leidis<span id="fo-auto-n"></span></h4><div id="fo-auto"><p class="muted">Otsin…</p></div>
+    <h4>Vaigistatud ja keelatud</h4><div id="fo-blocks"></div>
   </section>
-  <div class="fo-bar" id="fo-bar">
-    <label class="vh" for="fo-filter">Teema</label><select id="fo-filter" class="ttselect"><option value="kõik">Kõik teemad</option><option>Üldine</option><option>Ajalugu</option><option>Keemia</option><option>Muusika</option><option>Matemaatika</option><option>Kirjandus</option><option>Füüsika</option><option>Keeled</option><option>UPT</option></select>
-    <button type="button" class="btn" id="fo-newbtn" hidden>+ Uus küsimus</button>
-  </div>
-  <p class="muted" id="fo-login" hidden>Küsimiseks ja vastamiseks <a href="#">logi avalehel sisse</a>.</p>
-  <form class="box fo-new" id="fo-new" hidden novalidate>
-    <label for="fo-teema">Teema<select id="fo-teema" class="ttselect"><option>Üldine</option><option>Ajalugu</option><option>Keemia</option><option>Muusika</option><option>Matemaatika</option><option>Kirjandus</option><option>Füüsika</option><option>Keeled</option><option>UPT</option></select></label>
-    <label for="fo-title">Pealkiri<input id="fo-title" maxlength="120" autocomplete="off"></label>
-    <label for="fo-text">Küsimus<textarea id="fo-text" maxlength="3000" rows="5"></textarea></label>
-    <label class="fo-anonl">Postita anonüümselt <input type="checkbox" id="fo-anon"></label>
-    <div class="row"><button type="submit" class="btn" id="fo-send">Postita</button></div>
+  <form class="fo-new" id="fo-new" hidden novalidate>
+    <h3>Uus teema</h3>
+    <div class="fo-grid">
+      <label for="fo-teema">Aine<select id="fo-teema" class="ttselect"><option>Üldine</option><option>Ajalugu</option><option>Keemia</option><option>Muusika</option><option>Matemaatika</option><option>Kirjandus</option><option>Füüsika</option><option>Keeled</option><option>UPT</option></select></label>
+      <label for="fo-title">Pealkiri<input id="fo-title" maxlength="120" autocomplete="off" placeholder="Nt: Kuidas lahendada 4ˣ − 2ˣ⁺³ = −16?"></label>
+    </div>
+    <label for="fo-text">Tekst<textarea id="fo-text" maxlength="3000" rows="5" placeholder="Kirjuta, mida sa juba proovisid ja kus jäid kinni."></textarea></label>
+    <div class="fo-formfoot"><label class="fo-anonl"><input type="checkbox" id="fo-anon"> Postita anonüümselt</label><span class="fo-cnt" id="fo-cnt"></span><button type="button" class="btn sec" id="fo-cancel">Tühista</button><button type="submit" class="btn" id="fo-send">Postita</button></div>
     <p class="msg" id="fo-msg" role="status"></p>
   </form>
+  <div class="fo-bar">
+    <div class="fo-chips" id="fo-filter" role="group" aria-label="Aine"></div>
+    <label class="fo-search"><span class="vh">Otsi foorumist</span><input type="search" id="fo-q" placeholder="Otsi foorumist…" autocomplete="off"></label>
+  </div>
   <div id="fo-list" class="fo-list"><p class="muted">Laen foorumit…</p></div>
 </div>
 <div class="view" id="v-soovitused" data-title="Soovitused" hidden>
@@ -11614,30 +11702,54 @@ if (!FIREBASE_CONFIG) {
 
   // ===================== FOORUM =====================
   // Andmed: foorum/{id} (avalik) + foorum/{id}/priv/info (autor, näeb ainult admin), vastused samamoodi.
-  // Piirang: foorumikasutajad/{uid}.viimane (vähemalt 20 s postituste vahel), keelud: foorumikeelud/{uid}, teated: foorumiteated.
+  // Piirang: foorumikasutajad/{uid}.viimane (vähemalt 2 s postituste vahel), keelud: foorumikeelud/{uid}, teated: foorumiteated.
+  // Sama sõnafilter on ka firestore.rules failis (function clean); filtrit ja nimekirju muutes muuda mõlemat.
   (() => {
     const F = {
-      list: $('fo-list'), form: $('fo-new'), login: $('fo-login'), bar: $('fo-bar'), adm: $('fo-admin'),
-      posts: [], filt: 'kõik', loaded: false,
+      list: $('fo-list'), form: $('fo-new'), login: $('fo-login'), adm: $('fo-admin'),
+      posts: [], filt: 'kõik', q: '', loaded: false, scan: 0,
     };
     if (!F.list) return;
     const TEEMAD = ['Üldine', 'Ajalugu', 'Keemia', 'Muusika', 'Matemaatika', 'Kirjandus', 'Füüsika', 'Keeled', 'UPT'];
-    const BAD = ["motherfuckers", "motherfucker", "debiilikud", "pederastid", "assholes", "bastards", "bullshit", "debiilik", "dickhead", "idioodid", "kurrradi", "pederast", "persesse", "retarded", "asshole", "bastard", "bitches", "faggots", "fuckers", "fucking", "hooraks", "keppima", "kuradid", "kurradi", "litsiks", "munniga", "munnist", "neegrid", "niggers", "nussima", "persest", "pussies", "retards", "sitapea", "situpea", "värdjad", "värdjas", "faggot", "fucked", "fucker", "fuckin", "hoorad", "idioot", "keppis", "kuradi", "kurrat", "litsid", "munnid", "neeger", "neegri", "niggas", "nigger", "nussib", "nussis", "pasane", "persed", "perses", "perset", "persse", "retard", "shitty", "sitane", "sitase", "sitast", "tussid", "türaga", "türale", "türast", "värdja", "wanker", "whores", "bitch", "cocks", "cunts", "dicks", "dildo", "fucks", "hoora", "kepib", "kurat", "litsi", "munni", "nigga", "peded", "perse", "pussy", "shits", "sitta", "sluts", "tussi", "tussu", "türad", "whore", "cock", "cunt", "dick", "fags", "fuck", "hoor", "lits", "munn", "pasa", "pask", "pede", "pers", "porn", "shit", "sita", "sitt", "situ", "slut", "stfu", "tuss", "twat", "türa", "fag", "fck", "fuk"];
-    const BADRX = new RegExp('(?:^|[^a-zõäöüšž0-9])(' + BAD.join('|') + ')(?=$|[^a-zõäöüšž0-9])', 'i');
-    const LEET = { '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't', '@': 'a', '$': 's', '!': 'i' };
+    // ainete värvid (hsl toon ja küllastus)
+    const TCOL = { 'Üldine': '220 12%', 'Ajalugu': '35 80%', 'Keemia': '145 55%', 'Muusika': '325 65%', 'Matemaatika': '210 80%', 'Kirjandus': '265 60%', 'Füüsika': '188 70%', 'Keeled': '15 75%', 'UPT': '168 55%' };
+
+    // ---------- sõnafilter ----------
+    const BAD = ["motherfuckers", "motherfucker", "debiilikud", "pederastid", "assholes", "bastards", "bullshit", "debiilik", "dickhead", "idioodid", "kurrradi", "pederast", "persesse", "retarded", "asshole", "bastard", "bitches", "faggots", "fuckers", "fucking", "hooraks", "keppima", "kuradid", "kurradi", "litsiks", "munniga", "munnist", "neegrid", "niggers", "nussima", "persest", "pussies", "retards", "sitapea", "situpea", "värdjad", "värdjas", "faggot", "fucked", "fucker", "fuckin", "hoorad", "idioot", "keppis", "kuradi", "kurrat", "litsid", "munnid", "neeger", "neegri", "niggas", "nigger", "nussib", "nussis", "pasane", "persed", "perses", "perset", "persse", "retard", "shitty", "sitane", "sitase", "sitast", "tussid", "türaga", "türale", "türast", "värdja", "wanker", "whores", "bitch", "cocks", "cunts", "dicks", "dildo", "fucks", "hoora", "kepib", "kurat", "litsi", "munni", "nigga", "peded", "perse", "pussy", "shits", "sitta", "sluts", "tussi", "tussu", "türad", "whore", "cock", "cunt", "dick", "fags", "fuck", "hoor", "lits", "munn", "pasa", "pask", "pede", "pers", "porn", "shit", "sita", "sitt", "situ", "slut", "stfu", "tuss", "twat", "türa", "fag", "fck", "fuk", "puts", "putsi", "putsid", "putsis", "putsiga", "putsu", "noku", "nokut", "nokud", "nokuga", "peenis", "peenise", "peenist", "peeniseid", "penis", "penise", "penisest", "türas", "türasse", "türat", "türadele", "türani", "tyra", "tyraga", "munne", "munnile", "munniks", "munnpea", "munnikas", "pedekas", "pedekad", "pedeka", "pedet", "litsakas", "tussud", "tussakas", "pasapea", "perseauk", "persevest", "persevestid", "raisk", "raibe", "tõbras", "jobu", "jobud", "jobukas", "idioodiks", "debiil", "debiilne", "nussi", "keppi", "blyat", "bljat", "blyad", "bljad", "pizda", "pizdec", "pizdets", "huj", "huy", "xuj", "xui", "nahui", "nahuj", "nahhui", "jebat", "jobanõi", "mudak", "pidor", "pidar", "pidaras", "pidoras", "gandon", "suka-blyat", "vittu", "tits", "titties", "boobs", "cum", "horny", "milf", "wank", "wanking", "bollocks", "arse", "arsehole", "dumbass", "jackass", "bitchass", "kys", "nudes", "xxx"];
+    const ROOTS = ["fuck", "shit", "bitch", "cunt", "nigg", "whore", "faggot", "pussy", "asshole", "dickhead", "motherf", "porn", "hentai", "xvideo", "xnxx", "xhamster", "onlyfans", "redtube", "brazzers", "chaturbate", "rule34", "youjizz", "spankbang"]; // ka sõna sees ja korduvate tähtedega (fuckk, pornhub)
+    const CYR = ["бля", "сука", "суки", "пизд", "хуй", "хуя", "хуе", "нахуй", "ебат", "ебан", "ёбан", "мудак", "пидор", "пидар", "гандон", "шлюх"]; // kirillitsas, ka sõna sees
+    const BADSET = new Set(BAD);
+    const rep = (w) => w.split('').map((c) => c + '+').join('');
+    const ROOTRX = new RegExp('(' + ROOTS.map(rep).join('|') + ')', 'u');
+    const CYRRX = new RegExp('(^|[^\\p{L}])(' + CYR.join('|') + ')', 'u');
+    const LEET = { '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't', '@': 'a', '$': 's', '!': 'i', '€': 'e', '|': 'i' };
+    const HOMO = { 'а': 'a', 'е': 'e', 'о': 'o', 'р': 'p', 'с': 'c', 'у': 'y', 'х': 'x', 'к': 'k', 'м': 'm', 'т': 't', 'в': 'b', 'н': 'h', 'і': 'i', 'ј': 'j', 'ѕ': 's' };
+    const SEP = '._*~+|/\\\\\'"`^-';
+    const JOINRX = new RegExp('(?<=[\\p{L}\\p{N}])[' + SEP + ']+(?=[\\p{L}\\p{N}])', 'gu');
+    const SPACERX = new RegExp('(?<![\\p{L}\\p{N}])\\p{L}(?:[\\s' + SEP + ']+\\p{L}(?![\\p{L}\\p{N}]))+', 'gu');
+    const SEPRX = new RegExp('[' + SEP + ']+', 'g');
+    // tagastab leitud keelatud sõna või ''. Proovib teksti mitmel kujul: numbrid tähtedeks (peen1s), märgid sõna seest ära (_pu-ts_),
+    // üksikud tähed kokku (t ü r a), korduvad tähed üheks (türaaa), vene tähed ladina omadeks (fuсk)
     function badWord(txt) {
-      const low = txt.toLowerCase();
-      const variants = [low, low.replace(/[013457@$!]/g, (c) => LEET[c]), low.replace(/(.)\1{2,}/g, '$1'), low.replace(/[013457@$!]/g, (c) => LEET[c]).replace(/(.)\1{2,}/g, '$1'),
-        low.replace(/\b(\w)[\s.*_-]+(?=\w\b)/g, '$1')];
-      for (const v of variants) { const m = v.match(BADRX); if (m) return m[1]; }
-      // inglise tüved ka sõna sees ja korduvate tähtedega (fuckk, shithead)
-      for (const v of variants) { const m = v.replace(/[.*_-]+/g, '').match(ROOTRX); if (m) return ROOTS[ROOTRX_ALT.findIndex((r) => r.test(m[0]))] || 'fuck'; }
+      const s = String(txt).toLowerCase().normalize('NFC').replace(/[​-‏⁠﻿­]/g, '');
+      const c = s.match(CYRRX); if (c) return c[2];
+      const lat = s.replace(/[аеорсухкмтвнііјѕ]/g, (x) => HOMO[x] || x);
+      const leet = lat.replace(/[0134578@$!€|]/g, (x) => LEET[x] || x);
+      const vs = new Set();
+      for (const base of [lat, leet]) {
+        const joined = base.replace(JOINRX, '');
+        const spaced = joined.replace(SPACERX, (m) => m.replace(/[^\p{L}]/gu, ''));
+        for (const v of [base, joined, spaced]) { vs.add(v); vs.add(v.replace(/(.)\1{2,}/gu, '$1$1')); vs.add(v.replace(/(.)\1+/gu, '$1')); }
+      }
+      for (const v of vs) for (const w of v.split(/[^\p{L}\p{N}]+/u)) if (w && BADSET.has(w)) return w;
+      for (const v of vs) {
+        const m = v.replace(SEPRX, '').match(ROOTRX);
+        if (m) return ROOTS.find((r) => new RegExp(rep(r)).test(m[0])) || m[0];
+      }
       return '';
     }
-    const ROOTS = ["fuck", "shit", "bitch", "cunt", "nigg", "whore", "faggot", "pussy", "asshole", "dickhead", "motherf"];
-    const ROOTRX = new RegExp('(' + ROOTS.map((w) => w.split('').map((c) => c + '+').join('')).join('|') + ')', 'i');
-    const ROOTRX_ALT = ROOTS.map((w) => new RegExp(w.split('').map((c) => c + '+').join(''), 'i'));
-    const BAD_EN = new Set(ROOTS.concat(["asshole", "assholes", "bastard", "bastards", "bitch", "bitches", "bullshit", "cock", "cocks", "cunt", "cunts", "dick", "dickhead", "dicks", "dildo", "fag", "faggot", "faggots", "fags", "fck", "fuck", "fucked", "fucker", "fuckers", "fuckin", "fucking", "fucks", "fuk", "motherfucker", "motherfuckers", "nigga", "niggas", "nigger", "niggers", "porn", "pussies", "pussy", "retard", "retarded", "retards", "shit", "shits", "shitty", "slut", "sluts", "stfu", "twat", "wanker", "whore", "whores"]));
+    const BAD_EN = new Set(ROOTS.concat(["asshole", "assholes", "bastard", "bastards", "bitch", "bitches", "bullshit", "cock", "cocks", "cunt", "cunts", "dick", "dickhead", "dicks", "dildo", "fag", "faggot", "faggots", "fags", "fck", "fuck", "fucked", "fucker", "fuckers", "fuckin", "fucking", "fucks", "fuk", "motherfucker", "motherfuckers", "nigga", "niggas", "nigger", "niggers", "porn", "pussies", "pussy", "retard", "retarded", "retards", "shit", "shits", "shitty", "slut", "sluts", "stfu", "twat", "wanker", "whore", "whores", "penis", "tits", "titties", "boobs", "cum", "horny", "milf", "wank", "wanking", "bollocks", "arse", "arsehole", "dumbass", "jackass", "bitchass", "kys", "nudes", "xxx"]));
+
     // „Watch your tone, buddy”: välk, pilt ja äikese heli (Richard Humphries, „Nosferatu thunderclap”, CC BY 4.0)
     // heli mängitakse Web Audio kaudu, et pildi raputus järgiks heli valjust (vaikne heli = pilt paigal)
     let ac = null, buf = null;
@@ -11683,6 +11795,8 @@ if (!FIREBASE_CONFIG) {
         } catch (e) { setTimeout(end, 2500); }
       })();
     }
+
+    // ---------- abifunktsioonid ----------
     const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     function ago(ts) {
       if (!ts || !ts.toMillis) return t('just praegu');
@@ -11692,14 +11806,66 @@ if (!FIREBASE_CONFIG) {
       if (s < 86400) return t('{n} h tagasi', { n: Math.floor(s / 3600) });
       const d = ts.toDate(); return d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear();
     }
-    const who = (d) => d.anon ? '<span class="fo-anon">' + t('Anonüümne') + '</span>' : '<b>' + esc(d.kasutaja) + '</b>';
+    const full = (ts) => (ts && ts.toDate ? ts.toDate().toLocaleString('et-EE', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '');
+    const timeEl = (ts) => '<time title="' + esc(full(ts)) + '">' + ago(ts) + '</time>';
+    const who = (d) => d.anon ? '<span class="fo-anon">' + t('Anonüümne') + '</span>' : '<b class="fo-name">' + esc(d.kasutaja) + '</b>';
+    function hue(s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.codePointAt(0)) % 360; return h; }
+    function ava(d, sm) {
+      const n = d.anon ? '' : String(d.kasutaja || '');
+      return '<span class="fo-ava' + (sm ? ' sm' : '') + (n ? '' : ' anon') + '" aria-hidden="true"' + (n ? ' style="--ah:' + hue(n) + '"' : '') + '>' + (n ? esc(n[0].toUpperCase()) : '?') + '</span>';
+    }
+    const chip = (x) => '<span class="fo-chip" style="--tc:' + (TCOL[x] || TCOL['Üldine']) + '">' + esc(x) + '</span>';
+    const snip = (s) => { const x = String(s || '').replace(/\s+/g, ' ').trim(); return x.length > 170 ? x.slice(0, 167) + '…' : x; };
     const me = () => auth.currentUser;
+    const BUBBLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
 
-    // teema valik
+    // lingid: vajutada saab ainult https-linke tuntud turvalistele lehtedele, muud on näha tavalise tekstina
+    const SAFE = ['wikipedia.org', 'wikimedia.org', 'wiktionary.org', 'youtube.com', 'youtu.be', 'khanacademy.org', 'geogebra.org', 'desmos.com', 'wolframalpha.com',
+      'ekool.eu', 'edupage.org', 'perg.ee', 'err.ee', 'eki.ee', 'sonaveeb.ee', 'opiq.ee', 'e-koolikott.ee', 'harno.ee', 'hm.ee', 'ut.ee', 'taltech.ee', 'tlu.ee',
+      'riigiteataja.ee', 'stat.ee', 'muis.ee', 'ra.ee', 'digar.ee', 'postimees.ee', 'delfi.ee', 'britannica.com', 'bbc.co.uk', 'bbc.com', 'nationalgeographic.com',
+      'nasa.gov', 'quizlet.com', 'duolingo.com', 'github.com', 'nextonu.github.io', 'welovemath.ee', 'mathsisfun.com', 'physicsclassroom.com', 'phet.colorado.edu',
+      'libretexts.org', 'ptable.com', 'spotify.com', 'imslp.org', 'musopen.org', 'archive.org', 'librivox.org', 'gutenberg.org', 'deepl.com', 'merriam-webster.com',
+      'cambridge.org', 'oxfordlearnersdictionaries.com'];
+    const SAFE_HOST = ['docs.google.com', 'translate.google.com', 'scholar.google.com', 'classroom.google.com'];
+    function safeUrl(raw) {
+      try {
+        const u = new URL(/^www\./i.test(raw) ? 'https://' + raw : raw);
+        if (u.protocol !== 'https:' || u.username || u.password) return null;
+        const h = u.hostname.toLowerCase().replace(/\.$/, '');
+        if (SAFE_HOST.includes(h) || SAFE.some((d) => h === d || h.endsWith('.' + d))) return u;
+      } catch (e) {}
+      return null;
+    }
+    function rich(txt) {
+      const s = String(txt || ''), rx = /(?:https?:\/\/|www\.)[^\s<>"']+/gi;
+      let out = '', last = 0, m;
+      while ((m = rx.exec(s))) {
+        let url = m[0]; const tr = url.match(/[.,;:!?)\]»”'"]+$/); if (tr) url = url.slice(0, -tr[0].length);
+        if (!url) continue;
+        out += esc(s.slice(last, m.index));
+        const u = safeUrl(url);
+        if (u) {
+          let show = u.hostname.replace(/^www\./, '') + (u.pathname.length > 1 ? u.pathname : '') + u.search;
+          if (show.length > 60) show = show.slice(0, 57) + '…';
+          out += '<a class="fo-a" href="' + esc(u.href) + '" target="_blank" rel="noopener noreferrer nofollow ugc">' + esc(show) + '</a>';
+        } else out += '<span class="fo-url" title="' + esc(t('Sellele lingile ei saa vajutada, sest see ei vii tuntud turvalisele lehele.')) + '">' + esc(url) + '</span>';
+        last = m.index + url.length; rx.lastIndex = last;
+      }
+      return out + esc(s.slice(last));
+    }
+
+    // ---------- uus teema ----------
     $('fo-teema').innerHTML = TEEMAD.map((x) => '<option>' + x + '</option>').join('');
-    $('fo-filter').innerHTML = '<option value="kõik">' + t('Kõik teemad') + '</option>' + TEEMAD.map((x) => '<option>' + x + '</option>').join('');
-    $('fo-filter').addEventListener('change', () => { F.filt = $('fo-filter').value; paint(); });
-    $('fo-newbtn').addEventListener('click', () => { F.form.hidden = !F.form.hidden; if (!F.form.hidden) $('fo-title').focus(); });
+    function counter(ta, out) { const f = () => { out.textContent = ta.value.length + ' / ' + ta.maxLength; }; ta.addEventListener('input', f); f(); }
+    counter($('fo-text'), $('fo-cnt'));
+    function showForm(on) {
+      F.form.hidden = !on; $('fo-newbtn').setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (on) { F.form.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); $('fo-title').focus(); }
+    }
+    $('fo-newbtn').addEventListener('click', () => showForm(F.form.hidden));
+    $('fo-cancel').addEventListener('click', () => showForm(false));
+    $('fo-filter').addEventListener('click', (e) => { const b = e.target.closest('button[data-t]'); if (!b) return; F.filt = b.getAttribute('data-t'); paint(); });
+    $('fo-q').addEventListener('input', () => { F.q = $('fo-q').value; paint(); });
 
     async function blockMsg() {
       const u = me(); if (!u) return '';
@@ -11725,69 +11891,97 @@ if (!FIREBASE_CONFIG) {
       return ref.id;
     }
     function errText(e) {
-      if (e && e.code === 'permission-denied') return t('Postitamine ei õnnestunud. Võib-olla postitasid liiga kiiresti (oota 20 sekundit), postituses on keelatud sõna või oled vaigistatud.');
+      if (e && e.code === 'permission-denied') return t('Postitamine ei õnnestunud. Võib-olla postitasid liiga kiiresti (oota 2 sekundit), postituses on keelatud sõna või oled vaigistatud.');
       return (e && e.message) || t('Midagi läks valesti.');
     }
 
     F.form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const out = $('fo-msg'), title = $('fo-title').value.trim(), text = $('fo-text').value.trim();
-      if (!title || !text) { msg(out, t('Kirjuta pealkiri ja küsimus.'), 'err'); return; }
-      const bw = badWord(title + ' ' + text); if (bw) { zap(bw); msg(out, t('Postituses on keelatud sõna: „{w}”. Palun kirjuta viisakalt.', { w: bw }), 'err'); return; }
+      if (!title || !text) { msg(out, t('Kirjuta pealkiri ja tekst.'), 'err'); return; }
+      const bw = badWord(title + '\n' + text); if (bw) { zap(bw); msg(out, t('Postituses on keelatud sõna: „{w}”. Palun kirjuta viisakalt.', { w: bw }), 'err'); return; }
       $('fo-send').disabled = true;
       const bm = await blockMsg(); if (bm) { msg(out, bm, 'err'); $('fo-send').disabled = false; return; }
       msg(out, t('Saadan…'));
       try {
-        await write(['foorum'], { anon: $('fo-anon').checked, teema: $('fo-teema').value, pealkiri: title.slice(0, 120), tekst: text.slice(0, 3000) });
-        $('fo-title').value = ''; $('fo-text').value = ''; $('fo-anon').checked = false;
-        msg(out, t('Postitatud!'), 'ok'); F.form.hidden = true; await load();
+        const id = await write(['foorum'], { anon: $('fo-anon').checked, teema: $('fo-teema').value, pealkiri: title.slice(0, 120), tekst: text.slice(0, 3000) });
+        $('fo-title').value = ''; $('fo-text').value = ''; $('fo-anon').checked = false; $('fo-text').dispatchEvent(new Event('input'));
+        msg(out, ''); showForm(false); F.filt = 'kõik'; F.q = ''; $('fo-q').value = '';
+        await load(); await goTo('foorum/' + id, true);
       } catch (err) { msg(out, errText(err), 'err'); }
       $('fo-send').disabled = false;
     });
 
+    // ---------- nimekiri ----------
     async function load() {
-      F.list.innerHTML = '<p class="muted">' + t('Laen…') + '</p>';
+      if (!F.loaded) F.list.innerHTML = '<p class="muted">' + t('Laen…') + '</p>';
       try {
         const snap = await getDocs(query(collection(db, 'foorum'), orderBy('aeg', 'desc'), limit(60)));
         F.posts = []; snap.forEach((d) => F.posts.push(Object.assign({ id: d.id }, d.data())));
+        F.posts.forEach((p) => { p.bad = badWord(p.pealkiri + '\n' + p.tekst); });
         F.loaded = true; paint();
-        F.posts.forEach(async (p) => {
-          try { const c = await getCountFromServer(collection(db, 'foorum', p.id, 'vastused')); p.n = c.data().count; const el = F.list.querySelector('[data-id="' + p.id + '"] .fo-n'); if (el) el.textContent = t('{n} vastust', { n: p.n }); } catch (e) {}
+        if (A.isAdmin) scanAll();
+        else F.posts.forEach(async (p) => {
+          try { const c = await getCountFromServer(collection(db, 'foorum', p.id, 'vastused')); p.n = c.data().count; setCount(p); } catch (e) {}
         });
       } catch (e) { F.list.innerHTML = '<p class="msg err">' + t('Foorumit ei õnnestunud laadida.') + '</p>'; }
     }
+    function setCount(p) { const el = F.list.querySelector('[data-id="' + p.id + '"] .fo-n'); if (el) el.textContent = p.n; }
+    const visible = (p) => A.isAdmin || !p.bad;
+    const flagBtn = (path) => '<button type="button" class="fo-flag" data-p="' + path + '" title="' + esc(t('Teata lehe tegijale, kui siin on midagi sobimatut')) + '">⚑ ' + t('Teata') + '</button>';
     function adminBtns(path) {
       if (!A.isAdmin) return '';
       return '<span class="fo-adm"><button type="button" data-a="who" data-p="' + path + '">' + t('Kes?') + '</button><button type="button" data-a="del" data-p="' + path + '">' + t('Kustuta') + '</button></span>';
     }
-    function paint() {
-      const list = F.posts.filter((p) => F.filt === 'kõik' || p.teema === F.filt);
-      F.list.innerHTML = list.length ? list.map((p) => '<article class="fo-post" data-id="' + p.id + '">' +
-        '<div class="fo-meta"><span class="fo-teema">' + esc(p.teema) + '</span>' + who(p) + ' · ' + ago(p.aeg) + '</div>' +
-        '<h3 class="fo-title"><button type="button" class="fo-open" aria-expanded="false">' + esc(p.pealkiri) + '</button></h3>' +
-        '<div class="fo-body" hidden><p class="fo-text">' + esc(p.tekst) + '</p><div class="fo-acts"><button type="button" class="fo-flag" data-p="foorum/' + p.id + '">⚑ ' + t('Teata') + '</button>' + adminBtns('foorum/' + p.id) + '</div><div class="fo-replies"></div></div>' +
-        '<div class="fo-foot"><span class="fo-n">' + (p.n !== undefined ? t('{n} vastust', { n: p.n }) : '') + '</span></div></article>').join('')
-        : '<p class="muted">' + (F.filt === 'kõik' ? t('Foorum on veel tühi. Esita esimene küsimus!') : t('Selles teemas pole veel küsimusi.')) + '</p>';
+    const badTag = (w) => w ? '<span class="fo-flagged" title="' + esc(t('Seda näed ainult sina (admin). Teistele on see peidetud.')) + '">' + t('Filter: „{w}”', { w: esc(w) }) + '</span>' : '';
+    function paintChips() {
+      const c = {}; let all = 0;
+      F.posts.filter(visible).forEach((p) => { c[p.teema] = (c[p.teema] || 0) + 1; all++; });
+      if (F.filt !== 'kõik' && !c[F.filt]) F.filt = 'kõik';
+      $('fo-filter').innerHTML = '<button type="button" data-t="kõik" aria-pressed="' + (F.filt === 'kõik') + '">' + t('Kõik') + ' <span>' + all + '</span></button>' +
+        TEEMAD.filter((x) => c[x]).map((x) => '<button type="button" data-t="' + x + '" style="--tc:' + TCOL[x] + '" aria-pressed="' + (F.filt === x) + '">' + x + ' <span>' + c[x] + '</span></button>').join('');
     }
-    async function openPost(art) {
+    function card(p) {
+      return '<article class="fo-post' + (p.bad ? ' fo-isbad' : '') + '" data-id="' + p.id + '">' + ava(p) +
+        '<div class="fo-main"><div class="fo-meta">' + chip(p.teema) + who(p) + '<span class="fo-dot">·</span>' + timeEl(p.aeg) + badTag(p.bad) + '</div>' +
+        '<h3 class="fo-title"><button type="button" class="fo-open" aria-expanded="false">' + esc(p.pealkiri) + '</button></h3>' +
+        '<p class="fo-snip">' + esc(snip(p.tekst)) + '</p>' +
+        '<div class="fo-body" hidden><div class="fo-text">' + rich(p.tekst) + '</div><div class="fo-acts">' + flagBtn('foorum/' + p.id) + adminBtns('foorum/' + p.id) + '</div><div class="fo-replies"></div></div></div>' +
+        '<button type="button" class="fo-count" aria-label="' + esc(t('Ava vastused')) + '">' + BUBBLE + '<span class="fo-n">' + (p.n !== undefined ? p.n : '') + '</span></button></article>';
+    }
+    function paint() {
+      paintChips();
+      const q = F.q.trim().toLowerCase();
+      const list = F.posts.filter((p) => visible(p) && (F.filt === 'kõik' || p.teema === F.filt) && (!q || (p.pealkiri + ' ' + p.tekst + ' ' + (p.anon ? '' : p.kasutaja)).toLowerCase().includes(q)));
+      F.list.innerHTML = list.length ? list.map(card).join('')
+        : '<div class="fo-empty"><p>' + (q ? t('Otsingule „{q}” ei leitud midagi.', { q: esc(F.q.trim()) }) : F.filt === 'kõik' ? t('Foorum on veel tühi. Alusta esimest teemat!') : t('Selles aines pole veel teemasid.')) + '</p></div>';
+    }
+    async function openPost(art, force) {
       const body = art.querySelector('.fo-body'), btn = art.querySelector('.fo-open');
-      body.hidden = !body.hidden; btn.setAttribute('aria-expanded', body.hidden ? 'false' : 'true');
-      if (body.hidden) return;
-      await loadReplies(art);
+      const open = force || body.hidden;
+      body.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); art.classList.toggle('is-open', open);
+      if (open) await loadReplies(art);
+    }
+    function reply(id, r) {
+      const path = 'foorum/' + id + '/vastused/' + r.id, bw = badWord(r.tekst);
+      if (bw && !A.isAdmin) return '<div class="fo-reply" data-r="' + r.id + '">' + ava({ anon: true }, true) + '<div class="fo-rmain"><p class="fo-hidden">' + t('Vastus on peidetud, sest selles on sobimatu sõna.') + '</p></div></div>';
+      return '<div class="fo-reply' + (bw ? ' fo-isbad' : '') + '" data-r="' + r.id + '">' + ava(r, true) + '<div class="fo-rmain"><div class="fo-meta">' + who(r) + '<span class="fo-dot">·</span>' + timeEl(r.aeg) + badTag(bw) + '</div>' +
+        '<div class="fo-text">' + rich(r.tekst) + '</div><div class="fo-acts">' + flagBtn(path) + adminBtns(path) + '</div></div></div>';
     }
     async function loadReplies(art) {
       const id = art.getAttribute('data-id'), box = art.querySelector('.fo-replies');
-      box.innerHTML = '<p class="muted">' + t('Laen vastuseid…') + '</p>';
+      if (!box.children.length) box.innerHTML = '<p class="muted">' + t('Laen vastuseid…') + '</p>';
       try {
         const snap = await getDocs(query(collection(db, 'foorum', id, 'vastused'), orderBy('aeg', 'asc')));
         const rs = []; snap.forEach((d) => rs.push(Object.assign({ id: d.id }, d.data())));
-        box.innerHTML = rs.map((r) => '<div class="fo-reply"><div class="fo-meta">' + who(r) + ' · ' + ago(r.aeg) + '</div><p class="fo-text">' + esc(r.tekst) + '</p>' +
-          '<div class="fo-acts"><button type="button" class="fo-flag" data-p="foorum/' + id + '/vastused/' + r.id + '">⚑ ' + t('Teata') + '</button>' + adminBtns('foorum/' + id + '/vastused/' + r.id) + '</div></div>').join('') +
+        box.innerHTML = '<h4 class="fo-rh">' + (rs.length ? t('{n} vastust', { n: rs.length }) : t('Vastuseid veel pole.')) + '</h4>' + rs.map((r) => reply(id, r)).join('') +
           (me() ? '<form class="fo-rform"><label class="vh" for="fr-' + id + '">' + t('Vastus') + '</label><textarea id="fr-' + id + '" maxlength="2000" rows="3" placeholder="' + esc(t('Kirjuta vastus…')) + '"></textarea>' +
-            '<div class="row"><label class="fo-anonl">' + t('Vasta anonüümselt') + ' <input type="checkbox" class="fo-ranon"></label><button type="submit" class="btn">' + t('Vasta') + '</button></div><p class="msg"></p></form>'
-            : '<p class="muted">' + t('Vastamiseks logi avalehel sisse.') + '</p>');
-        const p = F.posts.find((x) => x.id === id); if (p) { p.n = rs.length; art.querySelector('.fo-n').textContent = t('{n} vastust', { n: rs.length }); }
-        const f = box.querySelector('.fo-rform'); if (f) f.addEventListener('submit', async (e) => {
+            '<div class="fo-formfoot"><label class="fo-anonl"><input type="checkbox" class="fo-ranon"> ' + t('Vasta anonüümselt') + '</label><span class="fo-cnt"></span><button type="submit" class="btn">' + t('Vasta') + '</button></div><p class="msg" role="status"></p></form>'
+            : '<p class="fo-loginnote">' + t('Vastamiseks logi avalehel sisse.') + '</p>');
+        const p = F.posts.find((x) => x.id === id); if (p) { p.n = rs.length; setCount(p); }
+        const f = box.querySelector('.fo-rform'); if (!f) return;
+        counter(f.querySelector('textarea'), f.querySelector('.fo-cnt'));
+        f.addEventListener('submit', async (e) => {
           e.preventDefault();
           const out = f.querySelector('.msg'), text = f.querySelector('textarea').value.trim();
           if (!text) return;
@@ -11795,17 +11989,46 @@ if (!FIREBASE_CONFIG) {
           const sb = f.querySelector('button[type=submit]'); if (sb.disabled) return; sb.disabled = true;
           const bm = await blockMsg(); if (bm) { msg(out, bm, 'err'); sb.disabled = false; return; }
           try { await write(['foorum', id, 'vastused'], { anon: f.querySelector('.fo-ranon').checked, tekst: text.slice(0, 2000) }); await loadReplies(art); }
-          catch (err) { msg(out, errText(err), 'err'); f.querySelector('button[type=submit]').disabled = false; }
+          catch (err) { msg(out, errText(err), 'err'); sb.disabled = false; }
         });
       } catch (e) { box.innerHTML = '<p class="msg err">' + t('Vastuseid ei õnnestunud laadida.') + '</p>'; }
     }
-    async function flag(path) {
-      if (!me()) { alert(t('Teatamiseks logi sisse.')); return; }
-      const why = prompt(t('Miks sellest teatad? (nt solvav, rämps, vale info)'));
-      if (why === null) return;
-      try { await addDoc(collection(db, 'foorumiteated'), { tee: path, pohjus: why.trim().slice(0, 300) || '-', uid: me().uid, aeg: serverTimestamp() }); alert(t('Aitäh! Teade saadeti lehe tegijale.')); }
-      catch (e) { alert(t('Teatamine ei õnnestunud.')); }
+    // ava teema ja too postitus või vastus nähtavale (admini „Ava foorumis” ja pärast postitamist)
+    async function goTo(path, quiet) {
+      const seg = path.split('/'), id = seg[1], rid = seg[3];
+      if (!F.list.querySelector('[data-id="' + id + '"]')) { F.filt = 'kõik'; F.q = ''; $('fo-q').value = ''; paint(); }
+      const art = F.list.querySelector('[data-id="' + id + '"]');
+      if (!art) { if (!quiet) alert(t('Postitust enam pole.')); return; }
+      await openPost(art, true);
+      const el = (rid && art.querySelector('.fo-reply[data-r="' + rid + '"]')) || art;
+      el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      el.classList.remove('fo-hl'); void el.offsetWidth; el.classList.add('fo-hl');
     }
+
+    // ---------- teatamine ----------
+    const WHY = ['Roppus', 'Solvav', 'Rämps', 'Vale info', 'Isikuandmed', 'Muu'];
+    function flagForm(btn) {
+      const acts = btn.closest('.fo-acts'), next = acts.nextElementSibling;
+      if (next && next.classList.contains('fo-flagf')) { next.remove(); return; }
+      const f = document.createElement('form'); f.className = 'fo-flagf';
+      if (!me()) { f.innerHTML = '<p>' + t('Teatamiseks logi avalehel sisse.') + '</p>'; acts.after(f); setTimeout(() => f.remove(), 4000); return; }
+      f.innerHTML = '<p class="fo-ff-h">' + t('Miks sellest teatad?') + '</p><div class="fo-why">' + WHY.map((w, i) => '<label><input type="radio" name="why" value="' + w + '"' + (i ? '' : ' checked') + '> ' + t(w) + '</label>').join('') + '</div>' +
+        '<label class="vh" for="fo-whyx">' + t('Täpsustus') + '</label><input class="fo-whyx" id="fo-whyx" maxlength="200" placeholder="' + esc(t('Täpsustus (ei pea)')) + '">' +
+        '<div class="fo-formfoot"><button type="button" class="btn sec fo-x">' + t('Tühista') + '</button><button type="submit" class="btn">' + t('Saada teade') + '</button></div><p class="msg" role="status"></p>';
+      acts.after(f);
+      f.querySelector('.fo-x').addEventListener('click', () => f.remove());
+      f.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const w = (f.querySelector('input[name=why]:checked') || {}).value || 'Muu', x = f.querySelector('.fo-whyx').value.trim();
+        try {
+          await addDoc(collection(db, 'foorumiteated'), { tee: btn.getAttribute('data-p'), pohjus: (w + (x ? ': ' + x : '')).slice(0, 300), uid: me().uid, aeg: serverTimestamp() });
+          f.innerHTML = '<p class="msg ok">' + t('Aitäh! Teade saadeti lehe tegijale.') + '</p>'; setTimeout(() => f.remove(), 3500);
+          if (A.isAdmin) loadAdmin();
+        } catch (err) { msg(f.querySelector('.msg'), t('Teatamine ei õnnestunud.'), 'err'); }
+      });
+    }
+
+    // ---------- admin ----------
     async function delPath(path) {
       const seg = path.split('/');
       if (seg.length === 2) {
@@ -11825,72 +12048,125 @@ if (!FIREBASE_CONFIG) {
       await setDoc(doc(db, 'foorumikeelud', uid), data);
     }
     F.list.addEventListener('click', async (e) => {
-      const o = e.target.closest('.fo-open'); if (o) { openPost(o.closest('.fo-post')); return; }
-      const fl = e.target.closest('.fo-flag'); if (fl) { flag(fl.getAttribute('data-p')); return; }
+      const o = e.target.closest('.fo-open, .fo-snip, .fo-count'); if (o) { openPost(o.closest('.fo-post')); return; }
+      const fl = e.target.closest('.fo-flag'); if (fl) { flagForm(fl); return; }
       const ad = e.target.closest('.fo-adm button'); if (!ad || !A.isAdmin) return;
       const path = ad.getAttribute('data-p');
       if (ad.getAttribute('data-a') === 'del') {
         if (!confirm(t('Kustutada see jäädavalt?'))) return;
-        try { await delPath(path); await load(); } catch (err) { alert(t('Kustutamine ei õnnestunud.')); }
+        try { await delPath(path); await load(); loadAdmin(); } catch (err) { alert(t('Kustutamine ei õnnestunud.')); }
       } else {
         const w = await whoIs(path).catch(() => null); if (!w) { alert(t('Autorit ei leitud.')); return; }
         modMenu(ad.parentNode, w);
       }
     });
+    const MODBTN = () => '<button type="button" data-h="1">' + t('vaigista 1 h') + '</button><button type="button" data-h="24">' + t('1 päev') + '</button><button type="button" data-h="168">' + t('7 päeva') + '</button><button type="button" data-k="1">' + t('keela') + '</button>';
+    async function doBlock(b, uid, name) {
+      const keeld = b.hasAttribute('data-k');
+      if (!confirm(keeld ? t('Keelata {u} foorumis jäädavalt?', { u: name }) : t('Vaigistada {u}?', { u: name }))) return false;
+      await block(uid, name, keeld ? 'keeld' : 'vaigistus', +b.getAttribute('data-h'));
+      return true;
+    }
     function modMenu(where, w) {
       const old = where.querySelector('.fo-mod'); if (old) { old.remove(); return; }
       const box = document.createElement('span'); box.className = 'fo-mod';
-      box.innerHTML = '<b>' + esc(w.kasutaja) + '</b>: <button type="button" data-h="1">' + t('Vaigista 1 h') + '</button><button type="button" data-h="24">' + t('1 päev') + '</button><button type="button" data-h="168">' + t('7 päeva') + '</button><button type="button" data-k="1">' + t('Keela') + '</button>';
+      box.innerHTML = '<b>' + esc(w.kasutaja) + '</b>: ' + MODBTN();
       box.addEventListener('click', async (e) => {
         const b = e.target.closest('button'); if (!b) return;
-        const keeld = b.hasAttribute('data-k');
-        if (!confirm(keeld ? t('Keelata {u} foorumis jäädavalt?', { u: w.kasutaja }) : t('Vaigistada {u}?', { u: w.kasutaja }))) return;
-        try { await block(w.uid, w.kasutaja, keeld ? 'keeld' : 'vaigistus', +b.getAttribute('data-h')); box.innerHTML = '✓ ' + esc(w.kasutaja) + ' ' + (keeld ? t('keelatud') : t('vaigistatud')); loadAdmin(); }
+        try { if (await doBlock(b, w.uid, w.kasutaja)) { box.innerHTML = '✓ ' + esc(w.kasutaja) + ' ' + (b.hasAttribute('data-k') ? t('keelatud') : t('vaigistatud')); loadAdmin(); } }
         catch (err) { alert(t('Ei õnnestunud.')); }
       });
       where.appendChild(box);
     }
-    // admini paneel: teated ning vaigistatud ja keelatud kasutajad
+    // teatatud või filtri leitud postitus: kontekst, terve tekst, autor ja nupud
+    async function itemInfo(path) {
+      const seg = path.split('/');
+      const s = await getDoc(doc(db, ...seg)); if (!s.exists()) return null;
+      const d = s.data(), reply = seg.length > 2;
+      let title = d.pealkiri;
+      if (reply) { const p = F.posts.find((x) => x.id === seg[1]); title = p ? p.pealkiri : ((await getDoc(doc(db, 'foorum', seg[1]))).data() || {}).pealkiri; }
+      const w = await whoIs(path).catch(() => null);
+      return { d, reply, title: title || '', w };
+    }
+    function itemCard(path, it, head, report, ids) {
+      const name = it.w ? it.w.kasutaja : (it.d.kasutaja || '?'), text = it.reply ? it.d.tekst : it.d.pealkiri + '\n\n' + it.d.tekst, bw = badWord(text);
+      return '<div class="fo-rcard" data-p="' + esc(path) + '"' + (ids ? ' data-ids="' + ids.join(',') + '"' : '') + (it.w ? ' data-uid="' + esc(it.w.uid) + '" data-name="' + esc(it.w.kasutaja) + '"' : '') + '>' + head +
+        '<p class="fo-rc-ctx">' + (it.reply ? t('Vastus teemas') : t('Teema')) + ' <b>„' + esc(it.title) + '”</b> · ' + t('kirjutas') + ' <b>' + esc(name) + '</b>' + (it.d.anon ? ' ' + t('(teistele anonüümne)') : '') + ' · ' + timeEl(it.d.aeg) + '</p>' +
+        '<blockquote class="fo-rc-q">' + (bw ? badTag(bw) + '\n' : '') + esc(text) + '</blockquote>' +
+        '<div class="fo-rc-acts"><button type="button" data-a="go">' + t('Ava foorumis') + '</button><button type="button" data-a="delpost" class="danger">' + t('Kustuta postitus') + '</button>' +
+        (it.w ? '<span class="fo-rc-mod">' + t('Autor:') + ' ' + MODBTN() + '</span>' : '') +
+        (report ? '<button type="button" data-a="ok">' + t('Jäta alles') + '</button>' : '') + '</div></div>';
+    }
     async function loadAdmin() {
       if (!A.isAdmin) { F.adm.hidden = true; return; }
       F.adm.hidden = false;
       const tb = $('fo-reports'), kb = $('fo-blocks');
       try {
         const rs = await getDocs(query(collection(db, 'foorumiteated'), orderBy('aeg', 'desc'), limit(50)));
-        tb.innerHTML = rs.empty ? '<p class="muted">' + t('Teateid pole.') + '</p>' : rs.docs.map((d) => {
-          const x = d.data();
-          return '<div class="fo-rep" data-r="' + d.id + '" data-p="' + esc(x.tee) + '"><span>' + ago(x.aeg) + ': „' + esc(x.pohjus) + '” · <code>' + esc(x.tee) + '</code></span><span class="fo-adm"><button type="button" data-a="go">' + t('Vaata') + '</button><button type="button" data-a="delpost">' + t('Kustuta postitus') + '</button><button type="button" data-a="ok">' + t('Jäta alles') + '</button></span></div>';
-        }).join('');
+        const groups = new Map();
+        rs.forEach((d) => { const x = d.data(), g = groups.get(x.tee) || { path: x.tee, ids: [], why: [], aeg: x.aeg }; g.ids.push(d.id); g.why.push(x.pohjus); groups.set(x.tee, g); });
+        const cards = await Promise.all([...groups.values()].map(async (g) => {
+          const why = [...new Set(g.why)].map((w) => '„' + esc(w) + '”').join(', ');
+          const head = '<div class="fo-rc-h"><span class="fo-badge rep">⚑ ' + (g.ids.length > 1 ? t('{n} teadet', { n: g.ids.length }) : t('Teade')) + '</span><span class="fo-rc-why">' + why + '</span>' + timeEl(g.aeg) + '</div>';
+          const it = await itemInfo(g.path).catch(() => null);
+          if (!it) return '<div class="fo-rcard" data-p="' + esc(g.path) + '" data-ids="' + g.ids.join(',') + '">' + head + '<p class="fo-rc-ctx">' + t('Seda postitust enam pole (kustutatud).') + '</p><div class="fo-rc-acts"><button type="button" data-a="ok">' + t('Eemalda teade') + '</button></div></div>';
+          return itemCard(g.path, it, head, true, g.ids);
+        }));
+        tb.innerHTML = cards.length ? cards.join('') : '<p class="muted">' + t('Teateid pole.') + '</p>';
+        $('fo-adm-n').textContent = groups.size ? t('{n} teadet ootab', { n: groups.size }) : '';
         const ks = await getDocs(collection(db, 'foorumikeelud'));
         kb.innerHTML = ks.empty ? '<p class="muted">' + t('Kedagi pole vaigistatud ega keelatud.') + '</p>' : ks.docs.map((d) => {
           const x = d.data(), aktiivne = x.tyyp === 'keeld' || (x.kuni && x.kuni.toMillis() > Date.now());
           return '<div class="fo-rep" data-u="' + d.id + '"><span><b>' + esc(x.kasutaja || d.id) + '</b> · ' + (x.tyyp === 'keeld' ? t('keelatud') : t('vaigistatud kuni {k}', { k: x.kuni.toDate().toLocaleString('et-EE') })) + (aktiivne ? '' : ' ' + t('(aegunud)')) + '</span><span class="fo-adm"><button type="button" data-a="unblock">' + t('Eemalda') + '</button></span></div>';
         }).join('');
       } catch (e) { tb.innerHTML = '<p class="msg err">' + t('Ei õnnestunud laadida (kas reeglid on avaldatud?).') + '</p>'; }
+      if (F.loaded) scanAll();
+    }
+    // admin: otsi kõigist postitustest ja vastustest keelatud sõnu (ka vanadest, enne filtri parandust kirjutatud)
+    async function scanAll() {
+      if (!A.isAdmin) return;
+      const run = ++F.scan, found = [];
+      for (const p of F.posts) {
+        if (p.bad) found.push({ path: 'foorum/' + p.id, w: p.bad });
+        try {
+          const snap = await getDocs(collection(db, 'foorum', p.id, 'vastused'));
+          p.n = snap.size; setCount(p);
+          snap.forEach((d) => { const w = badWord(d.data().tekst); if (w) found.push({ path: 'foorum/' + p.id + '/vastused/' + d.id, w }); });
+        } catch (e) {}
+        if (run !== F.scan) return;
+      }
+      const cards = await Promise.all(found.map(async (x) => {
+        const it = await itemInfo(x.path).catch(() => null); if (!it) return '';
+        return itemCard(x.path, it, '<div class="fo-rc-h"><span class="fo-badge auto">' + t('Filter') + '</span><span class="fo-rc-why">„' + esc(x.w) + '”</span>' + timeEl(it.d.aeg) + '</div>', false);
+      }));
+      if (run !== F.scan) return;
+      $('fo-auto').innerHTML = found.length ? cards.join('') : '<p class="muted">' + t('Keelatud sõnu ei leitud.') + '</p>';
+      $('fo-auto-n').textContent = found.length ? ' (' + found.length + ')' : '';
     }
     F.adm.addEventListener('click', async (e) => {
-      const b = e.target.closest('button[data-a]'); if (!b) return;
-      const row = b.closest('.fo-rep'), a = b.getAttribute('data-a');
+      const b = e.target.closest('button'); if (!b) return;
+      const row = b.closest('.fo-rcard, .fo-rep'); if (!row) return;
+      const a = b.getAttribute('data-a');
       try {
         if (a === 'unblock') { await deleteDoc(doc(db, 'foorumikeelud', row.getAttribute('data-u'))); return loadAdmin(); }
-        const path = row.getAttribute('data-p'), rid = row.getAttribute('data-r');
-        if (a === 'go') {
-          const id = path.split('/')[1]; F.filt = 'kõik'; $('fo-filter').value = 'kõik'; paint();
-          const art = F.list.querySelector('[data-id="' + id + '"]');
-          if (!art) { alert(t('Postitust enam pole.')); return; }
-          art.scrollIntoView({ block: 'center' }); if (art.querySelector('.fo-body').hidden) openPost(art);
-          art.classList.add('fo-hl'); setTimeout(() => art.classList.remove('fo-hl'), 2500);
+        const path = row.getAttribute('data-p'), ids = (row.getAttribute('data-ids') || '').split(',').filter(Boolean);
+        if (a === 'go') { await goTo(path); return; }
+        if (b.hasAttribute('data-h') || b.hasAttribute('data-k')) {
+          if (await doBlock(b, row.getAttribute('data-uid'), row.getAttribute('data-name'))) { b.closest('.fo-rc-mod').innerHTML = '✓ ' + esc(row.getAttribute('data-name')) + ' ' + (b.hasAttribute('data-k') ? t('keelatud') : t('vaigistatud')); loadAdmin(); }
           return;
         }
         if (a === 'delpost') { if (!confirm(t('Kustutada see jäädavalt?'))) return; await delPath(path).catch(() => {}); }
-        await deleteDoc(doc(db, 'foorumiteated', rid));
-        await loadAdmin(); if (a === 'delpost') await load();
+        if (a === 'delpost' || a === 'ok') {
+          for (const id of ids) await deleteDoc(doc(db, 'foorumiteated', id));
+          if (a === 'delpost') await load();
+          await loadAdmin();
+        }
       } catch (err) { alert(t('Ei õnnestunud.')); }
     });
 
     function ui() {
       const u = me();
-      F.login.hidden = !!u; $('fo-newbtn').hidden = !u; if (!u) F.form.hidden = true;
+      F.login.hidden = !!u; $('fo-newbtn').hidden = !u; if (!u) showForm(false);
       if (location.hash === '#foorum') { loadAdmin(); if (F.loaded) paint(); }
     }
     A.foorumAdmin = ui;
