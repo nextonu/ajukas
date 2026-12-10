@@ -369,7 +369,7 @@ footer{max-width:70ch;margin-top:40px;font-size:13px;color:var(--muted);font-fam
 .sg-type{display:flex;flex-wrap:wrap;gap:6px}
 .sg-type button{font:inherit;font-size:13px;color:var(--text);background:var(--bg);border:1px solid var(--line2);border-radius:999px;padding:4px 11px;cursor:pointer}
 .sg-type button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#000;font-weight:600}
-.solz{cursor:pointer;transition:border-color .15s}.solz:hover{border-color:var(--sub)!important}.solz:focus-visible{outline:2px solid var(--brand);outline-offset:2px}.solz-box:focus{outline:none}.solz-box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;width:min(94vw,1150px);max-height:94vh;overflow:auto;box-sizing:border-box}.solz-in{zoom:var(--z,1.6);margin:0 auto}.solz-in.exq{background:none;border:0;padding:0;margin:0 auto;max-width:none}.solz-in .sol ol{margin:0}.solz-in .sol li{margin:0}@media (max-width:600px){.solz-box{width:100%;padding:8px 4px}}.sol-hint{color:var(--muted);font-size:13px;margin:-6px 0 12px}
+.solz{cursor:pointer;transition:border-color .15s}.solz:hover{border-color:var(--sub)!important}.solz:focus-visible{outline:2px solid var(--brand);outline-offset:2px}.solz-box:focus{outline:none}.solz-box{cursor:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;width:min(94vw,1150px);max-height:94vh;overflow:auto;box-sizing:border-box}.solz-in{zoom:var(--z,1.6);margin:0 auto}.solz-in.exq{background:none;border:0;padding:0;margin:0 auto;max-width:none}.solz-in .sol ol{margin:0}.solz-in .sol li{margin:0}@media (max-width:600px){.solz-box{width:100%;padding:8px 4px}}.sol-hint{color:var(--muted);font-size:13px;margin:-6px 0 12px}
 .sol-mode{align-items:center;margin:2px 0 12px}.sol-mode>span{color:var(--muted);font-size:13px;margin-right:2px}.sol ol.sol-lyh{display:none}[data-sol="lyh"] .sol ol.sol-lyh{display:block}[data-sol="lyh"] .sol ol.sol-pikk{display:none}
 #v-home .homemain>.disclaimer{margin-top:16px}
 .subjcard:focus-visible{outline:1px solid var(--key);outline-offset:1px}
@@ -11976,7 +11976,7 @@ function open(li){
   document.documentElement.style.overflow="hidden";
   function close(){ov.remove();document.documentElement.style.overflow="";document.removeEventListener("keydown",key);li.focus();}
   function key(e){if(e.key==="Escape")close();}
-  ov.addEventListener("click",close);document.addEventListener("keydown",key);box.focus();
+  var dn=null;ov.addEventListener("pointerdown",function(e){var sel=getSelection();dn={x:e.clientX,y:e.clientY,t:Date.now(),s:!!(sel&&String(sel).length)};});ov.addEventListener("click",function(e){var d=dn;dn=null;var sel=getSelection();if(sel&&String(sel).length)return;if(d){if(d.s)return;if(Math.abs(e.clientX-d.x)>6||Math.abs(e.clientY-d.y)>6)return;if(Date.now()-d.t>350)return;}close();});document.addEventListener("keydown",key);box.focus();
 }
 document.querySelectorAll(".exq .sol ol>li").forEach(function(li){
   if(!li.querySelector(".mx"))return;li.classList.add("solz");li.tabIndex=0;li.setAttribute("role","button");li.title="Klõpsa, et suurelt näha";
