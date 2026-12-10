@@ -4,6 +4,10 @@
   python tools/teade.py valjas           # peida kohe ja anna kõigile teada, et lehel on uut (ajukas-ver)
   python tools/teade.py versioon         # ainult ajukas-ver edasi: kõigil tuleb „Värskenda”
 
+Commit, mille sõnumis on [admin], muudab ainult seda, mida näeb admin (nt kohalolu graafik).
+Selle pärast õpilastele „Värskenda” teadet ei tule: valjas ja versioon.yml jätavad need vahele.
+Kui pärast viimast ajukas-ver tõstmist on ainult [admin] commitid, ei tõsta valjas versiooni.
+
 Väikeste muudatuste peale ajukas-ver ei muutu, seega tavakasutajad teadet ei näe
 (arendusrežiimis näeb admin iga muudatust). Teade tuleb kõigile alles siis, kui ajukas-ver muutub.
 
@@ -32,8 +36,22 @@ def versioon():
 if len(sys.argv) > 1 and sys.argv[1] == 'versioon':
     versioon()
     sys.exit(0)
+def avalikke():
+    """Mitu commitit pärast viimast ajukas-ver tõstmist muutis index.html-i ja pole [admin]."""
+    import subprocess
+    g = lambda *a: subprocess.run(['git', '-C', ROOT] + list(a), capture_output=True, text=True, encoding='utf-8').stdout.strip()
+    ver = g('log', '-1', '--format=%H', '-Gname="ajukas-ver"', '--', 'index.html')
+    if not ver:
+        return 1
+    return len(g('log', '--format=%H', '--invert-grep', '--grep=\\[admin\\]', ver + '..HEAD', '--', 'index.html').split())
+
+
 if len(sys.argv) > 1 and sys.argv[1] == 'valjas':
-    versioon()
+    n = avalikke()
+    if n:
+        versioon()
+    else:
+        print('ainult [admin] muudatused: ajukas-ver jääb samaks, õpilastele teadet ei tule')
     d = {'aktiivne': False}
 else:
     mins = int(sys.argv[2]) if len(sys.argv) > 2 else 15

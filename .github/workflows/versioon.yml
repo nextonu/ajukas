@@ -25,8 +25,9 @@ jobs:
       - name: Tõsta ajukas-ver, kui viimasest muudatusest on üle 30 min
         run: |
           # viimane commit, mis muutis ajukas-ver rida; kas pärast seda on index.html veel muutunud?
+          # [admin] commit-sõnumis = muudatus, mida näeb ainult admin: selle pärast õpilastele teadet ei tule
           ver=$(git log -1 --format=%H -G'name="ajukas-ver"' -- index.html)
-          last=$(git log -1 --format=%ct "$ver"..HEAD -- index.html)
+          last=$(git log -1 --format=%ct --invert-grep --grep='\[admin\]' "$ver"..HEAD -- index.html)
           if [ -z "$last" ]; then echo "uusi muudatusi pole"; exit 0; fi
           age=$(( $(date +%s) - last ))
           echo "viimasest muudatusest $((age / 60)) min"
