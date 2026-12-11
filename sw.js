@@ -2,7 +2,7 @@
 // Alati proovitakse enne võrku (nii tulevad uuendused kohe), võrgu puudumisel antakse viimane salvestatud versioon.
 const CACHE = 'ajukas-v1';
 // 'ajukas-audio': audioraamatu allalaaditud peatükid (leht haldab ise), seda ei kustutata
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'og.png', 'qr.svg', 'tunniplaan.json'];
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'og.png', 'qr.svg', 'tunniplaan.json', 'louna.json'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));

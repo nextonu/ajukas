@@ -67,3 +67,7 @@ Ainete lühendid, konto statistika, „Viita” nupp, kordamisplaan, mälukaardi
 - Matemaatikas: valemid heledad (`.mx`), jagamine murruna (`.frac`), tulemused eraldi ridadel, selgita „miks”.
 - Keemias: klassikaline struktuurivalem täisnurkadega; „graafiline valem” = joonvalem. Arvutis on joonised teksti kõrval, telefonis all.
 - Visuaalsed suured muudatused näita enne kasutajale; väikesed nihked võib kohe üles panna.
+
+## Koolilõuna
+
+Nupp „Lõuna” avalehel näitab faili `louna.json`. Selle teeb `tools/louna.py` kooli lehe https://perg.ee/toitlustus/ menüü-PDF-ist (vajab `pypdf`); GitHub käivitab seda kolm korda päevas (`.github/workflows/louna.yml`). Käsitsi faili ei muudeta.

@@ -1,0 +1,35 @@
+name: Lõunamenüü
+
+on:
+  schedule:
+    - cron: '23 4,9,14 * * *'   # kolm korda päevas (UTC): hommikul, lõuna ajal ja õhtul
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: louna
+  cancel-in-progress: false
+
+jobs:
+  menu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pypdf
+      - name: Loe menüü kooli lehelt
+        run: python -X utf8 tools/louna.py
+      - name: Salvesta muudatus
+        run: |
+          if [ -n "$(git status --porcelain louna.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898828+github-actions[bot]@users.noreply.github.com"
+            git add louna.json
+            git commit -m "[admin] Lõunamenüü uuendatud"
+            git pull --rebase
+            git push
+          fi

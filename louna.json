@@ -1,0 +1,166 @@
+{
+ "leht": "https://perg.ee/toitlustus/",
+ "nadalad": [
+  {
+   "algus": "2026-12-07",
+   "lopp": "2026-12-11",
+   "paevad": [
+    {
+     "kp": "2026-12-07",
+     "toidud": [
+      "Kanaguljašš",
+      "Aurutatud brokoli",
+      "Keedetud makaronid",
+      "Keedetud kartulid",
+      "Valge redis, kaalikas, värske lillkapsas, jõhvikad",
+      "Snäkid: õun ja porgand"
+     ],
+     "taimne": [
+      "Köögivilja-kikerherne pajaroog (vegan)"
+     ]
+    },
+    {
+     "kp": "2026-12-08",
+     "toidud": [
+      "Hautatud sealihatükid",
+      "Valge kaste maitserohelisega",
+      "Aurutatud mais",
+      "Kartulipuder",
+      "Keedetud riis",
+      "Kapsas, sibul värske, porgand, peet",
+      "Snäkid: pirn ja kaalikas"
+     ],
+     "taimne": [
+      "Täistera riisipajaroog läätsede ja köögiviljadega"
+     ]
+    },
+    {
+     "kp": "2026-12-09",
+     "toidud": [
+      "Värskekapsa - hakklihahautis",
+      "Röstitud juurseller",
+      "Keedetud kartulid",
+      "Keedetud tatar",
+      "Jääkapsas, porgand, porrulauk, kaalikas",
+      "Rosinad näksimiseks",
+      "Snäkid: õun ja nuikapsas"
+     ],
+     "taimne": [
+      "Suvikõrvitsa ja oa hautis"
+     ]
+    },
+    {
+     "kp": "2026-12-10",
+     "toidud": [
+      "Kana - nuudlisupp",
+      "Kaerahelbe - õunakrõbedik",
+      "Marja toormoos",
+      "Spinati-toorjuustumääre",
+      "Snäkid: apelsin ja valge redis"
+     ],
+     "taimne": [
+      "Kikerhernesupp",
+      "Kaerahelbe - õunakrõbedik",
+      "Marja toormoos"
+     ]
+    },
+    {
+     "kp": "2026-12-11",
+     "toidud": [
+      "Ahjus küpsetatud lõhefilee",
+      "Piimakaste",
+      "Aurutatud lillkapsas",
+      "Keedetud riis",
+      "Ahjukartulid ürtidega",
+      "Peet, valge redis, porrulauk, jõhvikad",
+      "Snäkid: õun ja punane kapsas"
+     ],
+     "taimne": [
+      "Köögivilja vokiroog"
+     ]
+    }
+   ],
+   "allikas": "https://perg.ee/wp-content/uploads/2026/12/Detsember_PeRG_Nadalamenuu_2026.pdf"
+  },
+  {
+   "algus": "2026-12-14",
+   "lopp": "2026-12-18",
+   "paevad": [
+    {
+     "kp": "2026-12-14",
+     "toidud": [
+      "Mehhiko veisehakklihapada",
+      "Küpsetatud kaalikapulgad",
+      "Keedetud spagetid",
+      "Keedetud kartulid",
+      "Salatilehed, kõrvits, aurutatud rohelised herned, jõhvikad",
+      "Snäkid: banaan ja kapsas"
+     ],
+     "taimne": [
+      "Köögiviljabolognese"
+     ]
+    },
+    {
+     "kp": "2026-12-15",
+     "toidud": [
+      "Karrikana apelsiniga",
+      "Aurutatud brokoli",
+      "Keedetud tatar",
+      "Ahjukartulid ürtidega",
+      "Jääkapsas, porgand, valge redis, porrulauk",
+      "Snäkid: õun ja kaalikas"
+     ],
+     "taimne": [
+      "Lillkapsa - kikerhernekarri"
+     ]
+    },
+    {
+     "kp": "2026-12-16",
+     "toidud": [
+      "Kana-koorekaste",
+      "Röstitud punane peet ürtidega",
+      "Keedetud riis",
+      "Keedetud tatar",
+      "Hiinakapsas, tomat, nuikapsas, aurutatud brokoli",
+      "Snäkid: pirn ja värske kurk"
+     ],
+     "taimne": [
+      "Jõulune köögiviljahautis ubadega"
+     ]
+    },
+    {
+     "kp": "2026-12-17",
+     "toidud": [
+      "Kalasupp Poola moodi",
+      "Riisipuder ahjuõunte ja kaneeliga",
+      "Pähklisegu",
+      "Kalamääre",
+      "Snäkid: õun ja porgand"
+     ],
+     "taimne": [
+      "Kõrvitsapüreesupp kookoskreemiga",
+      "Röstitud sepikukuubikud",
+      "Riisipuder ahjuõunte ja kaneeliga"
+     ]
+    },
+    {
+     "kp": "2026-12-18",
+     "toidud": [
+      "Seapraad praeleemekastmes",
+      "Hautatud hapukapsas",
+      "Keedetud kartulid",
+      "Keedetud riis",
+      "Peet, porgand, jõhvikad, sibul värske",
+      "Snäkid: mandariin ja valge redis"
+     ],
+     "taimne": [
+      "Kikerherne menudo hautis (Mehhiko)"
+     ]
+    }
+   ],
+   "teema": "Jõulutoidud",
+   "allikas": "https://perg.ee/wp-content/uploads/2026/12/Detsember_PeRG_Nadalamenuu_2026.pdf"
+  }
+ ],
+ "uuendatud": "2026-12-11T21:40:07Z"
+}
