@@ -63,7 +63,7 @@ Ainete lühendid, konto statistika, „Viita” nupp, kordamisplaan, mälukaardi
 
 ## Stiil
 
-- Tume teema nagu VS Code. Tähtsad sõnad kollase markeriga (`<b>`), mitte värvilise tekstiga.
+- Tume teema nagu VS Code. Tähtsad sõnad on lihtsalt paksus kirjas (`<b>`): ilma kollase kastita (kasutaja 11.12.2026) ja mitte värvilise tekstiga.
 - Matemaatikas: valemid heledad (`.mx`), jagamine murruna (`.frac`), tulemused eraldi ridadel, selgita „miks”.
 - Keemias: klassikaline struktuurivalem täisnurkadega; „graafiline valem” = joonvalem. Arvutis on joonised teksti kõrval, telefonis all.
 - Visuaalsed suured muudatused näita enne kasutajale; väikesed nihked võib kohe üles panna.
