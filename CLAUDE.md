@@ -24,7 +24,9 @@ Ajukas on klassi õppeleht (GitHub Pages, https://nextonu.github.io/ajukas/). Ko
 
 - Teema = `<div class="view" id="v-<teema>" data-parent="<aine>" ...>`, vahekaardid on `section role="tabpanel"`.
 - **Kõik, mida õpilane ise teeb** (küsimused, proovitöö, ülesanded, mängud, treenerid) on vahekaardi **„Testi ennast”** all `.tmode` režiimidena. **Mitte kunagi eraldi vahekaardina.**
-- Vahekaart **„Viited”** on alati viimane: õpetaja materjalid nimega, kasutatud lingid ja `#soovita` kast.
+- Vahekaart **„Viited”** on alati viimane ja selle nimi on täpselt „Viited” (ka pealkiri `h2`): õpetaja materjalid nimega, kasutatud lingid ja `#soovita` kast („Midagi puudu?”).
+- Vahekaartide järjekord lõpus: … | Testi ennast | Spikker | Viited. Paneelid (`section`) on failis samas järjekorras nagu vahekaardid.
+- Paneeli ja vahekaardi id-sid **ei nimetata ümber** (nähtud-märgid ja märkmed on nende küljes). Id peab olema kogu lehe peale üks: enne uue panemist otsi, kas see on juba olemas (nt `ej-` on portfoolio, eesti jazz kasutab `ejazz-`).
 - Ülesanded: `article.exq` (`.task` + `details` lahendusega). Küsimused: quiz-data võti, kirje `[teema, küsimus, vastus]` või `[..., 'lisa']`.
 - Lehesisesed lingid vahekaardile: `href="#<paneeli-id>"`.
 - `data-updated` muuda ainult **uue sisu** korral (uus teema või suur uus osa), mitte paranduste puhul. Uus sisu teeb avalehe ainekaardi „uueks”.
@@ -40,6 +42,18 @@ Ajukas on klassi õppeleht (GitHub Pages, https://nextonu.github.io/ajukas/). Ko
 - Pärast TOODi muutmist käivita `python -X utf8 tools/toodkontroll.py`. See kontrollib kõiki tulevasi töid avaldatud tunniplaanide järgi (VALE = sel päeval pole seda tundi). GitHub käivitab selle ka ise iga `index.html` muudatuse järel ja siis, kui ilmub uue nädala tunniplaan. Vea korral saadab see teate Discordi.
 - TOODi kirjes `"kodus": true` = töö ei toimu tunnis (tähtaeg, Teamsi esitamine), seda ei kontrollita. `"tund": "eesti keel"` = töö on teise aine tunnis.
 - Kui õpetaja hindamisjuhendis on midagi, mida peab ära andma (konspekt, Moodle'i testid jne), pane see aine lehe `.hind` hoiatuskasti.
+
+### Kuupäev ei käi teema teksti sisse
+
+Teema peab olema loetav ka aasta pärast. **Ära kirjuta teksti „töö on K 11.12”, „järgmisel nädalal”, „slaide veel pole” ega muud, mis ajaga valeks läheb.** Tulev kuupäev tuleb ainult TOODist ja kaob ise, kui päev on möödas (JS-i funktsioon `aeg`, käivitub koos `render()`-iga):
+
+- TOODi kirje, millel on `topic` → teema esimesele vahekaardile tekib ise kast **„Millal”** (`.key.millal`) ja pealkirja juurde märk. Aine lehele tekib nimekiri „Järgmised tööd” (`.subjtood`).
+- `"info"`: pikem tekst kasti „Millal” jaoks (kui puudub, võetakse `note`). `"week": true`: töö on terve nädala jooksul (`d` on esmaspäev).
+- `"id": "x"` + `<li data-tood="x">… <span class="kp"></span></li>`: tekst on näha ainult seni, kuni töö `x` on ees; `.kp` sisse kirjutatakse kuupäev.
+- `data-kuni="AAAA-KK-PP"`: element kaob pärast seda päeva (nt ühekordne teade).
+- `data-kp="AAAA-KK-PP"` ajakava real (`ol.timeline li`): möödunud read tuhmuvad, järgmine saab märke „järgmine”.
+
+Möödunud asjad võivad jääda, kui juures on aasta: tundide tabel „Tund (2026)”, allika viide „eKool, 9.10.2026”. Ainekaardi kirjelduses (`.stopic`) kuupäevi ei ole.
 
 ## Mida kasutaja EI taha (ära lisa tagasi)
 
