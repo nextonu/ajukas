@@ -10,7 +10,9 @@ Ajukas on klassi õppeleht (GitHub Pages, https://nextonu.github.io/ajukas/). Ko
 2. `git pull --rebase` enne push'i: bot teeb main'i ka ise commit'e. **Leht uueneb ainult `main` harust.** Kui töötad pilves eraldi harus, ütle kasutajale selgelt, et muudatus jõuab lehele alles pärast PR-i ühendamist (merge) main'i, või küsi, kas võib otse main'i panna.
 3. Commit'i sõnum eesti keeles, lõpus `Co-Authored-By: Claude <noreply@anthropic.com>`.
 4. Kui kasutaja ütleb, et on valmis: `python tools/teade.py valjas`.
-5. Kontrolli, et leht töötab: JS-vigu ei ole, vahekaardid avanevad, telefonis (≈360 px) ei keri tabel külgsuunas.
+5. Kontrolli, et leht töötab: JS-vigu ei ole, vahekaardid avanevad, telefonis (≈360 px) ei keri tabel külgsuunas. Selleks on kaks tööriista:
+   - `python -X utf8 tools/kontroll.py`: ülesehitus ilma brauserita (topelt-id-d, katkised lehesisesed lingid, vahekaartide järjekord, „Viited”, TOOD).
+   - `python -X utf8 tools/labikaik.py`: käib Chrome'is läbi kõik vahekaardid telefoni ja arvuti laiusel (vajab Playwrighti). `--paev AAAA-KK-PP` näitab, mis kuupäevakastid sel päeval näha on.
 
 ## Turvalisus (avalik repo!)
 

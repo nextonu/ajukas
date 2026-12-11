@@ -11882,7 +11882,7 @@ if (!FIREBASE_CONFIG) {
     const HOMO = { 'а': 'a', 'е': 'e', 'о': 'o', 'р': 'p', 'с': 'c', 'у': 'y', 'х': 'x', 'к': 'k', 'м': 'm', 'т': 't', 'в': 'b', 'н': 'h', 'і': 'i', 'ј': 'j', 'ѕ': 's' };
     const SEP = '._*~+|/\\\\\'"`^-';
     // märgid ja emojid sõna sees ära (_pu-ts_, p🍆uts); koma, koolon jms jäävad (tavaline kirjavahemärk ilma tühikuta)
-    // NB! Mitte kasutada (?<= ja (?<! (lookbehind): iOS Safari enne 16.4 ei tunne neid ja kogu skript jääks pooleli. Eelmine märk on selle asemel rühmas 1.
+    // NB! Regexis mitte kasutada lookbehind'i (tagasivaadet): iOS Safari enne 16.4 ei tunne seda ja kogu skript jääks pooleli. Eelmine märk on selle asemel rühmas 1. (tools/kontroll.py kontrollib)
     const JOINRX = new RegExp('([\\p{L}\\p{N}])[\\p{S}#%&()<>\\[\\]{}' + SEP + ']+(?=[\\p{L}\\p{N}])', 'gu');
     // kaheks jagatud sõna (pu ts, tü ra): kaks kõrvuti sõna kokku
     const SPLIT = new Set(['türa', 'tyra', 'puts', 'munn', 'tuss', 'perse', 'persse', 'kurat', 'peenis', 'pask', 'sitt', 'sitapea', 'hoor', 'lits', 'fuck', 'shit', 'porn', 'bitch', 'cunt', 'nigga', 'nigger', 'vittu', 'blyat', 'pizda']);
