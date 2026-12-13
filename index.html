@@ -503,7 +503,7 @@ ol{margin:0 0 12px;padding-left:1.4em}
 .lg-wrap svg text{font-size:11px;fill:var(--muted);font-variant-numeric:tabular-nums}
 .lg-tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font-size:12px;line-height:1.4;color:var(--text);white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.3);z-index:2}
 .lg-tip b{color:var(--bright);font-variant-numeric:tabular-nums;margin-right:4px}
-.lg-tip i,.lg-leg i{display:inline-block;width:12px;height:2px;vertical-align:middle;margin-right:6px;border-radius:1px}
+.lg-tip i,.lg-leg i{display:inline-block;width:10px;height:10px;vertical-align:middle;margin-right:6px;border-radius:2px}
 .lg-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin-top:4px}
 .lg-sum{font-size:12px;margin:6px 0 0}
 .lg-ov{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px}
@@ -1718,10 +1718,10 @@ sub{font-size:.72em;line-height:0}
     <p class="muted live-note">Vaatavad: Ajukas on ekraanil. Taustal: leht on lahti, aga mitte ekraanil. Sind ei loeta. Näed ainult sina.</p>
     <div class="lgraf" id="lgraf">
       <div class="lg-top"><span class="lg-h">Mis ajal lehel oldi</span><button type="button" class="lg-big" id="lg-big">Suurelt</button></div>
-      <div class="lg-rng" role="group" aria-label="Ajavahemik"><button type="button" data-m="h24" aria-pressed="true">24 h</button><button type="button" data-m="paev" aria-pressed="false">Päev</button><button type="button" data-m="nadal" aria-pressed="false">Nädal</button><button type="button" data-m="kuu" aria-pressed="false">Kuu</button><button type="button" data-m="aasta" aria-pressed="false">Aasta</button><button type="button" data-m="koik" aria-pressed="false">Kõik</button></div>
+      <div class="lg-rng" role="group" aria-label="Ajavahemik"><button type="button" data-m="tund" aria-pressed="false">Tund</button><button type="button" data-m="h24" aria-pressed="true">24 h</button><button type="button" data-m="paev" aria-pressed="false">Päev</button><button type="button" data-m="nadal" aria-pressed="false">Nädal</button><button type="button" data-m="kuu" aria-pressed="false">Kuu</button><button type="button" data-m="aasta" aria-pressed="false">Aasta</button><button type="button" data-m="koik" aria-pressed="false">Kõik</button></div>
       <div class="lg-nav"><span class="lg-ctl" id="lg-ctl" hidden><button type="button" class="lg-arw" id="lg-prev" aria-label="Eelmine">‹</button><input type="date" id="lg-date" aria-label="Vali kuupäev" min="2026-12-10"><button type="button" class="lg-arw" id="lg-next" aria-label="Järgmine">›</button></span><span class="lg-per" id="lg-per">Viimased 24 tundi</span><span class="lg-tq" id="lg-tq" role="group" aria-label="Täpsus">Täpsus:<button type="button" data-q="1" aria-pressed="false">1 min</button><button type="button" data-q="5" aria-pressed="true">5 min</button><button type="button" data-q="15" aria-pressed="false">15 min</button></span></div>
       <div class="lg-wrap" id="lg-wrap"><svg id="lg-svg" role="img" aria-label="Graafik: mitu inimest oli korraga lehel"></svg><div class="lg-tip" id="lg-tip" hidden></div></div>
-      <div class="lg-leg"><span><i style="background:var(--accent)"></i>vaatasid</span><span><i style="background:var(--muted)"></i>lehel kokku</span></div>
+      <div class="lg-leg"><span><i style="background:var(--accent)"></i>vaatasid</span><span><i style="background:var(--muted);opacity:.5"></i>lehel kokku</span></div>
       <p class="muted lg-sum" id="lg-sum">Laen…</p>
     </div>
   </section>
@@ -11532,6 +11532,7 @@ if (!FIREBASE_CONFIG) {
     let a, b, lbl;
     if (LG.m === 'h24') return { a: nowC - PV, b: nowC, lbl: 'Viimased 24 tundi' };
     if (LG.m === 'koik') return { a: ALGUS, b: Math.max(nowC, ALGUS + PV), lbl: 'Kõik alates ' + kp(ALGUS, true) };
+    if (LG.m === 'tund') { const h = new Date(LG.ref); h.setMinutes(0, 0, 0); a = h.getTime(); b = a + 36e5; return { a, b, lbl: NADAL[h.getDay()] + ' ' + kp(a, true) + ' kell ' + kell(a) + '–' + kell(b) }; }
     if (LG.m === 'paev') { a = r.getTime(); r.setDate(r.getDate() + 1); b = r.getTime(); lbl = NADAL[new Date(a).getDay()] + ' ' + kp(a, true); }
     else if (LG.m === 'nadal') { r.setDate(r.getDate() - ((r.getDay() + 6) % 7)); a = r.getTime(); r.setDate(r.getDate() + 7); b = r.getTime(); lbl = kp(a) + '–' + kp(b - 1, true); }
     else if (LG.m === 'kuu') { r.setDate(1); a = r.getTime(); r.setMonth(r.getMonth() + 1); b = r.getTime(); lbl = KUUD[new Date(a).getMonth()] + ' ' + new Date(a).getFullYear(); }
@@ -11540,7 +11541,8 @@ if (!FIREBASE_CONFIG) {
   }
   const shift = (dir) => {
     const r = new Date(LG.ref);
-    if (LG.m === 'paev') r.setDate(r.getDate() + dir);
+    if (LG.m === 'tund') r.setHours(r.getHours() + dir);
+    else if (LG.m === 'paev') r.setDate(r.getDate() + dir);
     else if (LG.m === 'nadal') r.setDate(r.getDate() + 7 * dir);
     else if (LG.m === 'kuu') { r.setDate(1); r.setMonth(r.getMonth() + dir); }
     else if (LG.m === 'aasta') { r.setMonth(0, 1); r.setFullYear(r.getFullYear() + dir); }
@@ -11587,6 +11589,11 @@ if (!FIREBASE_CONFIG) {
   }
   function ticks(a, b, maxL) {
     const span = b - a, c = [];
+    if (span <= 2 * 36e5) {
+      const ms = [5, 10, 15, 30].find((m) => span / 6e4 / m <= maxL) || 30;
+      for (let t = Math.ceil(a / 6e4) * 6e4; t <= b; t += 6e4) { if (new Date(t).getMinutes() % ms === 0) c.push([t, kell(t)]); }
+      return c;
+    }
     if (span <= 1.6 * PV) {
       const hs = [1, 2, 3, 4, 6, 12].find((h) => span / 36e5 / h <= maxL) || 12;
       const d = new Date(a); d.setMinutes(0, 0, 0);
@@ -11609,7 +11616,7 @@ if (!FIREBASE_CONFIG) {
     if (!W || !LG.ok) return;
     const P = period(), nowC = Math.ceil(Date.now() / S1) * S1, end = Math.min(P.b, nowC);
     const H = Math.round(svg.getBoundingClientRect().height) || 140, L = 26, R = 8, T = 8, Bm = 20, pw = W - L - R, ph = H - T - Bm;
-    const u = tqOn() ? UNITS.find((x) => x[1] === LG.q * S1) : UNITS.find((x) => x[1] >= 9e5 && (P.b - P.a) / x[1] <= pw / 1.2) || UNITS[UNITS.length - 1];
+    const u = LG.m === 'tund' ? UNITS[0] : tqOn() ? UNITS.find((x) => x[1] === LG.q * S1) : UNITS.find((x) => x[1] >= 9e5 && (P.b - P.a) / x[1] <= pw / 5) || UNITS[UNITS.length - 1];
     const a0 = Math.max(P.a, ALGUS), bk = LG.bk = end > a0 ? histBuckets(a0, end, u) : [];
     const mx = Math.max(2, ...bk.map((x) => x.k)), st = mx <= 5 ? 1 : mx <= 10 ? 2 : mx <= 25 ? 5 : mx <= 50 ? 10 : 20, top = Math.ceil(mx / st) * st;
     const X = (t) => L + ((t - P.a) / (P.b - P.a)) * pw, Y = (v) => T + ph - (v * ph) / top;
@@ -11626,10 +11633,12 @@ if (!FIREBASE_CONFIG) {
       svg.appendChild(el('text', { x, y: H - 4, 'text-anchor': 'middle' }, lb));
     });
     if (bk.length) {
-      [['k', 'var(--muted)', 1.5], ['v', 'var(--accent)', 2]].forEach(([key, col, w]) => {
-        let d = 'M' + X(bk[0].t0) + ' ' + Y(bk[0][key]); bk.forEach((x) => { d += 'V' + Y(x[key]) + 'H' + X(x.t1); });
-        svg.appendChild(el('path', { d: d + 'V' + Y(0) + 'H' + X(bk[0].t0) + 'Z', fill: col, 'fill-opacity': 0.1, stroke: 'none' }));
-        svg.appendChild(el('path', { d, fill: 'none', stroke: col, 'stroke-width': w, 'stroke-linejoin': 'round' }));
+      // tulbad: hall = lehel kokku, värviline = vaatasid (sama tulba sees)
+      const gap = X(bk[0].t1) - X(bk[0].t0) >= 4 ? 1 : 0;
+      [['k', 'var(--muted)', 0.4], ['v', 'var(--accent)', 1]].forEach(([key, col, op]) => {
+        let d = '';
+        bk.forEach((x) => { if (!x[key]) return; const x0 = X(x.t0), w = Math.max(X(x.t1) - x0 - gap, 0.8); d += 'M' + x0 + ' ' + Y(0) + 'V' + Y(x[key]) + 'h' + w + 'V' + Y(0) + 'Z'; });
+        if (d) svg.appendChild(el('path', { d, fill: col, 'fill-opacity': op, stroke: 'none' }));
       });
     }
     const cross = el('line', { y1: T, y2: T + ph, stroke: 'var(--bright)', 'stroke-width': 1, 'stroke-opacity': 0.5, visibility: 'hidden' });
@@ -11653,10 +11662,18 @@ if (!FIREBASE_CONFIG) {
       const tw = tip.offsetWidth; let lx = cx + 10; if (lx + tw > W) lx = cx - tw - 10; tip.style.left = Math.max(0, lx) + 'px';
     };
     hit.addEventListener('pointermove', show); hit.addEventListener('pointerdown', show); hit.addEventListener('pointerleave', hide);
+    // klõps viib lähemale: aasta / kõik → kuu, kuu / nädal → päev, päev / 24 h → tund (minuti kaupa)
+    const sisse = { aasta: 'kuu', koik: 'kuu', kuu: 'paev', nadal: 'paev', paev: 'tund', h24: 'tund' }[LG.m];
+    hit.style.cursor = sisse ? 'zoom-in' : '';
+    if (sisse) hit.addEventListener('click', (ev) => {
+      if (ev.pointerType && ev.pointerType !== 'mouse') return;
+      const r = svg.getBoundingClientRect(), t = P.a + ((ev.clientX - r.left - L) / pw) * (P.b - P.a);
+      LG.ref = Math.min(Math.max(t, ALGUS), Date.now()); lgMode(sisse);
+    });
     let pk = null; bk.forEach((x) => { if (x.k && (!pk || x.k > pk.k)) pk = x; });
     const sum = $('lg-sum'), alg = 'Andmed on alates ' + kp(ALGUS, true) + '.';
     if (!pk) sum.textContent = (P.b <= ALGUS ? '' : 'Selles vahemikus polnud kedagi lehel. ') + alg;
-    else sum.textContent = 'Kõige rohkem korraga: ' + pk.k + ' (' + paev(pk.t) + ' kell ' + kell(pk.t) + ').' + (P.a < ALGUS ? ' ' + alg : '');
+    else sum.textContent = 'Kõige rohkem korraga: ' + pk.k + ' (' + paev(pk.t) + ' kell ' + kell(pk.t) + ').' + (P.a < ALGUS ? ' ' + alg : '') + (sisse ? ' Klõpsa graafikul, et vaadata lähemalt.' : '');
     svg.setAttribute('aria-label', 'Graafik: mitu inimest oli korraga lehel, ' + P.lbl + '. ' + sum.textContent);
   }
   async function histLoad(quiet) {
@@ -11694,14 +11711,17 @@ if (!FIREBASE_CONFIG) {
     }
     histDraw();
   }
+  function lgMode(m) {
+    LG.m = m;
+    document.querySelectorAll('.lg-rng button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.m === m ? 'true' : 'false'));
+    histLoad();
+  }
   let lgInit = false;
   function startHist() {
     if (!lgInit) {
       lgInit = true;
       document.querySelectorAll('.lg-rng button').forEach((btn) => btn.addEventListener('click', () => {
-        LG.m = btn.dataset.m;
-        document.querySelectorAll('.lg-rng button').forEach((x) => x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'));
-        histLoad();
+        lgMode(btn.dataset.m);
       }));
       document.querySelectorAll('#lg-tq button').forEach((btn) => btn.addEventListener('click', () => {
         LG.q = +btn.dataset.q;
@@ -11712,7 +11732,7 @@ if (!FIREBASE_CONFIG) {
       $('lg-next').addEventListener('click', () => { shift(1); histLoad(); });
       $('lg-date').addEventListener('change', () => {
         const v = $('lg-date').value.split('-'); if (v.length !== 3) return;
-        LG.ref = Math.min(Math.max(new Date(+v[0], v[1] - 1, +v[2]).getTime(), ALGUS), Date.now());
+        LG.ref = Math.min(Math.max(new Date(+v[0], v[1] - 1, +v[2], LG.m === 'tund' ? new Date(LG.ref).getHours() : 0).getTime(), ALGUS), Date.now());
         histLoad();
       });
       $('lg-big').addEventListener('click', () => lgBig(!lgOv));
