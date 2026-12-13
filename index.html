@@ -491,7 +491,7 @@ ol{margin:0 0 12px;padding-left:1.4em}
 .lg-rng button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .lg-nav{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:8px;min-height:26px}
 .lg-ctl{display:inline-flex;align-items:center;gap:4px}.lg-ctl[hidden]{display:none}
-.lg-tq{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);margin-left:auto}.lg-tq[hidden]{display:none}
+.lg-tq{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);margin-left:auto}.lg-tq[hidden]{display:none}.lg-kf{margin-left:0;flex-wrap:wrap}
 .lg-tq button{font:inherit;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--text);cursor:pointer}
 .lg-tq button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .lg-arw{font:inherit;font-size:16px;line-height:1;width:26px;height:26px;border-radius:6px;border:1px solid var(--line);background:none;color:var(--text);cursor:pointer;padding:0}
@@ -500,7 +500,7 @@ ol{margin:0 0 12px;padding-left:1.4em}
 .lg-per{font-size:13px;color:var(--bright);font-weight:600}
 .lg-wrap{position:relative;margin-top:8px;touch-action:pan-y}
 .lg-wrap svg{display:block;width:100%;height:140px;overflow:visible}
-.lg-wrap svg text{font-size:11px;fill:var(--muted);font-variant-numeric:tabular-nums}
+.lg-wrap svg text{font-size:11px;fill:var(--muted);font-variant-numeric:tabular-nums}.lg-wrap svg text.lg-val{font-size:10px;fill:var(--text)}.lg-wrap svg text.lg-best{fill:var(--bright);font-weight:700}
 .lg-tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font-size:12px;line-height:1.4;color:var(--text);white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.3);z-index:2}
 .lg-tip b{color:var(--bright);font-variant-numeric:tabular-nums;margin-right:4px}
 .lg-tip i,.lg-leg i{display:inline-block;width:10px;height:10px;vertical-align:middle;margin-right:6px;border-radius:2px}
@@ -1719,7 +1719,7 @@ sub{font-size:.72em;line-height:0}
     <div class="lgraf" id="lgraf">
       <div class="lg-top"><span class="lg-h">Mis ajal lehel oldi</span><button type="button" class="lg-big" id="lg-big">Suurelt</button></div>
       <div class="lg-rng" role="group" aria-label="Ajavahemik"><button type="button" data-m="tund" aria-pressed="false">Tund</button><button type="button" data-m="h24" aria-pressed="true">24 h</button><button type="button" data-m="paev" aria-pressed="false">Päev</button><button type="button" data-m="nadal" aria-pressed="false">Nädal</button><button type="button" data-m="kuu" aria-pressed="false">Kuu</button><button type="button" data-m="aasta" aria-pressed="false">Aasta</button><button type="button" data-m="koik" aria-pressed="false">Kõik</button><button type="button" data-m="kell" aria-pressed="false">Kellaajad</button></div>
-      <div class="lg-nav"><span class="lg-ctl" id="lg-ctl" hidden><button type="button" class="lg-arw" id="lg-prev" aria-label="Eelmine">‹</button><input type="date" id="lg-date" aria-label="Vali kuupäev" min="2026-12-10"><button type="button" class="lg-arw" id="lg-next" aria-label="Järgmine">›</button></span><span class="lg-per" id="lg-per">Viimased 24 tundi</span><span class="lg-tq" id="lg-tq" role="group" aria-label="Täpsus">Täpsus:<button type="button" data-q="1" aria-pressed="false">1 min</button><button type="button" data-q="5" aria-pressed="true">5 min</button><button type="button" data-q="15" aria-pressed="false">15 min</button></span></div>
+      <div class="lg-nav"><span class="lg-ctl" id="lg-ctl" hidden><button type="button" class="lg-arw" id="lg-prev" aria-label="Eelmine">‹</button><input type="date" id="lg-date" aria-label="Vali kuupäev" min="2026-12-10"><button type="button" class="lg-arw" id="lg-next" aria-label="Järgmine">›</button></span><span class="lg-per" id="lg-per">Viimased 24 tundi</span><span class="lg-tq" id="lg-tq" role="group" aria-label="Täpsus">Täpsus:<button type="button" data-q="1" aria-pressed="false">1 min</button><button type="button" data-q="5" aria-pressed="true">5 min</button><button type="button" data-q="15" aria-pressed="false">15 min</button></span><span class="lg-tq lg-kf" id="lg-kf" role="group" aria-label="Kellaaegade valik" hidden><button type="button" data-kp="7" aria-pressed="false">7 päeva</button><button type="button" data-kp="30" aria-pressed="false">30 päeva</button><button type="button" data-kp="koik" aria-pressed="true">Kogu aeg</button><span aria-hidden="true">·</span><button type="button" data-kd="koik" aria-pressed="true">Kõik päevad</button><button type="button" data-kd="kool" aria-pressed="false">E–R</button><button type="button" data-kd="nv" aria-pressed="false">L–P</button></span></div>
       <div class="lg-wrap" id="lg-wrap"><svg id="lg-svg" role="img" aria-label="Graafik: mitu inimest oli korraga lehel"></svg><div class="lg-tip" id="lg-tip" hidden></div></div>
       <div class="lg-leg"><span><i style="background:var(--accent)"></i>vaatasid</span><span><i style="background:var(--muted);opacity:.5"></i>lehel kokku</span></div>
       <p class="muted lg-sum" id="lg-sum">Laen…</p>
@@ -11457,7 +11457,7 @@ if (!FIREBASE_CONFIG) {
   // Lõppenud (UTC) päevadest teeb admini leht kokkuvõtte kohalugu_paev/{yyyymmdd} = {d, m:1, v:{minut:n}, k:{minut:n}}; neid hoitakse
   // alatiseks. Toorkirjed (kohalugu) kustutatakse 14 päeva pärast, kui see päev on juba kokku võetud.
   const S1 = 6e4, S5 = 3e5, PV = 864e5, ALGUS = new Date(2026, 11, 10).getTime();
-  const LG = { m: 'h24', q: 5, ref: Date.now(), sum: new Map(), seen: new Set(), kuni: null, syncDay: '', raw: null, rawAt: 0, bk: [], tm: 0, seq: 0, ok: false };
+  const LG = { m: 'h24', q: 5, ref: Date.now(), sum: new Map(), seen: new Set(), kuni: null, syncDay: '', raw: null, rawAt: 0, bk: [], tm: 0, seq: 0, ok: false, kp: 'koik', kd: 'koik' };
   const dayKey = (ms) => new Date(ms).toISOString().slice(0, 10).replace(/-/g, '');
   const keyMs = (d) => Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8));
   const NADAL = ['P', 'E', 'T', 'K', 'N', 'R', 'L'];
@@ -11531,7 +11531,7 @@ if (!FIREBASE_CONFIG) {
     const nowC = Math.ceil(Date.now() / S1) * S1, r = new Date(LG.ref); r.setHours(0, 0, 0, 0);
     let a, b, lbl;
     if (LG.m === 'h24') return { a: nowC - PV, b: nowC, lbl: 'Viimased 24 tundi' };
-    if (LG.m === 'kell') return { a: ALGUS, b: Math.max(nowC, ALGUS + PV), lbl: 'Kellaaegade kaupa, kõik päevad alates ' + kp(ALGUS, true) };
+    if (LG.m === 'kell') return { a: ALGUS, b: Math.max(nowC, ALGUS + PV), lbl: 'Kellaaegade kaupa' };
     if (LG.m === 'koik') return { a: ALGUS, b: Math.max(nowC, ALGUS + PV), lbl: 'Kõik alates ' + kp(ALGUS, true) };
     if (LG.m === 'tund') { const h = new Date(LG.ref); h.setMinutes(0, 0, 0); a = h.getTime(); b = a + 36e5; return { a, b, lbl: NADAL[h.getDay()] + ' ' + kp(a, true) + ' kell ' + kell(a) + '–' + kell(b) }; }
     if (LG.m === 'paev') { a = r.getTime(); r.setDate(r.getDate() + 1); b = r.getTime(); lbl = NADAL[new Date(a).getDay()] + ' ' + kp(a, true); }
@@ -11554,7 +11554,7 @@ if (!FIREBASE_CONFIG) {
   const tqOn = () => LG.m === 'h24' || LG.m === 'paev';
   function navUpd() {
     const P = period(), on = LG.m !== 'h24' && LG.m !== 'koik' && LG.m !== 'kell';
-    $('lg-ctl').hidden = !on; $('lg-per').textContent = P.lbl; $('lg-tq').hidden = !tqOn();
+    $('lg-ctl').hidden = !on; $('lg-per').textContent = P.lbl; $('lg-tq').hidden = !tqOn(); $('lg-kf').hidden = LG.m !== 'kell';
     $('lg-prev').disabled = P.a <= ALGUS; $('lg-next').disabled = P.b > Date.now();
     $('lg-date').max = isoDay(Date.now()); $('lg-date').value = isoDay(LG.ref);
   }
@@ -11617,7 +11617,11 @@ if (!FIREBASE_CONFIG) {
     const svg = $('lg-svg'), P = period(), nowC = Math.ceil(Date.now() / S1) * S1, end = Math.min(P.b, nowC);
     const H = Math.round(svg.getBoundingClientRect().height) || 140, L = 30, R = 8, T = 8, Bm = 20, pw = W - L - R, ph = H - T - Bm;
     const hs = []; for (let h = 0; h < 24; h++) hs.push({ h, n: 0, k: 0, v: 0, mx: 0 });
-    (LG.bk = end > ALGUS ? histBuckets(ALGUS, end, UNITS[3]) : []).forEach((x) => { const e = hs[new Date(x.t0).getHours()]; e.n++; e.k += x.k; e.v += x.v; if (x.k > e.mx) e.mx = x.k; });
+    const d0 = new Date(); d0.setHours(0, 0, 0, 0); if (LG.kp !== 'koik') d0.setDate(d0.getDate() - (+LG.kp - 1));
+    const a0 = LG.kp === 'koik' ? ALGUS : Math.max(ALGUS, d0.getTime()), paevad = new Set();
+    (LG.bk = end > a0 ? histBuckets(a0, end, UNITS[3]) : []).forEach((x) => {
+      const dt = new Date(x.t0), wd = dt.getDay(), nv = wd === 0 || wd === 6; if ((LG.kd === 'kool' && nv) || (LG.kd === 'nv' && !nv)) return;
+      paevad.add(dt.toDateString()); const e = hs[dt.getHours()]; e.n++; e.k += x.k; e.v += x.v; if (x.k > e.mx) e.mx = x.k; });
     hs.forEach((e) => { e.ak = e.n ? e.k / e.n : 0; e.av = e.n ? e.v / e.n : 0; });
     const mx = Math.max(...hs.map((e) => e.ak)), st = mx <= 1 ? 0.2 : mx <= 2.5 ? 0.5 : mx <= 5 ? 1 : mx <= 10 ? 2 : 5, top = Math.max(st, Math.ceil(mx / st - 1e-9) * st);
     const arv = (x) => (Math.round(x * 10) / 10).toFixed(1).replace('.', ',');
@@ -11638,6 +11642,9 @@ if (!FIREBASE_CONFIG) {
       if (e.av) svg.appendChild(el('rect', { x: X(e.h) + gap / 2, y: Y(e.av), width: bw - gap, height: Y(0) - Y(e.av), fill: 'var(--accent)' }));
       if (e.ak && (!best || e.ak > best.ak)) best = e;
     });
+    // arv tulba kohal ja kõige suurem tulp raamiga
+    if (bw >= 24) hs.forEach((e) => { if (e.ak) svg.appendChild(el('text', { x: X(e.h) + bw / 2, y: Math.max(Y(e.ak) - 4, T + 9), 'text-anchor': 'middle', class: e === best ? 'lg-val lg-best' : 'lg-val' }, arv(e.ak))); });
+    if (best) svg.appendChild(el('rect', { x: X(best.h) + gap / 2, y: Y(best.ak), width: bw - gap, height: Y(0) - Y(best.ak), fill: 'none', stroke: 'var(--bright)', 'stroke-width': 1.5 }));
     const cross = el('rect', { y: T, width: bw, height: ph, fill: 'var(--bright)', 'fill-opacity': 0.08, visibility: 'hidden' });
     svg.appendChild(cross);
     const hit = el('rect', { x: L, y: 0, width: pw, height: H, fill: 'transparent' });
@@ -11657,8 +11664,8 @@ if (!FIREBASE_CONFIG) {
       const cx = X(h) + bw / 2, tw = tip.offsetWidth; let lx = cx + 10; if (lx + tw > W) lx = cx - tw - 10; tip.style.left = Math.max(0, lx) + 'px';
     };
     hit.addEventListener('pointermove', show); hit.addEventListener('pointerdown', show); hit.addEventListener('pointerleave', hide);
-    const sum = $('lg-sum');
-    sum.textContent = best ? 'Kõige rohkem inimesi on kell ' + vahemik(best.h) + ': keskmiselt ' + arv(best.ak) + ' korraga lehel. Tulp on päevade keskmine; iga päeva kohta loeb selle tunni suurim korraga lehel olnute arv.' : 'Andmeid veel ei ole.';
+    const sum = $('lg-sum'), kirj = 'Arvesse läks ' + paevad.size + (paevad.size === 1 ? ' päev' : ' päeva') + (LG.kd === 'kool' ? ' (ainult E–R)' : LG.kd === 'nv' ? ' (ainult L–P)' : '') + ', alates ' + kp(a0, true) + '.';
+    sum.textContent = best ? 'Kõige rohkem inimesi on kell ' + vahemik(best.h) + ': keskmiselt ' + arv(best.ak) + ' korraga lehel. ' + kirj + ' Tulp on päevade keskmine; iga päeva kohta loeb selle tunni suurim korraga lehel olnute arv.' : 'Selle valikuga andmeid ei ole. ' + kirj;
     svg.setAttribute('aria-label', 'Graafik: keskmine lehel olnute arv kellaaegade kaupa. ' + sum.textContent);
   }
   function histDraw() {
@@ -11678,7 +11685,16 @@ if (!FIREBASE_CONFIG) {
       svg.appendChild(el('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: 'var(--line)', 'stroke-width': 1 }));
       svg.appendChild(el('text', { x: L - 6, y: Y(v) + 4, 'text-anchor': 'end' }, v));
     }
-    ticks(P.a, P.b, Math.max(2, Math.floor(pw / 52))).forEach(([t, lb]) => {
+    const paevad = P.b - P.a > 1.6 * PV && P.b - P.a <= 10 * PV;
+    ticks(P.a, P.b, paevad ? 99 : Math.max(2, Math.floor(pw / 52))).forEach(([t, lb]) => {
+      if (paevad) {
+        // päevade kaupa vaade: iga teine päev on heledama taustaga ja silt on päeva keskel
+        const x0 = Math.max(X(t), L), x1 = Math.min(X(t + PV), W - R); if (x1 - x0 < 4) return;
+        if (new Date(t).getDay() % 2) svg.appendChild(el('rect', { x: x0, y: T, width: x1 - x0, height: ph, fill: 'var(--bright)', 'fill-opacity': 0.04 }));
+        svg.appendChild(el('line', { x1: x0, x2: x0, y1: T, y2: T + ph + 4, stroke: 'var(--line)' }));
+        if (x1 - x0 >= 30) svg.appendChild(el('text', { x: (x0 + x1) / 2, y: H - 4, 'text-anchor': 'middle' }, lb));
+        return;
+      }
       const x = X(t); if (x < L + 14 || x > W - R - 14) return;
       svg.appendChild(el('line', { x1: x, x2: x, y1: T + ph, y2: T + ph + 4, stroke: 'var(--line)' }));
       svg.appendChild(el('text', { x, y: H - 4, 'text-anchor': 'middle' }, lb));
@@ -11691,6 +11707,7 @@ if (!FIREBASE_CONFIG) {
         bk.forEach((x) => { if (!x[key]) return; const x0 = X(x.t0), w = Math.max(X(x.t1) - x0 - gap, 0.8); d += 'M' + x0 + ' ' + Y(0) + 'V' + Y(x[key]) + 'h' + w + 'V' + Y(0) + 'Z'; });
         if (d) svg.appendChild(el('path', { d, fill: col, 'fill-opacity': op, stroke: 'none' }));
       });
+      if (X(bk[0].t1) - X(bk[0].t0) >= 14) bk.forEach((x) => { if (x.k) svg.appendChild(el('text', { x: (X(x.t0) + X(x.t1)) / 2, y: Math.max(Y(x.k) - 4, T + 9), 'text-anchor': 'middle', class: 'lg-val' }, x.v === x.k ? x.k : x.v + '/' + x.k)); });
     }
     const cross = el('line', { y1: T, y2: T + ph, stroke: 'var(--bright)', 'stroke-width': 1, 'stroke-opacity': 0.5, visibility: 'hidden' });
     svg.appendChild(cross);
@@ -11773,6 +11790,11 @@ if (!FIREBASE_CONFIG) {
       lgInit = true;
       document.querySelectorAll('.lg-rng button').forEach((btn) => btn.addEventListener('click', () => {
         lgMode(btn.dataset.m);
+      }));
+      document.querySelectorAll('#lg-kf button').forEach((btn) => btn.addEventListener('click', () => {
+        const at = btn.dataset.kp ? 'kp' : 'kd'; LG[at] = btn.dataset[at];
+        document.querySelectorAll('#lg-kf button[data-' + at + ']').forEach((x) => x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'));
+        histDraw();
       }));
       document.querySelectorAll('#lg-tq button').forEach((btn) => btn.addEventListener('click', () => {
         LG.q = +btn.dataset.q;
