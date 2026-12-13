@@ -11732,7 +11732,6 @@ if (!FIREBASE_CONFIG) {
     hit.addEventListener('pointermove', show); hit.addEventListener('pointerdown', show); hit.addEventListener('pointerleave', hide);
     // klõps viib lähemale: aasta / kõik → kuu, kuu / nädal → päev, päev / 24 h → tund (minuti kaupa)
     const sisse = { aasta: 'kuu', koik: 'kuu', kuu: 'paev', nadal: 'paev', paev: 'tund', h24: 'tund' }[LG.m];
-    hit.style.cursor = sisse ? 'zoom-in' : '';
     if (sisse) hit.addEventListener('click', (ev) => {
       if (ev.pointerType && ev.pointerType !== 'mouse') return;
       const r = svg.getBoundingClientRect(), t = P.a + ((ev.clientX - r.left - L) / pw) * (P.b - P.a);
