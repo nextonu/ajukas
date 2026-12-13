@@ -12188,7 +12188,7 @@ if (!FIREBASE_CONFIG) {
   onAuthStateChanged(auth, async (u) => {
     authKnown = true; meAdmin = userOf(u) === ADMIN_USER;
     if (meAdmin) { if (PID) deleteDoc(doc(db, 'kohal', PID)).catch(() => {}); } else beat(true);
-    $('acct-out').hidden = !!u;
+    $('acct-out').hidden = !!u; $('lg-user').disabled = $('lg-pass').disabled = !!u; // peidetud sisselogimisväljad välja lülitada, muidu pakub paroolihaldur (nt Bitwarden) neile täitmist ekraani nurgas
     $('acct-in').hidden = !u;
     $('inbox').hidden = true;
     $('sv-app').hidden = true;
