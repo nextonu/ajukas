@@ -8697,12 +8697,12 @@ H — C — C — C — H
     });
     foot.appendChild(b); sec.appendChild(foot);
   });
-  // Uus sisu: aine kast avalehel on ere, kuni ainet pärast viimast uuendust avad (meeles brauseris ja kontol)
+  // Uus teema: aine kast avalehel on ere, kuni ainet pärast uue teema lisamist avad (meeles brauseris ja kontol). Vana teema täiendamine (data-updated) märki ei pane.
   var SUBJ_LATEST = {};
   document.querySelectorAll('#v-home a.subjcard[href^="#"]').forEach(function(c){
     var id = c.getAttribute('href').slice(1), best = '';
-    document.querySelectorAll('#v-' + id + '[data-updated], .view[data-parent="' + id + '"][data-updated]').forEach(function(v){
-      var d = v.getAttribute('data-updated'); if (d > best) best = d;
+    document.querySelectorAll('#v-' + id + '[data-added], .view[data-parent="' + id + '"][data-added]').forEach(function(v){
+      var d = v.getAttribute('data-added'); if (d > best) best = d;
     });
     if (best) SUBJ_LATEST[id] = best;
   });
@@ -8713,7 +8713,7 @@ H — C — C — C — H
     var test = uusTest();
     document.querySelectorAll('#v-home a.subjcard[href^="#"]').forEach(function(c){
       var id = c.getAttribute('href').slice(1), d = SUBJ_LATEST[id];
-      // "uus" ainult viimase 7 päeva uuendustel, mida pole veel avatud (muidu näeks uus või arendusrežiimist tulnud kasutaja kõike uuena)
+      // "uus" ainult viimase 7 päeva jooksul lisatud teemadel, mida pole veel avatud (muidu näeks uus või arendusrežiimist tulnud kasutaja kõike uuena)
       var recent = !!d && d >= FRESH_FROM;
       var on = !!d && (test || (recent && !((P.visit || {})[id] >= d)));
       c.classList.toggle('fresh', on);

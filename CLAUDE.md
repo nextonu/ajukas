@@ -31,7 +31,7 @@ Ajukas on klassi õppeleht (GitHub Pages, https://nextonu.github.io/ajukas/). Ko
 - Paneeli ja vahekaardi id-sid **ei nimetata ümber** (nähtud-märgid ja märkmed on nende küljes). Id peab olema kogu lehe peale üks: enne uue panemist otsi, kas see on juba olemas (nt `ej-` on portfoolio, eesti jazz kasutab `ejazz-`).
 - Ülesanded: `article.exq` (`.task` + `details` lahendusega). Küsimused: quiz-data võti, kirje `[teema, küsimus, vastus]` või `[..., 'lisa']`.
 - Lehesisesed lingid vahekaardile: `href="#<paneeli-id>"`.
-- `data-updated` muuda ainult **uue sisu** korral (uus teema või suur uus osa), mitte paranduste puhul. Uus sisu teeb avalehe ainekaardi „uueks”.
+- `data-updated` muuda ainult **uue sisu** korral (uus teema või suur uus osa), mitte paranduste puhul. Avalehe ainekaardi märk „uus” tuleb **ainult uuest teemast** (`data-added`), mitte vana teema täiendamisest (kasutaja 17.12.2026).
 - „Uuendused” nimekirja (avalehel) lisa ainult tähtsad muudatused.
 - Klass `.end` on juba kasutusel (sõnalõpu esiletõst). Ära kasuta seda nime muuks.
 
