@@ -62,6 +62,7 @@ async def labi(p, laius, paev):
     pg.on('pageerror', lambda e: vead.append('JS-viga  %s: %s' % (kus[0], str(e)[:200])))
     pg.on('console', lambda m: vead.append('konsool  %s: %s' % (kus[0], m.text[:200]))
           if m.type == 'error' and 'ERR_' not in m.text and 'Failed to load resource' not in m.text else None)
+    await pg.add_init_script("localStorage.setItem('ajukas-klass', '11-J')")  # tööde kastid on ainult 11-J klassil
     await pg.goto(URL)
     await pg.wait_for_timeout(1500)
     info = await pg.evaluate(JS_ALGUS)

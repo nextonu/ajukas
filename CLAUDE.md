@@ -38,7 +38,9 @@ Ajukas on klassi õppeleht (GitHub Pages, https://nextonu.github.io/ajukas/). Ko
 ## Tööde kuupäevad (TOOD)
 
 - Massiiv `var TOOD = [...]` index.html-is: `{"d": "AAAA-KK-PP", "aine", "mis", "note", "link", "topic"}`.
-- Ainult klassi ühised kontrolltööd ja hindelised tööd. **Mitte** igapäevased kodutööd (Opiq jms) ega keelerühmade (inglise, vene) tööd.
+- Ainult klassi ühised kontrolltööd ja hindelised tööd. **Mitte** igapäevased kodutööd (Opiq jms).
+- Töid näeb **ainult siis, kui valitud klass on 11-J** (kasutaja 17.12.2026). Teiste klasside ja valimata klassi korral on kõik tööde kohad peidus.
+- Rühm J19/J20 (= Mentorgrupp 19/20): nimekiri on **J20 järgi**. J19 ei näe aineid „Inglise keel” ja „Vene keel”, välja arvatud siis, kui töö on mõlemal rühmal koos: pane kirjele `"koos": true`.
 - Enne kuupäeva lisamist kontrolli tunniplaani: `python -X utf8 tools/tunnid.py 11-J` (nädalad) ja `python -X utf8 tools/tunnid.py 11-J <nr>`. Kui sel päeval selle aine tundi pole, pane järgmine tund ja kirjuta `note`-i põhjus.
 - **Tunniplaan muutub nädaliti.** Vaata alati SELLE nädala tunniplaani, mitte eelmise nädala oma. Kui seda nädalat pole veel avaldatud, ütle kasutajale, et kuupäev on oletus. (7.12.2026 oli Fausti kuupäev vale: panin T 8.12 eelmise nädala järgi, aga sel nädalal teisipäeval kirjandust polnud.)
 - Pärast TOODi muutmist käivita `python -X utf8 tools/toodkontroll.py`. See kontrollib kõiki tulevasi töid avaldatud tunniplaanide järgi (VALE = sel päeval pole seda tundi). GitHub käivitab selle ka ise iga `index.html` muudatuse järel ja siis, kui ilmub uue nädala tunniplaan. Vea korral saadab see teate Discordi.
