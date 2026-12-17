@@ -604,6 +604,10 @@ ol{margin:0 0 12px;padding-left:1.4em}
 .seg > *{flex:1;font:inherit;font-size:13px;text-align:center;padding:7px 4px;background:transparent;color:var(--text);border:0;cursor:pointer;text-decoration:none}
 .seg > * + *{border-left:1px solid var(--line2)}
 .seg > *:hover{background:var(--hover)}
+.pop .adm{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+.pop .adm summary{font-family:var(--mono);font-size:12px;color:var(--muted);cursor:pointer;padding:2px 0}
+.pop .adm summary:hover{color:var(--bright)}
+.pop .adm[open] summary{margin-bottom:10px}
 .seg > [aria-pressed="true"],.seg > [aria-current="true"]{background:var(--bright);color:var(--bg)}
 .seg > *:focus-visible{outline:1px solid var(--key);outline-offset:-2px}
 .appbar{padding-right:46px}
@@ -1682,6 +1686,7 @@ sub{font-size:.72em;line-height:0}
       <button type="button" data-tsitaat-set="1">Sees</button>
     </div>
     <div id="uustest-box" hidden>
+    <details class="adm"><summary>Admini seaded</summary>
     <p class="plabel">Arendusrežiim (ainult admin)</p>
     <p class="muted" style="font-size:12.5px;margin:0 0 6px">Kõik ained on märgitud uueks ja iga väikse muudatuse kohta tuleb teade „Värskenda”. <b>Paremklõps</b> mõne lehe osa peal (telefonis hoia sõrme peal) näitab selle nime, nt Ainekaart, Teemakaart või Infokast. Nii saad Claude'ile öelda, mida muuta.</p>
     <div class="seg" role="group" aria-label="Arendusrežiim">
@@ -1693,6 +1698,7 @@ sub{font-size:.72em;line-height:0}
     <p style="font-size:12.5px;margin:0 0 8px;color:var(--err);line-height:1.45">Kõik, kellel on Ajukas lahti, saavad mõne minuti jooksul teate „Ajukasse on vahepeal midagi uut lisatud. Värskenda”. Vajuta alles siis, kui oled muudatustega valmis, mitte iga väikse asja järel. Kui sa ei vajuta, tuleb teade ise 30 minutit pärast viimast muudatust.</p>
     <button type="button" class="btn" id="push-ver" style="background:#B91C1C;border-color:#B91C1C;color:#fff">Saada kõigile värskendamise teade</button>
     <p class="muted" id="push-ver-msg" style="font-size:12.5px;margin:6px 0 0" aria-live="polite"></p>
+    </details>
     </div>
   </div>
 </div>
