@@ -52,6 +52,13 @@ def jargmine(d, now):
 def main():
     now = dt.datetime.now(ZoneInfo('Europe/Tallinn'))
     proov = '--aeg' in sys.argv
+    priv = os.environ.get('VAPID_PRIVATE_KEY', '').strip()
+    m = re.search(r'PRIVATE=(\S+)', priv)  # saladusse võib olla kleebitud terve võtmefail
+    if m:
+        priv = m.group(1)
+    if not proov and not re.fullmatch(r'[A-Za-z0-9_-]{43}=?', priv):
+        # nähtav ka Actionsi lehel: ilma võtmeta teateid ei tule
+        print('::warning::VAPID_PRIVATE_KEY puudub või on vigane, tunni teavitusi ei saadeta')
     if proov:
         now = dt.datetime.fromisoformat(sys.argv[sys.argv.index('--aeg') + 1]).replace(tzinfo=ZoneInfo('Europe/Tallinn'))
     with open(os.path.join(ROOT, 'tunnid.json'), encoding='utf-8') as f:
@@ -65,10 +72,6 @@ def main():
     print('järgmine tund:', payload)
     if proov:
         return
-    priv = os.environ.get('VAPID_PRIVATE_KEY', '').strip()
-    m = re.search(r'PRIVATE=(\S+)', priv)  # saladusse võib olla kleebitud terve võtmefail
-    if m:
-        priv = m.group(1)
     pw = os.environ.get('AJUKAS_BOT_PASSWORD', '').strip()
     if not priv or not pw:
         print('VAPID_PRIVATE_KEY või AJUKAS_BOT_PASSWORD puudub, jätan vahele.')
