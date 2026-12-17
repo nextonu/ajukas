@@ -27,7 +27,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENNE = dt.timedelta(seconds=60)    # nii palju enne tunni lõppu võib teate juba saata
 PARAST = dt.timedelta(minutes=6)   # hiljem enam ei saada (vahetund on 10 min)
 LUBATUD = re.compile(r'https://(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|web\.push\.apple\.com|[a-z0-9-]+\.notify\.windows\.com)/')
-SUB = 'https://nextonu.github.io/ajukas/'
+SUB = 'https://nextonu.github.io'  # ilma teeta: pywebpush ei võta muud kuju vastu
 
 
 def jargmine(d, now):
