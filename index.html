@@ -8684,7 +8684,12 @@ H — C — C — C — H
     var aste = '', avatud = false, viimane = ''; // klassi valija: lend, kas lahti; viimati valitud rühm (näidise jaoks)
     function chip(attr, txt, sel, cls){ return '<button type="button" class="tn-c' + (cls ? ' ' + cls : '') + '" ' + attr + ' aria-pressed="' + !!sel + '">' + esc(txt) + '</button>'; }
     function liik(a){ return /^Mentorgrupp/.test(a[0]) ? t('Mentorgrupp') : a.some(function(g){ return /matemaatika/i.test(g); }) ? t('Matemaatika') : /^KÕR/.test(a[0]) ? t('Rühm') : t('Keel'); }
-    function lyhike(g){ return g.replace(/^Mentorgrupp /, '').replace(/ matemaatika/, ''); }
+    // nupu tekst; „Vene J” → „Vene”, kui klassis on ainult üks selle keele rühm (muidu jääb J, J1, J2 alles, et neid eristada)
+    function lyhike(g, a){
+      var alus = g.replace(/ J\d*$/, '');
+      if (alus !== g && a.filter(function(x){ return x.replace(/ J\d*$/, '') === alus; }).length === 1) return alus;
+      return g.replace(/^Mentorgrupp /, '').replace(/ matemaatika/, '');
+    }
     function seis(a, m){ return { cur: a.filter(function(g){ return m.v.indexOf(g) >= 0; })[0] || '', no: a.some(function(g){ return m.e.indexOf(g) >= 0; }) }; }
     // joonistab valikud; rühma vajutamisel muudetakse ainult nuppude olekut (refresh), et aken ei hüpleks
     function draw(){
@@ -8700,7 +8705,7 @@ H — C — C — C — H
       }
       if (K && !avatud) html += K.v.map(function(a, i){
         return '<div class="tn-set" data-i="' + i + '"><h3>' + esc(liik(a)) + ' <small></small></h3><div class="tn-chips" role="group" aria-label="' + esc(liik(a)) + '">' +
-          a.map(function(g){ return chip('data-ryhm="' + esc(g) + '" data-set="' + i + '"', lyhike(g)); }).join('') + (a.length === 1 ? chip('data-ryhm="-" data-set="' + i + '"', t('Ei käi'), false, 'no') : liik(a) === t('Keel') || liik(a) === t('Rühm') ? chip('data-ryhm="-" data-set="' + i + '"', t('Ei käi üheski'), false, 'no') : '') + '</div></div>';
+          a.map(function(g){ return chip('data-ryhm="' + esc(g) + '" data-set="' + i + '"', lyhike(g, a)); }).join('') + (a.length === 1 ? chip('data-ryhm="-" data-set="' + i + '"', t('Ei käi'), false, 'no') : liik(a) === t('Keel') || liik(a) === t('Rühm') ? chip('data-ryhm="-" data-set="' + i + '"', t('Ei käi üheski'), false, 'no') : '') + '</div></div>';
       }).join('');
       box.innerHTML = html; refresh();
     }
