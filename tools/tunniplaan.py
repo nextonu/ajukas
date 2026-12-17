@@ -21,8 +21,9 @@ TUNNID = os.path.join(os.path.dirname(OUT), 'tunnid.json')
 def tunnid(data, num, datefrom):
     """Kõigi klasside nädala tunnid koos ruumidega faili tunnid.json (seda loevad leht ja tools/tunniteade.py).
 
-    klassid[klass] = {'v': valikud, 'p': 5 päeva}; valik = rühmad, millest õpilane käib ühes (Edupage'i jaotus).
-    Tund: p = mitmes, s = aine, g = rühmad ([] = terve klass), r = ruum.
+    klassid[klass] = {'v': valikud, 'n': {rühm: viimane nädal, kus seda nähti}, 'p': 5 päeva}; valik = rühmad, millest õpilane käib ühes.
+    Tund: p = mitmes, s = aine, g = rühmad ([] = terve klass), r = ruum ('' = ruumi pole kirjas), m = ainult sellele matemaatikale (KÕR).
+    Mitme tunni pikkune tund on kirjas igas tunnis. Terve päeva sündmusi ilma ruumita (vaheaeg, mentorpäev) ei panda.
     """
     T = {t['id']: {r['id']: r for r in t.get('data_rows', [])} for t in data['dbiAccessorRes']['tables']}
     per = sorted(T['periods'].values(), key=lambda p: int(p['period']))
@@ -54,7 +55,8 @@ def tunnid(data, num, datefrom):
         room = ', '.join(ruum(T['classrooms'][r]['short']) for r in card.get('classroomids', []) if r in T['classrooms'])
         for cid in les['classids']:
             k = by_id.get(cid)
-            if not k:
+            pikkus = int(les.get('durationperiods') or 1)
+            if not k or (pikkus > 3 and not room):
                 continue
             gs = [T['groups'][g] for g in les['groupids'] if g in T['groups'] and T['groups'][g].get('classid') == cid]
             names = []
@@ -62,12 +64,33 @@ def tunnid(data, num, datefrom):
                 names = sorted({ryhm(g['name']) for g in gs}, key=num_key)
                 for g in gs:
                     k['div'].setdefault(g.get('ascttdivision'), set()).add(ryhm(g['name']))
+            tund = {'s': aine(T['subjects'][les['subjectid']]['name']), 'g': names, 'r': room}
+            m = re.search(r'(kitsas|lai) matemaatika', tund['s'], re.I)
+            if m and names and not any('matem' in n for n in names):
+                # KÕR: kitsas ja lai matemaatika on samas rühmas, seega on see omaette valik
+                tund['m'] = m.group(1).capitalize() + ' matemaatika'
+                k['div'].setdefault('matemaatika', set()).update(('Kitsas matemaatika', 'Lai matemaatika'))
             for i, ch in enumerate(card['days'][:5]):
                 if ch == '1':
-                    k['p'][i].append({'p': int(card['period']), 's': aine(T['subjects'][les['subjectid']]['name']), 'g': names, 'r': room})
+                    k['p'][i].extend({'p': p, **tund} for p in range(int(card['period']), min(int(card['period']) + pikkus, len(per) + 1)))
+    old = None
+    if os.path.exists(TUNNID):
+        with open(TUNNID, encoding='utf-8') as f:
+            old = json.load(f)
+    nadal = datefrom or dt.date.today().isoformat()
+    piir = (dt.date.fromisoformat(nadal) - dt.timedelta(days=35)).isoformat()
     out = {'num': num, 'datefrom': datefrom, 'ajad': [[p['starttime'], p['endtime']] for p in per], 'klassid': {}}
     for name in sorted(klassid):
         k = klassid[name]
+        seen = {g: nadal for div in k['div'].values() for g in div}
+        # lühikesel nädalal pole kõiki rühmi tunniplaanis: hoia viimase 5 nädala omad alles, et valikud ei kaoks
+        vana = ((old or {}).get('klassid') or {}).get(name) or {}
+        for i, v in enumerate(vana.get('v') or []):
+            keep = {g for g in v if g in seen or vana.get('n', {}).get(g, nadal) >= piir}
+            if keep:
+                k['div']['vana%d' % i] = keep
+                for g in keep:
+                    seen.setdefault(g, vana.get('n', {}).get(g, nadal))
         valikud = []  # sama rühm võib olla mitmes jaotuses (mentorgrupp ja kehaline): liida need üheks valikuks
         for div in k['div'].values():
             div = set(div)
@@ -77,12 +100,7 @@ def tunnid(data, num, datefrom):
             valikud.append(div)
         for d in k['p']:
             d.sort(key=lambda x: (x['p'], x['g'], x['s'], x['r']))
-        if any(k['p']):
-            out['klassid'][name] = {'v': sorted((sorted(v, key=num_key) for v in valikud), key=lambda v: str(v[0])), 'p': k['p']}
-    old = None
-    if os.path.exists(TUNNID):
-        with open(TUNNID, encoding='utf-8') as f:
-            old = json.load(f)
+        out['klassid'][name] = {'v': sorted((sorted(v, key=num_key) for v in valikud), key=lambda v: str(v[0])), 'n': dict(sorted(seen.items())), 'p': k['p']}
     if old != out:
         with open(TUNNID, 'w', encoding='utf-8') as f:
             json.dump(out, f, ensure_ascii=False, separators=(',', ':'))

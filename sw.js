@@ -64,24 +64,24 @@ async function valik(klass) { // { v: minu rühmad, e: rühmad, kus ma ei käi }
   return { v: [], e: [] };
 }
 async function naitaTundi(d) {
-  const k = Array.isArray(d && d.k) ? d.k : [];
-  if (!k.length) return;
+  if (!Array.isArray(d && d.k) || !d.k.length) return;
   const my = await valik(d.c);
+  const k = d.k.filter((x) => !x.m || my.e.indexOf(x.m) < 0); // m: ainult kitsale või laiale matemaatikale (KÕR)
   const g = (x) => [].concat(x.g || []);
   const minu = k.filter((x) => g(x).some((n) => my.v.indexOf(n) >= 0));
   const terve = k.filter((x) => !g(x).length);
   const teadmata = k.filter((x) => g(x).length && !g(x).some((n) => my.v.indexOf(n) >= 0 || my.e.indexOf(n) >= 0));
   // minu rühma tund > terve klassi tund; vastamata valiku korral näita kõiki variante
   const list = minu.length ? minu : terve.concat(teadmata);
-  const ruum = (r) => (/^\d/.test(r) ? 'ruum ' + r : r);
+  const ruum = (r) => (!r ? 'ruumi pole kirjas' : /^\d/.test(r) ? 'ruum ' + r : r);
   const alg = String(d.alg || '').replace(':', '.');
   let title, body;
   if (!list.length) {
     title = 'Järgmisel tunnil sul tundi pole';
     body = alg ? 'Tund algaks ' + alg : '';
   } else if (list.length === 1) {
-    title = 'Järgmine tund: ' + ruum(list[0].r);
-    body = list[0].s + (alg ? ' · algab ' + alg : '');
+    title = 'Järgmine tund: ' + (list[0].r ? ruum(list[0].r) : list[0].s);
+    body = (list[0].r ? list[0].s : 'Ruumi pole tunniplaanis') + (alg ? ' · algab ' + alg : '');
   } else {
     title = 'Järgmine tund' + (alg ? ' algab ' + alg : '');
     body = list.map((x) => (list.filter((y) => y.s === x.s).length > 1 && g(x).length ? g(x).join(', ') : x.s) + ': ' + ruum(x.r)).join('\n');

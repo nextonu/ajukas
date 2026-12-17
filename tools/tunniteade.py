@@ -44,8 +44,8 @@ def jargmine(d, now):
             p = i + 1
             out = {}
             for klass, k in d['klassid'].items():
-                # ainult tunnid, mis algavad järgmisel tunnil ja millel on ruum (mitme tunni pikkune tund ei ole „järgmine”)
-                nxt = [{'s': x['s'], 'g': x['g'], 'r': x['r']} for x in k['p'][now.weekday()] if x['p'] == p + 1 and x['r']]
+                # ka ruumita tunnid: muidu arvaks telefon, et selle rühma õpilasel tundi pole
+                nxt = [{a: x[a] for a in ('s', 'g', 'r', 'm') if a in x} for x in k['p'][now.weekday()] if x['p'] == p + 1]
                 if nxt:
                     out[klass] = nxt
             return (p, d['ajad'][p][0], out) if out else None
