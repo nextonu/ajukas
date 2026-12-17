@@ -611,7 +611,9 @@ ol{margin:0 0 12px;padding-left:1.4em}
 .seg.col{flex-direction:column}
 .seg.col > * + *{border-left:0;border-top:1px solid var(--line2)}
 #tund-ryhmad .plabel{margin-top:10px}
-#tund-ryhmad .seg + .seg{margin-top:6px}
+#tund-ryhmad .tr-set + .tr-set{margin-top:6px}
+#tund-ryhmad select{width:100%;font:inherit;font-size:13px;color:var(--text);background:var(--panel);border:1px solid var(--line2);border-radius:4px;padding:7px 8px}
+#tund-ryhmad .tr-todo,#tund-ryhmad .tr-todo select{border-color:var(--brand,#EAB308)}
 #tund-seg.ua-flash{animation:qflash 2.6s ease-out}
 /* uue asja tutvustus: ilmub ühe korra, esimesel nädalal pärast uuendust */
 .uusasi{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:60;width:min(400px,calc(100vw - 24px));transform:translateX(-50%);background:var(--panel);border:1px solid color-mix(in srgb,var(--brand,#EAB308) 55%,var(--line2));border-radius:16px;padding:14px 16px 14px;box-shadow:0 18px 50px -12px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.2);animation:ua-in .55s cubic-bezier(.2,1.3,.4,1) both}
@@ -1649,15 +1651,17 @@ section[role=tabpanel] h2,section[role=tabpanel] h3,section[role=tabpanel] .tabl
 .sfx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:10px 0 18px}
 .sfx-card{border:1px solid var(--line2);border-radius:10px;background:var(--panel);padding:10px 12px}
 .sfx-h{color:var(--bright);margin-bottom:6px}.sfx-f{font-family:var(--mono);font-size:13px;color:var(--muted);font-weight:400}
-.sfx-row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:flex-end}
-.sfx-row figure{margin:0;min-width:0;max-width:100%}.sfx-row figcaption{font-size:11.5px;color:var(--muted);margin-bottom:2px}
+.sfx-row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:stretch}
+.sfx-row figure{margin:0;min-width:0;max-width:100%;display:flex;flex-direction:column}.sfx-row figure>svg{margin:auto 0}.sfx-row figcaption{font-size:11.5px;color:var(--muted);margin-bottom:2px}
 .skel.sfx{display:block;width:var(--w);max-width:100%;height:auto;color:var(--bright)}
 @media (min-width:700px){.skel.sfx{width:calc(var(--w)*1.5)}}
 .sfx-h b{background:none;padding:0;color:var(--bright)}
 .skel.sfx-g line{stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .sfx-n{font-size:13.5px;color:var(--text);margin:6px 0 0}
 .zm-box>.skel.sfx{color:var(--bright)}
-@media (min-width:1260px){.has-sfx{position:relative}.sfx-wrap.side{position:absolute;left:calc(100% + 32px);width:min(470px,calc(100vw - 100% - 160px));top:0}.sfx-wrap.side>h3{margin-top:0}.sfx-wrap.side .sfx-grid{grid-template-columns:1fr}.sfx-wrap.side .skel.sfx{width:calc(var(--w)*1.05)}}
+/* joonised on oma tabeli all kogu lehe laiuses (mitte kõrval veerus: see jättis tabeli alla augu) */
+.sfx-wrap{clear:both}
+@media (min-width:1260px){.sfx-wrap{width:min(calc(100% + 502px),calc(100vw - 160px))}.sfx-wrap>p{max-width:70ch}.sfx-grid{display:flex;flex-wrap:wrap}.sfx-card{flex:1 1 320px;max-width:560px}.sfx-grid:has(>.sfx-card:nth-child(4):last-child)>.sfx-card{flex-basis:45%}.skel.sfx{width:calc(var(--w)*1.05)}}
 .board{display:grid;grid-template-columns:1fr;gap:16px;margin:10px 0 16px;padding:14px;border:1px solid var(--line2);border-radius:10px;background:var(--panel)}
 .bcol h4{margin:0 0 6px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .brow{display:grid;grid-template-columns:13em 12em auto;align-items:center;gap:4px 12px;padding:6px 0;border-top:1px solid var(--line)}
@@ -1722,7 +1726,7 @@ sub{font-size:.72em;line-height:0}
       <button type="button" data-tsitaat-set="1">Sees</button>
     </div>
     <p class="plabel" id="tund-label">Tunni teavitus</p>
-    <p class="muted" style="font-size:12.5px;margin:0 0 6px;line-height:1.45">Kui tund saab läbi, tuleb telefoni teade järgmise tunni ja ruumiga (klass 11-J).</p>
+    <p class="muted" style="font-size:12.5px;margin:0 0 6px;line-height:1.45">Kui tund saab läbi, tuleb telefoni teade järgmise tunni ja ruumiga. Klass võetakse sinu tunniplaanist.</p>
     <div class="seg" role="group" aria-label="Tunni teavitus" id="tund-seg">
       <button type="button" data-tund-set="0">Väljas</button>
       <button type="button" data-tund-set="1">Sees</button>
@@ -1817,7 +1821,7 @@ sub{font-size:.72em;line-height:0}
   </section>
   <details class="box updlog" id="updlog">
     <summary><span class="ul-title">Uuendused</span><span class="ul-date">6. oktoober 2026</span><span class="ul-last">Muusikas ja ajaloos on inimeste pildid.</span></summary>
-    <div class="ul-body"><h4>17. detsember 2026</h4><ul><li>Seadetes (hammasratas) on uus <b>Tunni teavitus</b>: kui tund saab läbi, tuleb telefoni teade järgmise tunni ja ruumiga (klass 11-J). Lülita see igas seadmes ise sisse. Seal saab välja lülitada ka uuenduste teated.</li><li>Otsing on lihtsam: tulemused on teemade kaupa ja mujale vajutades lähevad need ära. Enter avab esimese tulemuse.</li><li>Avalehe kastis „Järgmised tööd” avab teema nüüd kogu rida, mitte ainult allajoonitud tekst.</li><li>Lai matemaatika: uus teema <a href="#mata-kt4">Kontrolltöö 4: trigonomeetria</a>. Seal on siinuse, koosinuse ja tangensi graafikud, periood, võrrandid ja võrratused, 12 ülesannet lahendustega, graafikutreener, küsimused ja spikker.</li></ul><h4>14. detsember 2026</h4><ul><li>Lai matemaatika <a href="#mata-kt3">KT3</a>, vahekaart <b>Levinud vead</b>: juurde tulid kontrolltöös tehtud vead (astendajate liitmine, log² x, juurte kontroll, 8 ≠ 4², negatiivne ruutjuur) koos õige lahendusega.</li></ul><h4>13. detsember 2026</h4><ul><li>Vene keel: uus teema <a href="#vene-rod">Родительный падеж</a> (omastav kääne): ainsuse ja mitmuse lõpud, arvud, eessõnad, turul ja poes, projekt „Minu planeet”, 6 lünkharjutust ja spikker.</li></ul><h4>11. detsember 2026</h4><ul><li>Avalehel on uus nupp <b>Lõuna</b>: selle ja järgmise nädala koolilõuna menüü päevade kaupa. Menüü tuleb kooli lehelt ja uueneb ise.</li><li>Töö kuupäev on nüüd teema alguses kastis <b>Millal</b> ja kaob ise, kui töö on tehtud. Vanade teemade tekstis enam vanu kuupäevi ei ole.</li><li>Aine lehel on nimekiri <b>Järgmised tööd</b>, kui selles aines on töö tulemas.</li><li>Tähtsad sõnad on nüüd lihtsalt paksus kirjas, ilma kollase kastita. Telefonis on avalehe nupud ühes reas ja konto nupp ei kata enam vahekaarte.</li><li><a href="#upt-juhend">UPT ajakavas</a> on näha, mis on möödas ja mis on järgmine. <a href="#eesti-jazz">Eesti jazz</a> ja matemaatika <a href="#mata-kt3">KT3</a> said vahekaardi <b>Viited</b>.</li></ul><h4>10. detsember 2026</h4><ul><li>Lai matemaatika <a href="#mata-kt3">KT3</a>: uus vahekaart <b>Graafikud</b> (õpetaja paneb graafiku joonestamise ka töösse): kuidas joonestada eksponent- ja logaritmfunktsiooni graafikut, väärtuste tabelid, nihutatud graafikud, levinud vead ja 3 harjutust.</li><li><a href="#litosfaar">Geograafia: litosfäär</a>, <b>Maavärinad</b>: õpetaja 9.12 slaidide järgi juurde Lissaboni maavärin 1755, murrangutüübid, tsunami, kuidas maavärina ajal käituda ja kuidas seismograaf töötab.</li><li>Ülesannete alapunktid (a, b, c …) on matemaatikas, geograafias ja füüsikas eraldi ridadel, nii on neid kergem lugeda.</li><li>Uuenduste kastis saab nüüd <b>otsida</b> ja valida <b>aine</b>, mille uuendusi näha tahad.</li></ul><h4>9. detsember 2026</h4><ul><li>UPT: uus teema <a href="#upt-seminar2">II seminar</a> (2.2.2027): mis peab valmis olema, hindamine ja kontrollnimekiri.</li><li>Joonised, graafikud ja fotod ka teistes ainetes: matemaatika (KT2, KT3), muusika, Faust, Dorian Gray, keelkonnad, inglise keel, ajalugu, UPT juhend, portfoolio ja vene keel. Joonist saab vajutades suuremalt vaadata.</li><li>Geograafia <a href="#litosfaar">Litosfäär</a> ja eesti keele <a href="#kirjand">Kirjand</a>: lisatud joonised (Maa läbilõige, laamad, vulkaan, maavärina kolle, seismogramm), graafikud ja fotod.</li><li>Eesti keel: uus leht <a href="#kirjand">Kirjand</a>: arutlev lõik, tõestusmaterjal, peamõte ja kondikava, sissejuhatuse ja kokkuvõtte tüübid, hindamine 60 punkti, harjutused ja test.</li><li><a href="#faust">Faust</a>: Testi ennast all on <b>õpetaja abiküsimused stseenide kaupa koos vastustega</b> (28 küsimust) ja „Teosest lühidalt” all õpetaja slaidide faktid.</li><li><a href="#litosfaar">Geograafia: litosfäär</a>: uus vahekaart <b>Maavärinad</b>, õpetaja <b>35 kordamisküsimust koos vastustega</b> (Testi ennast), Eesti maavarad ning vulkaanide head ja halvad tagajärjed.</li></ul><h4>8. detsember 2026</h4><ul><li><a href="#faust">Faust</a>: uus vahekaart <b>Raskemad kohad</b>: miks Margaretal on kaks nime, miks Gretchen lõpus „Heinrich!” hüüab, „kuldne puu”, kihlvedu ja leping, puudli tuum jm.</li></ul><h4>6. detsember 2026</h4><ul><li>Uus aine <a href="#geograafia">Geograafia</a> ja leht <a href="#litosfaar">Kontrolltöö: litosfäär</a>: Maa siseehitus, laamtektoonika, maakoor ja kivimid, vulkaanid, ülesanded, küsimused ja spikker.</li><li>Lai matemaatika <a href="#mata-kt3">KT3</a>: liitprotsent ja õpetaja kordamislehe moodi harjutused koos lahendustega.</li></ul><h4>1. detsember 2026</h4><ul><li>Muusika: uus väike leht <a href="#eesti-jazz">Eesti jazz</a> kordamiseks: Valgre, jazzi keeld ja kevad, suurkujud, festivalid ja tänapäeva artistid, kuulamislingid, küsimused ja spikker.</li><li>Lai matemaatika <a href="#mata-kt3">KT3 leht</a>: juurde tulid tunnis tehtud õpiku ülesanded koos lahendustega (351–354, 357–362, 364–368, 370, 375), graafiline lahendamine, nimekiri sellest, mida tunnis tehti, ja õpetaja reeglid kontrolltöö kohta.</li></ul><h4>29. november 2026</h4><ul><li>Lai matemaatika: uus leht <a href="#mata-kt3">Kontrolltöö 3: eksponent- ja logaritmvõrrandid</a>. Seal on logaritmi kordamine, võrrandite ja võrratuste lahendamise võtted, levinud vead eelmistest töödest, õpiku ülesanded koos lahendustega, küsimused ja spikker.</li></ul><h4>27. november 2026</h4><ul><li>Uued <b>teemad</b>: seadetes on Tume ja Hele kõrval nüüd <b>Muu</b>, kust saab valida 13 stiili: Suvi, Talv, Sügis, Kevad, Loojang, Virmalised, Kosmos, Vihm, Neoon, Mets, Komm, Meri ja Kool. Teema vahetub lainena ja iga stiiliga tulevad omad osakesed, näiteks sügisel lehed ja talvel lumehelbed.</li><li><b>Loo ise</b>: saad panna taustaks oma pildi. Pilti saab liigutada, suurendada ja pöörata. Tekst jääb loetavaks, sest leht valib pildi järgi heleda või tumeda põhja.</li><li>Sisse logituna salvestub valitud teema ja oma taust kontoga ning tuleb kaasa ka teise seadmesse.</li><li>Avalehel on nupp <b>Vaheajad</b>: kõik selle õppeaasta vaheajad, loendur järgmiseni ja PERG-i erilised päevad.</li></ul><h4>26. november 2026</h4><ul><li><b>Faust</b>: stseenide juures on nüüd lugemisjuhis (tähtis / loe / sirvi ja mida tähele panna), et värss kergemini loetav oleks.</li></ul><h4>20. november 2026</h4><ul><li>Avalehel on <b>päeva tsitaat</b>, mis vahetub iga päev (arvutis uuenduste all, telefonis kõige all). Seadetest saab välja lülitada.</li></ul><h4>19. november 2026</h4><ul><li>Kirjanduses on uus teema <b>Faust</b> (I osa loetud 7.12, tund K 9.12): sisu kokkuvõte, kõik stseenid, tegelased, teemad ja sümbolid, tsitaadid Sanga tõlkes, küsimused, proovitöö ja spikker. Audioraamatut (inglise keeles, rollides loetud) saab kuulata otse lehel.</li></ul><h4>15. november 2026</h4><ul><li>Füüsikas on uus teema <b>Tunnikontroll: tähtede areng</b> (E 16.11): molekulaarpilv, peajadatäht, punane hiid, planetaarudu, supernoova jäänuk ja termotuumareaktsioon. Juures on küsimused, proovitöö, kollase töövihiku ülesannete 27.1–27.8 vastused ja spikker.</li><li>Aine lehtedel on kirjas, mida peab tegema ja ära andma (näiteks eesti keele ja kirjanduse konspekt, keemia Moodle'i testid).</li></ul><h4>8. november 2026</h4><ul><li>Keemias on uus teema <b>Kontrolltöö 2</b> (K 11.11): aldehüüdid, karboksüülhapped ja nende reaktsioonid, estrid, amiidid ja polümeerid. Olemas on küsimused, proovitöö, 19 harjutust lahendustega ja spikker.</li></ul><h4>5. november 2026</h4><ul><li>Dorian Gray audioraamatut kuulates saab ekraanil näha raamatu teksti. Loetav sõna läheb esile ja tekst kerib ise kaasa. Sõnale vajutades näed selle tähendust ja saad sealt kuulama hakata. Kui ajaribal kogemata kaugele hüppad, saad ühe nupuga tagasi.</li><li>Laia matemaatika kontrolltöö 2 lükkus <b>reedele 6.11</b>.</li><li>Vene keele „Testi ennast” lünkharjutuses on 3.11 tunni harjutused: винительный omadussõnaga, в/на + винительный (kuhu?) ja творительный eessõnadega под, над, за, перед, с.</li></ul><h4>3. november 2026</h4><ul><li>Laia matemaatika „Testi ennast” all saab valida ühe teema. Siis näed küsimusi, proovitööd ja ülesandeid ainult sellest teemast.</li><li>Laias matemaatikas on pöördfunktsiooni juures selgitus, kuidas ära tunda rangelt kasvav või kahanev funktsioon (horisontaalse sirge kontroll). Valemid on tekstis heledamad ja jagamised murdudena.</li><li>Laia matemaatika funktsiooni uurimises on uus osa „Kui vastust pole”: mida tähendab negatiivne diskriminant ja millal on X<sub>+</sub> või X<sub>−</sub> terve R. Juures on levinud vead.</li><li>Laias matemaatikas on õpetaja kordamislehe ülesanded koos lahendustega (Testi ennast → Kordamisleht). Juurde tulid logaritmfunktsioon, lihtintress ja liitintress ning ekstreemumkoha ja ekstreemumi vahe.</li></ul><h4>2. november 2026</h4><ul><li>Kuulamiskavas saab stiili nimele vajutades lugeda, mis stiil see on, ja kahte lugu kõrvuti võrrelda.</li><li>Kuulamiskava vaates „Read” on iga loo juures lühike kokkuvõte ja tunnused, mille järgi lugu ära tunda.</li><li>Audioraamatul saab heli valjemaks teha kuni 300%. Järgmine peatükk hakkab lukus telefonis kindlamalt mängima.</li><li>Aine lehel on esimesena teema, mille töö on kõige varem.</li></ul><h4>1. november 2026</h4><ul><li>Uus aine: <b>Lai matemaatika</b>, kontrolltöö 2 (funktsioonid, 4.11). Teooria töövihiku järgi, graafikud, teisenduste mängija ja graafikutreener.</li><li>Tööde kuupäevad on kontrollitud tunniplaani järgi (nt kuulamistest on 10.11).</li></ul><h4>28. oktoober 2026</h4><ul><li>„Dorian Gray portree” audioraamatu peatükke saab alla laadida ja kuulata ilma internetita. Androidis jätkub allalaadimine ka teises äpis. Peatüki vahetus lukus telefonis ei jää enam pausile.</li></ul><h4>26. oktoober 2026</h4><ul><li>Kuulamistestis mängivad viis vanemat lugu nüüd ilma YouTube'i reklaamideta. Kuulamiskaval on kolm vaadet (kaardid, read, nimekiri) ja Android-telefonis saab kuulamistesti lõike mängida YMusicus.</li><li>Muusikas on <b>Kuulamistest</b> nüüd eraldi teema: test, kuulamiskava, õppimise juhend ja spikker.</li><li>Teema jätab nüüd meelde vahekaardi, kus viimati olid. Parandatud ka mitu viga sünkroonimises, foorumis ja kuulamistestis ning mõni faktiviga (nt Euroopa Liidu sünd 1993).</li></ul><h4>25. oktoober 2026</h4><ul><li>UPT all on uus teema „I seminar”: mida enne 2.11 seminari teha, kontrollnimekiri ja link PERGlased siseveebile.</li></ul><h4>22. oktoober 2026</h4><ul><li>Avaleht on uuenenud: ainekaardid liiguvad hiire all, järgmised tööd ja uuendused on ainete all ning foorum on paremini näha.</li><li>Muusikas on uus teema „New York ja sving” (töö 2.11), õpetaja slaidide põhjal. Vene keeles on uus vahekaart „Välimus” (4.11 tööks) ning harjutused ja lugemisküsimused.</li><li>Muusikas on uus vahekaart „Kuulamiskava”: kõik 9.11 kuulamistesti lood YouTube’i ja Spotify linkidega. Kuulamistest on nüüd tehtud nende lugudega.</li><li>Inglise keeles on uus leht „Commonly misspelled words”: kõik 101 sõna ja segased sõnad koos tõlke, tähenduse, nipi ja harjutustega.</li><li>Kirjanduses saab „Dorian Gray portree” audioraamatut kuulata otse lehel. Koht jääb meelde ja kuulata saab ka lukus telefoniga.</li></ul><h4>19. oktoober 2026</h4><ul><li>Aine, kuhu on tulnud midagi uut, on avalehel ere ja märgiga „uus”, kuni selle avad.</li></ul><h4>18. oktoober 2026</h4><ul><li>Uus aine: <b>Ennastjuhtiv õppija</b>, portfoolio töölehtede kontrollnimekiri (esitamine 23.10).</li></ul><h4>15. oktoober 2026</h4><ul><li>Vene keeles pildiharjutus (nägu, keha ja riided) ning selgemad tabelid, mis mahuvad ka telefoni ekraanile.</li></ul><h4>13. oktoober 2026</h4><ul><li>Vene keeles винительный падеж mitmuses, uus harjutus ja õpetaja harjutuslingid (hindeline töö 16.10).</li></ul><h4>12. oktoober 2026</h4><ul><li>Füüsikas uued kordamisülesanded: arvutused, valemi valik ja mõtlemisülesanded (Testi ennast all).</li><li>Kõik harjutused ja ülesanded on nüüd „Testi ennast” all.</li></ul><h4>11. oktoober 2026</h4><ul><li>Uued ained: <b>Eesti keel</b> (indoeuroopa ja uurali keeled), <b>Inglise keel</b> (CEPT combo test) ja <b>Vene keel</b> (tasemetest A2).</li></ul><h4>8. oktoober 2026</h4><ul><li>Uus aine: <b>Füüsika</b>, kontrolltöö: ringliikumine (koos arvutustreeneriga).</li><li>Kirjandus: „Dorian Gray portree”: tasuta raamat ja audioraamat, kokkuvõte peatükkide kaupa, tegelased, teemad ja enesetest.</li><li>Keemias on ainete <b>3D-mudelid</b>: arvutis teksti kõrval, telefonis vajuta aine nimele.</li></ul><h4>7. oktoober 2026</h4><ul><li>Uus: <b>foorum</b>, kus saab küsida ja teisi aidata (avalehel „Foorum”).</li><li>Igal ainel on oma <b>värv</b>.</li><li>„Testi ennast” all saab valida testi tüübi: <b>proovitöö</b> taimeriga, keemias <b>nimetamise treener</b>, muusikas <b>kuulamistest</b>, ajaloos ja muusikas <b>ajajoone mäng</b>.</li><li>Igal kontrolltööl on <b>spikker</b>.</li></ul><h4>6. oktoober 2026</h4><ul><li>Muusikas ja ajaloos on inimeste <b>pildid</b>: arvutis nime juures, telefonis vajuta nimele.</li><li>Ajaloo kontrolltöö 1: uus ülevaade teemakaartidega.</li><li>Enesetestis saab valida ainult <b>olulisemad</b> küsimused (ajalugu, muusika).</li></ul><h4>5. oktoober 2026</h4><ul><li>Uus aine: <b>Keemia</b>, kontrolltöö 1 (orgaanika).</li><li>Uus aine: <b>Ajalugu</b>, kontrolltöö 1 (tänapäev).</li><li>Avalehel <b>Järgmised tööd</b> ja <b>Tunniplaan</b>.</li><li>Igal teemal oma <b>märkmed</b>.</li></ul><h4>4. oktoober 2026</h4><ul><li>Ajukas avati: <b>Muusika</b> ja <b>UPT</b> juhend.</li><li>Kontod, soovitused ja otsing.</li></ul></div>
+    <div class="ul-body"><h4>17. detsember 2026</h4><ul><li>Seadetes (hammasratas) on uus <b>Tunni teavitus</b>: kui tund saab läbi, tuleb telefoni teade järgmise tunni ja ruumiga. Töötab kõigi klassidega: klass tuleb sinu tunniplaanist ja rühmi küsitakse ainult siis, kui vaja. Lülita see igas seadmes ise sisse. Seal saab välja lülitada ka uuenduste teated.</li><li>Otsing on lihtsam: tulemused on teemade kaupa ja mujale vajutades lähevad need ära. Enter avab esimese tulemuse.</li><li>Avalehe kastis „Järgmised tööd” avab teema nüüd kogu rida, mitte ainult allajoonitud tekst.</li><li>Lai matemaatika: uus teema <a href="#mata-kt4">Kontrolltöö 4: trigonomeetria</a>. Seal on siinuse, koosinuse ja tangensi graafikud, periood, võrrandid ja võrratused, 12 ülesannet lahendustega, graafikutreener, küsimused ja spikker.</li></ul><h4>14. detsember 2026</h4><ul><li>Lai matemaatika <a href="#mata-kt3">KT3</a>, vahekaart <b>Levinud vead</b>: juurde tulid kontrolltöös tehtud vead (astendajate liitmine, log² x, juurte kontroll, 8 ≠ 4², negatiivne ruutjuur) koos õige lahendusega.</li></ul><h4>13. detsember 2026</h4><ul><li>Vene keel: uus teema <a href="#vene-rod">Родительный падеж</a> (omastav kääne): ainsuse ja mitmuse lõpud, arvud, eessõnad, turul ja poes, projekt „Minu planeet”, 6 lünkharjutust ja spikker.</li></ul><h4>11. detsember 2026</h4><ul><li>Avalehel on uus nupp <b>Lõuna</b>: selle ja järgmise nädala koolilõuna menüü päevade kaupa. Menüü tuleb kooli lehelt ja uueneb ise.</li><li>Töö kuupäev on nüüd teema alguses kastis <b>Millal</b> ja kaob ise, kui töö on tehtud. Vanade teemade tekstis enam vanu kuupäevi ei ole.</li><li>Aine lehel on nimekiri <b>Järgmised tööd</b>, kui selles aines on töö tulemas.</li><li>Tähtsad sõnad on nüüd lihtsalt paksus kirjas, ilma kollase kastita. Telefonis on avalehe nupud ühes reas ja konto nupp ei kata enam vahekaarte.</li><li><a href="#upt-juhend">UPT ajakavas</a> on näha, mis on möödas ja mis on järgmine. <a href="#eesti-jazz">Eesti jazz</a> ja matemaatika <a href="#mata-kt3">KT3</a> said vahekaardi <b>Viited</b>.</li></ul><h4>10. detsember 2026</h4><ul><li>Lai matemaatika <a href="#mata-kt3">KT3</a>: uus vahekaart <b>Graafikud</b> (õpetaja paneb graafiku joonestamise ka töösse): kuidas joonestada eksponent- ja logaritmfunktsiooni graafikut, väärtuste tabelid, nihutatud graafikud, levinud vead ja 3 harjutust.</li><li><a href="#litosfaar">Geograafia: litosfäär</a>, <b>Maavärinad</b>: õpetaja 9.12 slaidide järgi juurde Lissaboni maavärin 1755, murrangutüübid, tsunami, kuidas maavärina ajal käituda ja kuidas seismograaf töötab.</li><li>Ülesannete alapunktid (a, b, c …) on matemaatikas, geograafias ja füüsikas eraldi ridadel, nii on neid kergem lugeda.</li><li>Uuenduste kastis saab nüüd <b>otsida</b> ja valida <b>aine</b>, mille uuendusi näha tahad.</li></ul><h4>9. detsember 2026</h4><ul><li>UPT: uus teema <a href="#upt-seminar2">II seminar</a> (2.2.2027): mis peab valmis olema, hindamine ja kontrollnimekiri.</li><li>Joonised, graafikud ja fotod ka teistes ainetes: matemaatika (KT2, KT3), muusika, Faust, Dorian Gray, keelkonnad, inglise keel, ajalugu, UPT juhend, portfoolio ja vene keel. Joonist saab vajutades suuremalt vaadata.</li><li>Geograafia <a href="#litosfaar">Litosfäär</a> ja eesti keele <a href="#kirjand">Kirjand</a>: lisatud joonised (Maa läbilõige, laamad, vulkaan, maavärina kolle, seismogramm), graafikud ja fotod.</li><li>Eesti keel: uus leht <a href="#kirjand">Kirjand</a>: arutlev lõik, tõestusmaterjal, peamõte ja kondikava, sissejuhatuse ja kokkuvõtte tüübid, hindamine 60 punkti, harjutused ja test.</li><li><a href="#faust">Faust</a>: Testi ennast all on <b>õpetaja abiküsimused stseenide kaupa koos vastustega</b> (28 küsimust) ja „Teosest lühidalt” all õpetaja slaidide faktid.</li><li><a href="#litosfaar">Geograafia: litosfäär</a>: uus vahekaart <b>Maavärinad</b>, õpetaja <b>35 kordamisküsimust koos vastustega</b> (Testi ennast), Eesti maavarad ning vulkaanide head ja halvad tagajärjed.</li></ul><h4>8. detsember 2026</h4><ul><li><a href="#faust">Faust</a>: uus vahekaart <b>Raskemad kohad</b>: miks Margaretal on kaks nime, miks Gretchen lõpus „Heinrich!” hüüab, „kuldne puu”, kihlvedu ja leping, puudli tuum jm.</li></ul><h4>6. detsember 2026</h4><ul><li>Uus aine <a href="#geograafia">Geograafia</a> ja leht <a href="#litosfaar">Kontrolltöö: litosfäär</a>: Maa siseehitus, laamtektoonika, maakoor ja kivimid, vulkaanid, ülesanded, küsimused ja spikker.</li><li>Lai matemaatika <a href="#mata-kt3">KT3</a>: liitprotsent ja õpetaja kordamislehe moodi harjutused koos lahendustega.</li></ul><h4>1. detsember 2026</h4><ul><li>Muusika: uus väike leht <a href="#eesti-jazz">Eesti jazz</a> kordamiseks: Valgre, jazzi keeld ja kevad, suurkujud, festivalid ja tänapäeva artistid, kuulamislingid, küsimused ja spikker.</li><li>Lai matemaatika <a href="#mata-kt3">KT3 leht</a>: juurde tulid tunnis tehtud õpiku ülesanded koos lahendustega (351–354, 357–362, 364–368, 370, 375), graafiline lahendamine, nimekiri sellest, mida tunnis tehti, ja õpetaja reeglid kontrolltöö kohta.</li></ul><h4>29. november 2026</h4><ul><li>Lai matemaatika: uus leht <a href="#mata-kt3">Kontrolltöö 3: eksponent- ja logaritmvõrrandid</a>. Seal on logaritmi kordamine, võrrandite ja võrratuste lahendamise võtted, levinud vead eelmistest töödest, õpiku ülesanded koos lahendustega, küsimused ja spikker.</li></ul><h4>27. november 2026</h4><ul><li>Uued <b>teemad</b>: seadetes on Tume ja Hele kõrval nüüd <b>Muu</b>, kust saab valida 13 stiili: Suvi, Talv, Sügis, Kevad, Loojang, Virmalised, Kosmos, Vihm, Neoon, Mets, Komm, Meri ja Kool. Teema vahetub lainena ja iga stiiliga tulevad omad osakesed, näiteks sügisel lehed ja talvel lumehelbed.</li><li><b>Loo ise</b>: saad panna taustaks oma pildi. Pilti saab liigutada, suurendada ja pöörata. Tekst jääb loetavaks, sest leht valib pildi järgi heleda või tumeda põhja.</li><li>Sisse logituna salvestub valitud teema ja oma taust kontoga ning tuleb kaasa ka teise seadmesse.</li><li>Avalehel on nupp <b>Vaheajad</b>: kõik selle õppeaasta vaheajad, loendur järgmiseni ja PERG-i erilised päevad.</li></ul><h4>26. november 2026</h4><ul><li><b>Faust</b>: stseenide juures on nüüd lugemisjuhis (tähtis / loe / sirvi ja mida tähele panna), et värss kergemini loetav oleks.</li></ul><h4>20. november 2026</h4><ul><li>Avalehel on <b>päeva tsitaat</b>, mis vahetub iga päev (arvutis uuenduste all, telefonis kõige all). Seadetest saab välja lülitada.</li></ul><h4>19. november 2026</h4><ul><li>Kirjanduses on uus teema <b>Faust</b> (I osa loetud 7.12, tund K 9.12): sisu kokkuvõte, kõik stseenid, tegelased, teemad ja sümbolid, tsitaadid Sanga tõlkes, küsimused, proovitöö ja spikker. Audioraamatut (inglise keeles, rollides loetud) saab kuulata otse lehel.</li></ul><h4>15. november 2026</h4><ul><li>Füüsikas on uus teema <b>Tunnikontroll: tähtede areng</b> (E 16.11): molekulaarpilv, peajadatäht, punane hiid, planetaarudu, supernoova jäänuk ja termotuumareaktsioon. Juures on küsimused, proovitöö, kollase töövihiku ülesannete 27.1–27.8 vastused ja spikker.</li><li>Aine lehtedel on kirjas, mida peab tegema ja ära andma (näiteks eesti keele ja kirjanduse konspekt, keemia Moodle'i testid).</li></ul><h4>8. november 2026</h4><ul><li>Keemias on uus teema <b>Kontrolltöö 2</b> (K 11.11): aldehüüdid, karboksüülhapped ja nende reaktsioonid, estrid, amiidid ja polümeerid. Olemas on küsimused, proovitöö, 19 harjutust lahendustega ja spikker.</li></ul><h4>5. november 2026</h4><ul><li>Dorian Gray audioraamatut kuulates saab ekraanil näha raamatu teksti. Loetav sõna läheb esile ja tekst kerib ise kaasa. Sõnale vajutades näed selle tähendust ja saad sealt kuulama hakata. Kui ajaribal kogemata kaugele hüppad, saad ühe nupuga tagasi.</li><li>Laia matemaatika kontrolltöö 2 lükkus <b>reedele 6.11</b>.</li><li>Vene keele „Testi ennast” lünkharjutuses on 3.11 tunni harjutused: винительный omadussõnaga, в/на + винительный (kuhu?) ja творительный eessõnadega под, над, за, перед, с.</li></ul><h4>3. november 2026</h4><ul><li>Laia matemaatika „Testi ennast” all saab valida ühe teema. Siis näed küsimusi, proovitööd ja ülesandeid ainult sellest teemast.</li><li>Laias matemaatikas on pöördfunktsiooni juures selgitus, kuidas ära tunda rangelt kasvav või kahanev funktsioon (horisontaalse sirge kontroll). Valemid on tekstis heledamad ja jagamised murdudena.</li><li>Laia matemaatika funktsiooni uurimises on uus osa „Kui vastust pole”: mida tähendab negatiivne diskriminant ja millal on X<sub>+</sub> või X<sub>−</sub> terve R. Juures on levinud vead.</li><li>Laias matemaatikas on õpetaja kordamislehe ülesanded koos lahendustega (Testi ennast → Kordamisleht). Juurde tulid logaritmfunktsioon, lihtintress ja liitintress ning ekstreemumkoha ja ekstreemumi vahe.</li></ul><h4>2. november 2026</h4><ul><li>Kuulamiskavas saab stiili nimele vajutades lugeda, mis stiil see on, ja kahte lugu kõrvuti võrrelda.</li><li>Kuulamiskava vaates „Read” on iga loo juures lühike kokkuvõte ja tunnused, mille järgi lugu ära tunda.</li><li>Audioraamatul saab heli valjemaks teha kuni 300%. Järgmine peatükk hakkab lukus telefonis kindlamalt mängima.</li><li>Aine lehel on esimesena teema, mille töö on kõige varem.</li></ul><h4>1. november 2026</h4><ul><li>Uus aine: <b>Lai matemaatika</b>, kontrolltöö 2 (funktsioonid, 4.11). Teooria töövihiku järgi, graafikud, teisenduste mängija ja graafikutreener.</li><li>Tööde kuupäevad on kontrollitud tunniplaani järgi (nt kuulamistest on 10.11).</li></ul><h4>28. oktoober 2026</h4><ul><li>„Dorian Gray portree” audioraamatu peatükke saab alla laadida ja kuulata ilma internetita. Androidis jätkub allalaadimine ka teises äpis. Peatüki vahetus lukus telefonis ei jää enam pausile.</li></ul><h4>26. oktoober 2026</h4><ul><li>Kuulamistestis mängivad viis vanemat lugu nüüd ilma YouTube'i reklaamideta. Kuulamiskaval on kolm vaadet (kaardid, read, nimekiri) ja Android-telefonis saab kuulamistesti lõike mängida YMusicus.</li><li>Muusikas on <b>Kuulamistest</b> nüüd eraldi teema: test, kuulamiskava, õppimise juhend ja spikker.</li><li>Teema jätab nüüd meelde vahekaardi, kus viimati olid. Parandatud ka mitu viga sünkroonimises, foorumis ja kuulamistestis ning mõni faktiviga (nt Euroopa Liidu sünd 1993).</li></ul><h4>25. oktoober 2026</h4><ul><li>UPT all on uus teema „I seminar”: mida enne 2.11 seminari teha, kontrollnimekiri ja link PERGlased siseveebile.</li></ul><h4>22. oktoober 2026</h4><ul><li>Avaleht on uuenenud: ainekaardid liiguvad hiire all, järgmised tööd ja uuendused on ainete all ning foorum on paremini näha.</li><li>Muusikas on uus teema „New York ja sving” (töö 2.11), õpetaja slaidide põhjal. Vene keeles on uus vahekaart „Välimus” (4.11 tööks) ning harjutused ja lugemisküsimused.</li><li>Muusikas on uus vahekaart „Kuulamiskava”: kõik 9.11 kuulamistesti lood YouTube’i ja Spotify linkidega. Kuulamistest on nüüd tehtud nende lugudega.</li><li>Inglise keeles on uus leht „Commonly misspelled words”: kõik 101 sõna ja segased sõnad koos tõlke, tähenduse, nipi ja harjutustega.</li><li>Kirjanduses saab „Dorian Gray portree” audioraamatut kuulata otse lehel. Koht jääb meelde ja kuulata saab ka lukus telefoniga.</li></ul><h4>19. oktoober 2026</h4><ul><li>Aine, kuhu on tulnud midagi uut, on avalehel ere ja märgiga „uus”, kuni selle avad.</li></ul><h4>18. oktoober 2026</h4><ul><li>Uus aine: <b>Ennastjuhtiv õppija</b>, portfoolio töölehtede kontrollnimekiri (esitamine 23.10).</li></ul><h4>15. oktoober 2026</h4><ul><li>Vene keeles pildiharjutus (nägu, keha ja riided) ning selgemad tabelid, mis mahuvad ka telefoni ekraanile.</li></ul><h4>13. oktoober 2026</h4><ul><li>Vene keeles винительный падеж mitmuses, uus harjutus ja õpetaja harjutuslingid (hindeline töö 16.10).</li></ul><h4>12. oktoober 2026</h4><ul><li>Füüsikas uued kordamisülesanded: arvutused, valemi valik ja mõtlemisülesanded (Testi ennast all).</li><li>Kõik harjutused ja ülesanded on nüüd „Testi ennast” all.</li></ul><h4>11. oktoober 2026</h4><ul><li>Uued ained: <b>Eesti keel</b> (indoeuroopa ja uurali keeled), <b>Inglise keel</b> (CEPT combo test) ja <b>Vene keel</b> (tasemetest A2).</li></ul><h4>8. oktoober 2026</h4><ul><li>Uus aine: <b>Füüsika</b>, kontrolltöö: ringliikumine (koos arvutustreeneriga).</li><li>Kirjandus: „Dorian Gray portree”: tasuta raamat ja audioraamat, kokkuvõte peatükkide kaupa, tegelased, teemad ja enesetest.</li><li>Keemias on ainete <b>3D-mudelid</b>: arvutis teksti kõrval, telefonis vajuta aine nimele.</li></ul><h4>7. oktoober 2026</h4><ul><li>Uus: <b>foorum</b>, kus saab küsida ja teisi aidata (avalehel „Foorum”).</li><li>Igal ainel on oma <b>värv</b>.</li><li>„Testi ennast” all saab valida testi tüübi: <b>proovitöö</b> taimeriga, keemias <b>nimetamise treener</b>, muusikas <b>kuulamistest</b>, ajaloos ja muusikas <b>ajajoone mäng</b>.</li><li>Igal kontrolltööl on <b>spikker</b>.</li></ul><h4>6. oktoober 2026</h4><ul><li>Muusikas ja ajaloos on inimeste <b>pildid</b>: arvutis nime juures, telefonis vajuta nimele.</li><li>Ajaloo kontrolltöö 1: uus ülevaade teemakaartidega.</li><li>Enesetestis saab valida ainult <b>olulisemad</b> küsimused (ajalugu, muusika).</li></ul><h4>5. oktoober 2026</h4><ul><li>Uus aine: <b>Keemia</b>, kontrolltöö 1 (orgaanika).</li><li>Uus aine: <b>Ajalugu</b>, kontrolltöö 1 (tänapäev).</li><li>Avalehel <b>Järgmised tööd</b> ja <b>Tunniplaan</b>.</li><li>Igal teemal oma <b>märkmed</b>.</li></ul><h4>4. oktoober 2026</h4><ul><li>Ajukas avati: <b>Muusika</b> ja <b>UPT</b> juhend.</li><li>Kontod, soovitused ja otsing.</li></ul></div>
   </details>
   <aside class="suvi" id="suvi" aria-label="Suvevaheaja taimer" hidden>
   <div class="suvi-clock">
@@ -8590,11 +8594,17 @@ H — C — C — C — H
     function get(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
     function set(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
     function on(){ return get('ajukas-tunniteade') === '1'; }
-    function my(){ try { return JSON.parse(get('ajukas-ryhmad') || '[]'); } catch (e) { return []; } }
-    function saveMy(a){
-      set('ajukas-ryhmad', JSON.stringify(a));
-      // sw.js ei näe localStorage't: sama valik ka vahemällu, kust teate näitaja selle loeb
-      if (window.caches) caches.open('ajukas-seaded').then(function(c){ return c.put('ryhmad', new Response(JSON.stringify(a), { headers: { 'Content-Type': 'application/json' } })); }).catch(function(){});
+    function klass(){ return get('ajukas-klass') || ''; }
+    // valik: { k: klass, v: minu rühmad, e: rühmad, kus ma ei käi }. Hoitakse seadmes ja kontol (P.visit._tund), kujul '<aeg>|<json>': uuem võidab
+    function raw(){ var a = get('ajukas-ryhmad') || '', b = (typeof P !== 'undefined' && P && P.visit && P.visit._tund) || ''; if (a[0] === '[') a = ''; return b > a ? b : a; }
+    function full(){ try { return JSON.parse(raw().replace(/^[^|]*\|/, '')) || {}; } catch (e) { return {}; } }
+    function my(){ var o = full(); return o.k === klass() ? { k: o.k, v: o.v || [], e: o.e || [] } : { k: klass(), v: [], e: [] }; }
+    function toSw(){ // sw.js ei näe localStorage't: sama valik ka vahemällu, kust teate näitaja selle loeb
+      if (window.caches) caches.open('ajukas-seaded').then(function(c){ return c.put('ryhmad', new Response(JSON.stringify(my()), { headers: { 'Content-Type': 'application/json' } })); }).catch(function(){});
+    }
+    function saveMy(o){
+      var x = new Date().toISOString() + '|' + JSON.stringify(o);
+      set('ajukas-ryhmad', x); P.visit._tund = x; saveProgress(); toSw();
     }
     function say(x){ msg.textContent = x || ''; }
     function ok(){ return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && location.protocol === 'https:'; }
@@ -8609,8 +8619,8 @@ H — C — C — C — H
       var j = sub.toJSON();
       return docId(j.endpoint).then(function(id){
         return fetch(FS + id + FK, { method: 'PATCH', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ fields: { ep: { stringValue: j.endpoint }, p256dh: { stringValue: j.keys.p256dh }, auth: { stringValue: j.keys.auth }, paev: { stringValue: today() } } }) });
-      }).then(function(r){ if (!r.ok) throw new Error('salvestus ' + r.status); set('ajukas-tunniteade-paev', today()); });
+          body: JSON.stringify({ fields: { ep: { stringValue: j.endpoint }, p256dh: { stringValue: j.keys.p256dh }, auth: { stringValue: j.keys.auth }, paev: { stringValue: today() }, klass: { stringValue: klass() } } }) });
+      }).then(function(r){ if (!r.ok) throw new Error('salvestus ' + r.status); set('ajukas-tunniteade-paev', today()); set('ajukas-tunniteade-klass', klass()); });
     }
     function enable(){
       if (!ok()) {
@@ -8623,7 +8633,7 @@ H — C — C — C — H
         if (p !== 'granted') { say(t('Teavitused on selle lehe jaoks keelatud. Luba need brauseri seadetest (tabaluku märk aadressi ees) ja proovi uuesti.')); return false; }
         return navigator.serviceWorker.ready.then(function(reg){
           return reg.pushManager.getSubscription().then(function(sub){ return sub || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(VAPID) }); });
-        }).then(store).then(function(){ set('ajukas-tunniteade', '1'); saveMy(my()); say(''); sync(); return true; });
+        }).then(store).then(function(){ set('ajukas-tunniteade', '1'); toSw(); say(''); sync(); return true; });
       }).catch(function(){ say(t('Sisselülitamine ei õnnestunud. Kontrolli internetti ja proovi uuesti.')); return false; });
     }
     function disable(){
@@ -8634,29 +8644,57 @@ H — C — C — C — H
         return docId(sub.endpoint).then(function(id){ fetch(FS + id + FK, { method: 'DELETE' }).catch(function(){}); return sub.unsubscribe(); });
       }).catch(function(){});
     }
-    // rühmad, mille vahel tuleb valida: need, mille tunnid on tunniplaanis samal ajal (nt vene ja hispaania keel)
-    function valikud(){
-      var par = {}, seen = [];
-      function find(x){ while (par[x] !== x) x = par[x]; return x; }
-      plaan.paevad.forEach(function(day){
-        var slot = {};
-        day.forEach(function(x){ if (!x.g) return; if (!(x.g in par)) { par[x.g] = x.g; seen.push(x.g); } (slot[x.p] = slot[x.p] || []).push(x.g); });
-        Object.keys(slot).forEach(function(p){ slot[p].forEach(function(g){ par[find(g)] = find(slot[p][0]); }); });
-      });
-      var sets = {};
-      seen.forEach(function(g){ (sets[find(g)] = sets[find(g)] || []).push(g); });
-      return Object.keys(sets).map(function(k){ return sets[k].sort(); }).filter(function(a){ return a.length > 1; });
+    // tunniplaan laaditakse alles siis, kui seda vaja on
+    var laeb = false;
+    function load(){
+      if (plaan || laeb) return; laeb = true;
+      fetch('tunnid.json', { cache: 'no-cache' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ laeb = false; if (d && d.klassid) { plaan = d; paintGroups(); } }).catch(function(){ laeb = false; });
     }
+    function opt(v, txt, sel){ return '<option value="' + esc(v) + '"' + (sel ? ' selected' : '') + '>' + esc(txt) + '</option>'; }
     function paintGroups(){
-      if (!plaan || !on()) { box.hidden = true; return; }
-      var sets = valikud(), mine = my();
-      box.hidden = !sets.length;
-      box.innerHTML = sets.length ? '<p class="plabel">' + esc(t('Minu rühmad')) + '</p>' + sets.map(function(a, i){
-        return '<div class="seg col" role="group">' + a.map(function(g){
-          return '<button type="button" data-ryhm="' + esc(g) + '" data-set="' + i + '" aria-pressed="' + (mine.indexOf(g) >= 0) + '">' + esc(g) + '</button>';
-        }).join('') + '</div>';
-      }).join('') + '<button type="button" class="linkbtn" id="tund-proov" style="margin-top:8px;font-size:12.5px">' + esc(t('Näita näidist')) + '</button>' +
-      '<p class="muted" style="font-size:12px;margin:6px 0 0;line-height:1.4">' + esc(t('Tunniplaani järgi. Asendusi ja ruumimuudatusi teade ei tea.')) + '</p>' : '';
+      if (!on()) { box.hidden = true; return; }
+      if (!plaan) { load(); return; }
+      var kl = klass(), K = plaan.klassid[kl], mine = my(), html = '';
+      if (!K) {
+        // klass pole veel valitud: küsi siin, sama valik kehtib ka avalehe nupule „Tunniplaan”
+        html = '<p class="plabel">' + esc(t('Mis klassis sa käid?')) + '</p><div class="tr-set tr-todo"><select id="tund-klass" aria-label="' + esc(t('Klass')) + '">' + opt('', t('— vali klass —'), true) +
+          Object.keys(plaan.klassid).map(function(n){ return opt(n, n); }).join('') + '</select></div>';
+      } else {
+        var left = K.v.filter(function(a){ return !a.some(function(g){ return mine.v.indexOf(g) >= 0 || mine.e.indexOf(g) >= 0; }); }).length;
+        html = '<p class="plabel">' + esc(K.v.length ? (left ? t('Klass {k} · vali oma rühmad', { k: kl }) : t('Klass {k} · minu rühmad', { k: kl })) : t('Klass {k}', { k: kl })) + '</p>' + K.v.map(function(a, i){
+          var cur = a.filter(function(g){ return mine.v.indexOf(g) >= 0; })[0] || '', no = !cur && a.some(function(g){ return mine.e.indexOf(g) >= 0; }), todo = !cur && !no ? ' tr-todo' : '';
+          // kuni 3 rühma nuppudena, rohkem rippmenüüna
+          if (a.length > 3) return '<div class="tr-set' + todo + '"><select data-set="' + i + '" aria-label="' + esc(t('Minu rühm')) + '">' + (todo ? opt('', t('— vali rühm —'), true) : '') + a.map(function(g){ return opt(g, g, g === cur); }).join('') + opt('-', t('Ei käi üheski'), no) + '</select></div>';
+          return '<div class="seg col tr-set' + todo + '" role="group">' + a.map(function(g){
+            return '<button type="button" data-ryhm="' + esc(g) + '" data-set="' + i + '" aria-pressed="' + (g === cur) + '">' + esc(g) + '</button>';
+          }).join('') + (a.length === 1 ? '<button type="button" data-ryhm="-" data-set="' + i + '" aria-pressed="' + no + '">' + esc(t('Ei käi selles rühmas')) + '</button>' : '') + '</div>';
+        }).join('') + '<button type="button" class="linkbtn" id="tund-proov" style="margin-top:8px;font-size:12.5px">' + esc(t('Näita näidist')) + '</button>' +
+        '<p class="muted" style="font-size:12px;margin:6px 0 0;line-height:1.4">' + esc(t('Tunniplaani järgi. Asendusi ja ruumimuudatusi teade ei tea.')) + '</p>';
+      }
+      box.hidden = false; box.innerHTML = html;
+    }
+    function pick(i, g){
+      var a = plaan.klassid[klass()].v[i], mine = my();
+      function out(x){ return a.indexOf(x) < 0; }
+      mine.v = mine.v.filter(out); mine.e = mine.e.filter(out).concat(a.filter(function(x){ return x !== g; }));
+      if (g !== '-') mine.v.push(g);
+      saveMy(mine); paintGroups();
+    }
+    box.addEventListener('change', function(e){
+      if (e.target.id === 'tund-klass') { if (e.target.value) { set('ajukas-klass', e.target.value); window.dispatchEvent(new Event('ajukas-klass')); } return; }
+      if (e.target.hasAttribute('data-set') && e.target.value) pick(+e.target.getAttribute('data-set'), e.target.value);
+    });
+    // tellimus on klassiga seotud: klassi muutudes salvesta see uuesti
+    function restore(){
+      if (!on() || !ok() || get('ajukas-tunniteade-klass') === klass()) return;
+      navigator.serviceWorker.ready.then(function(reg){ return reg.pushManager.getSubscription(); }).then(function(sub){ if (sub) return store(sub); }).catch(function(){});
+    }
+    window.addEventListener('ajukas-klass', function(){ toSw(); restore(); paintGroups(); });
+    // konto andmed tulid: teises seadmes tehtud valik (ja klass, kui siin pole valitud) kehtib ka siin
+    function fromAccount(){
+      var o = full(); if (!on()) return;
+      if (!klass() && o.k) { set('ajukas-klass', o.k); window.dispatchEvent(new Event('ajukas-klass')); return; }
+      toSw(); paintGroups();
     }
     function sync(){
       var show = on();
@@ -8668,29 +8706,28 @@ H — C — C — C — H
     });
     box.addEventListener('click', function(e){
       var b = e.target.closest('[data-ryhm]');
-      if (b) {
-        var grp = b.parentNode.querySelectorAll('[data-ryhm]'), mine = my();
-        Array.prototype.forEach.call(grp, function(x){ var k = mine.indexOf(x.getAttribute('data-ryhm')); if (k >= 0) mine.splice(k, 1); });
-        mine.push(b.getAttribute('data-ryhm')); saveMy(mine); paintGroups(); return;
-      }
+      if (b) { pick(+b.getAttribute('data-set'), b.getAttribute('data-ryhm')); return; }
       if (e.target.closest('#tund-proov') && plaan && navigator.serviceWorker && navigator.serviceWorker.controller) {
         // näidis: tänane järgmine tund, muidu nädala esimene ruumiga tund
-        var now = new Date(), wd = (now.getDay() + 6) % 7, hm = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2), pick = null;
-        var day = plaan.paevad[wd] || [];
-        plaan.ajad.forEach(function(a, i){ if (!pick && a[0] > hm) { var l = day.filter(function(x){ return x.p === i + 1 && x.r; }); if (l.length) pick = { p: i + 1, l: l }; } });
-        if (!pick) plaan.paevad.some(function(dd){ return dd.some(function(x){ if (x.r && !pick) pick = { p: x.p, l: dd.filter(function(y){ return y.p === x.p && y.r; }) }; return !!pick; }); });
-        if (pick) navigator.serviceWorker.controller.postMessage({ type: 'tund-proov', d: { t: 'tund', p: pick.p, alg: plaan.ajad[pick.p - 1][0], k: pick.l } });
+        var now = new Date(), wd = (now.getDay() + 6) % 7, hm = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2), ex = null;
+        var paevad = plaan.klassid[klass()].p, day = paevad[wd] || [];
+        plaan.ajad.forEach(function(a, i){ if (!ex && a[0] > hm) { var l = day.filter(function(x){ return x.p === i + 1 && x.r; }); if (l.length) ex = { p: i + 1, l: l }; } });
+        if (!ex) paevad.some(function(dd){ return dd.some(function(x){ if (x.r && !ex) ex = { p: x.p, l: dd.filter(function(y){ return y.p === x.p && y.r; }) }; return !!ex; }); });
+        if (!ex) say(t('Sel nädalal pole tunniplaanis ühtegi ruumiga tundi.'));
+        if (ex) navigator.serviceWorker.controller.postMessage({ type: 'tund-proov', d: { t: 'tund', c: klass(), p: ex.p, alg: plaan.ajad[ex.p - 1][0], k: ex.l } });
       }
     });
-    fetch('tunnid.json', { cache: 'no-cache' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ if (d && d.paevad) { plaan = d; paintGroups(); } }).catch(function(){});
     // tellimus võib brauseris aeguda: kontrolli ja värskenda kord kuus (server kustutab kadunud tellimused ise)
     if (on() && ok()) navigator.serviceWorker.ready.then(function(reg){ return reg.pushManager.getSubscription().then(function(sub){
       if (!sub) { if (Notification.permission !== 'granted') { set('ajukas-tunniteade', '0'); sync(); return; } return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(VAPID) }).then(store); }
-      var last = get('ajukas-tunniteade-paev'); if (!last || Date.now() - Date.parse(last) > 30 * 864e5) return store(sub);
+      var last = get('ajukas-tunniteade-paev'); if (!last || Date.now() - Date.parse(last) > 30 * 864e5 || get('ajukas-tunniteade-klass') !== klass()) return store(sub);
     }); }).catch(function(){});
     sync();
-    return { on: on, enable: enable };
+    document.getElementById('gear').addEventListener('click', function(){ if (on()) paintGroups(); });
+    return { on: on, enable: enable, fromAccount: fromAccount };
   })();
+
+  window.Ajukas = window.Ajukas || {}; window.Ajukas.tundFromAccount = TUND.fromAccount;
 
   // --- uue asja tutvustus: väike animatsiooniga kaart avalehel ---
   // „Nähtud” on seadmes ja kontol (P.visit['_uus-<id>'], liigub teistesse seadmetesse). Enne näitamist oodatakse konto andmed ära.
@@ -8710,13 +8747,21 @@ H — C — C — C — H
           setTimeout(function(){ document.getElementById('tund-label').scrollIntoView({ block: 'nearest' }); seg.classList.remove('ua-flash'); void seg.offsetWidth; seg.classList.add('ua-flash'); }, 60);
         } }
     ];
+    // Inkognito aknas algab iga kord tühja mäluga, seega ei tule kaarti esimesel külastusel, vaid alles siis, kui siin brauseris on lehel käidud
+    // vähemalt 6 tundi varem (inkognito mälu kaob akna sulgemisel). Enne seda uuendust käinud tunneb ära edusammude järgi.
+    var first = null;
+    try {
+      first = localStorage.getItem('ajukas-esimene');
+      if (!first) { first = localStorage.getItem('ajukas-progress') ? '1' : String(Date.now()); localStorage.setItem('ajukas-esimene', first); }
+    } catch (e) {}
+    var tuttav = !!first && Date.now() - first > 6 * 36e5;
     var force = /[?&]uus=1/.test(location.search), seen = [];
     try { seen = JSON.parse(localStorage.getItem('ajukas-uus-nahtud') || '[]'); } catch (e) {}
     var item = null;
     UUED.forEach(function(u){
       if (item) return;
       var age = (Date.now() - new Date(u.alates + 'T00:00:00').getTime()) / 864e5;
-      if (force || (seen.indexOf(u.id) < 0 && age >= 0 && age < 7 && !(u.peida && u.peida()))) item = u;
+      if (force || (tuttav && seen.indexOf(u.id) < 0 && age >= 0 && age < 7 && !(u.peida && u.peida()))) item = u;
     });
     if (!item) return;
     var waited = 0;
@@ -8810,7 +8855,7 @@ H — C — C — C — H
     var gear = document.getElementById('gear'), pop = document.getElementById('settings-pop');
     function open(on){ pop.hidden = !on; gear.setAttribute('aria-expanded', on ? 'true' : 'false'); }
     gear.addEventListener('click', function(e){ e.stopPropagation(); open(pop.hidden); });
-    document.addEventListener('click', function(e){ if (!pop.hidden && !pop.contains(e.target)) open(false); });
+    document.addEventListener('click', function(e){ if (!pop.hidden && !pop.contains(e.target) && !(e.composedPath && e.composedPath().indexOf(pop) >= 0)) open(false); }); // composedPath: nupp võis vajutamisel uuesti joonistuda
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !pop.hidden) { open(false); gear.focus(); } });
     var meta = document.querySelector('meta[name="theme-color"]');
     var BG = {"suvi": "#FFF6E5", "talv": "#0E1726", "sugis": "#1C130C", "kevad": "#F4FAF2", "loojang": "#1A1024", "virmalised": "#07141A", "kosmos": "#05060F", "meri": "#EAF6FB", "kool": "#FFFFFF", "oma": "#181818", "vihm": "#12161C", "neoon": "#0A0A0F", "mets": "#14130C", "komm": "#F7F2FF"}, LIGHTS = ["suvi", "kevad", "komm", "meri", "kool"], FX = {"suvi": "sand", "talv": "snow", "sugis": "leaf", "kevad": "petal", "loojang": "ember", "virmalised": "aurora", "kosmos": "meteor", "meri": "foam", "kool": "chalk", "vihm": "rain", "neoon": "neon", "mets": "firefly", "komm": "sprinkle"};
@@ -9987,10 +10032,11 @@ H — C — C — C — H
     document.getElementById('tt-go').addEventListener('click', function(){
       if (!sel.value) { sel.focus(); return; }
       try { localStorage.setItem('ajukas-klass', sel.value); } catch (e) {}
-      paint(); modal.hidden = true;
+      paint(); modal.hidden = true; window.dispatchEvent(new Event('ajukas-klass'));
       window.open(url(sel.value), '_blank', 'noopener');
     });
-    forget.addEventListener('click', function(){ try { localStorage.removeItem('ajukas-klass'); } catch (e) {} paint(); close(); });
+    forget.addEventListener('click', function(){ try { localStorage.removeItem('ajukas-klass'); } catch (e) {} paint(); close(); window.dispatchEvent(new Event('ajukas-klass')); });
+    window.addEventListener('ajukas-klass', paint); // klass valiti seadetes
     paint();
     fetch('teade.json', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
       // teade aegub ise, kui "kuni" on möödas (tools/teade.py)
@@ -12631,7 +12677,7 @@ if (!FIREBASE_CONFIG) {
       const visit = Object.assign({}, remote.visit || {}); Object.keys(local.visit || {}).forEach((k) => { if (!(visit[k] >= local.visit[k])) visit[k] = local.visit[k]; });
       const audio = Object.assign({}, remote.audio || {}); Object.keys(local.audio || {}).forEach((k) => { const a = local.audio[k], b = audio[k]; if (!b || (a && a.u > b.u)) audio[k] = a; });
       const merged = { seen: Object.assign({}, remote.seen || {}, local.seen || {}), last: local.last || remote.last || null, visit, audio };
-      A.setProgress(merged); A.authReady = true;
+      A.setProgress(merged); A.authReady = true; if (A.tundFromAccount) A.tundFromAccount();
       A.onProgress = pushProgress;
       pushProgress(merged);
       // märkmed: kohalik tekst jääb alles, puuduvad teemad tulevad kontolt
@@ -13301,43 +13347,6 @@ if (!FIREBASE_CONFIG) {
     $('sg-send').disabled = false; $('sg-files').disabled = false;
   });
 }
-</script>
-<script>
-(function(){
-  var mq = window.matchMedia('(min-width:1260px)');
-  var secs = [];
-  document.querySelectorAll('.sfx-wrap').forEach(function(w){
-    var sec = w.closest('section'); if (secs.indexOf(sec) < 0){ secs.push(sec); sec.classList.add('has-sfx'); }
-  });
-  function head(w){
-    var e = w.previousElementSibling;
-    while (e && !/^H[23]$/.test(e.tagName)) e = e.previousElementSibling;
-    return e;
-  }
-  function lay(sec){
-    var ws = [].slice.call(sec.querySelectorAll('.sfx-wrap')), prev = 0;
-    ws.forEach(function(w){ var h = head(w); if (h) h.style.marginTop = ''; });
-    ws.forEach(function(w){
-      var h = head(w);
-      if (!mq.matches){ w.classList.remove('side'); w.style.top = ''; return; }
-      w.classList.add('side');
-      var top = h ? h.offsetTop : 0;
-      if (h && prev && prev + 24 > top){
-        var base = parseFloat(getComputedStyle(h).marginTop) || 0;
-        h.style.marginTop = (base + prev + 24 - top) + 'px';
-        top = h.offsetTop;
-      }
-      w.style.top = top + 'px'; prev = top + w.offsetHeight;
-    });
-    sec.style.minHeight = mq.matches && prev ? prev + 'px' : '';
-  }
-  function all(){ secs.forEach(lay); }
-  var busy = false;
-  function soon(){ if (busy) return; busy = true; requestAnimationFrame(function(){ busy = false; all(); }); }
-  if (window.ResizeObserver){ var ro = new ResizeObserver(soon); secs.forEach(function(s){ ro.observe(s); }); }
-  if (mq.addEventListener) mq.addEventListener('change', all); else if (mq.addListener) mq.addListener(all);
-  window.addEventListener('load', all); all();
-})();
 </script>
 <script>(function(){document.querySelectorAll(".yl-set").forEach(function(g){var sec=g.closest("section"),K="ajukas-yl-"+sec.id,all=sec.querySelectorAll(".exq").length,lisa=sec.querySelectorAll(".exq[data-lisa]").length;if(!lisa){g.hidden=true;var h=sec.querySelector(".yl-hint");if(h)h.hidden=true;return;}g.querySelector("[data-v=pohi] .yl-n").textContent=all-lisa;g.querySelector("[data-v=koik] .yl-n").textContent=all;function set(v,save){if(v!=="koik")v="pohi";sec.setAttribute("data-yl",v);g.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.v===v))});if(save)try{localStorage.setItem(K,v)}catch(e){}sec.dispatchEvent(new CustomEvent("ylset"))}var v="pohi";try{v=localStorage.getItem(K)||"pohi"}catch(e){}set(v);g.addEventListener("click",function(e){var b=e.target.closest("button[data-v]");if(b)set(b.dataset.v,true)})})})();</script>
 <script>(function(){var K="ajukas-sol";document.querySelectorAll(".sol-mode").forEach(function(g){var sec=g.closest("section");function set(v){sec.setAttribute("data-sol",v);g.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.v===v))})}var v="pikk";try{v=localStorage.getItem(K)||"pikk"}catch(e){}set(v);g.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;set(b.dataset.v);try{localStorage.setItem(K,b.dataset.v)}catch(e){}})})})();</script>

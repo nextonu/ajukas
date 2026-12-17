@@ -56,13 +56,14 @@ service cloud.firestore {
             && request.resource.data.teavitatud == true);
     }
 
-    // Tunni teavitus: brauseri push-tellimus (ainult aadress ja võtmed, ei nime ega kontot).
+    // Tunni teavitus: brauseri push-tellimus (ainult aadress, võtmed ja klass, ei nime ega kontot).
     // Dokumendi id on aadressi SHA-256: üks tellimus aadressi kohta ja kustutada saab ainult see, kes aadressi teab.
     // Loeb ainult teavitaja (tools/tunniteade.py), kes kustutab ka aegunud tellimused.
     match /tunniteated/{id} {
       allow read: if isBot();
       allow delete: if true;
-      allow create, update: if request.resource.data.keys().hasOnly(['ep', 'p256dh', 'auth', 'paev'])
+      allow create, update: if request.resource.data.keys().hasOnly(['ep', 'p256dh', 'auth', 'paev', 'klass'])
+        && request.resource.data.get('klass', '') is string && request.resource.data.get('klass', '').size() < 12
         && request.resource.data.ep is string && request.resource.data.ep.size() < 700
         && request.resource.data.ep.matches('https://(fcm[.]googleapis[.]com|updates[.]push[.]services[.]mozilla[.]com|web[.]push[.]apple[.]com|[a-z0-9-]+[.]notify[.]windows[.]com)/.*')
         && request.resource.data.p256dh is string && request.resource.data.p256dh.size() < 150

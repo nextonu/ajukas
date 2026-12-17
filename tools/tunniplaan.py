@@ -16,42 +16,69 @@ import urllib.request
 BASE = 'https://perg.edupage.org/timetable/server/'
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'tunniplaan.json')
 TUNNID = os.path.join(os.path.dirname(OUT), 'tunnid.json')
-KLASS = '11-J'  # tunni teavitus (järgmise tunni ruum) on selle klassi tunniplaani järgi
 
 
 def tunnid(data, num, datefrom):
-    """Klassi KLASS nädala tunnid koos ruumidega faili tunnid.json (seda loevad leht ja tools/tunniteade.py)."""
+    """Kõigi klasside nädala tunnid koos ruumidega faili tunnid.json (seda loevad leht ja tools/tunniteade.py).
+
+    klassid[klass] = {'v': valikud, 'p': 5 päeva}; valik = rühmad, millest õpilane käib ühes (Edupage'i jaotus).
+    Tund: p = mitmes, s = aine, g = rühmad ([] = terve klass), r = ruum.
+    """
     T = {t['id']: {r['id']: r for r in t.get('data_rows', [])} for t in data['dbiAccessorRes']['tables']}
-    cid = [k for k, c in T['classes'].items() if c['name'] == KLASS]
-    if not cid:
-        return
-    cid = cid[0]
     per = sorted(T['periods'].values(), key=lambda p: int(p['period']))
-    days = [[] for _ in range(5)]
+
+    def aine(x):
+        x = re.sub(r'^G\d\s+', '', x.strip()).strip()
+        return x[:1].upper() + x[1:]
+
+    def ryhm(x):  # „MG19” ja „Mentorgrupp 19” on sama rühm
+        x = re.sub(r'^MG\s*(\d+)$', r'Mentorgrupp \1', re.sub(r'\s+', ' ', x.strip()))
+        x = re.sub(r'^e\.\s?k\.?\s+teise keelena$', 'Eesti keel teise keelena', x, flags=re.I)
+        return re.sub(r'\bmatem\b', 'matemaatika', x)
+
+    def ruum(x):  # „234-muusika” → „234”, „võimla1” → „Võimla 1”
+        x = x.strip().rstrip('*')
+        m = re.match(r'\d+', x)
+        if m:
+            return m.group(0)
+        x = re.sub(r'(\D)(\d+)$', r'\1 \2', x)
+        return x[:1].upper() + x[1:]
+
+    num_key = lambda g: [int(y) if y.isdigit() else y.lower() for y in re.split(r'(\d+)', g)]
+    klassid = {c['name']: {'id': k, 'div': {}, 'p': [[] for _ in range(5)]} for k, c in T['classes'].items() if re.match(r'(1[0-2]-|KÕR)', c['name'])}
+    by_id = {v['id']: v for v in klassid.values()}
     for card in T['cards'].values():
         les = T['lessons'].get(card['lessonid'])
-        if not les or cid not in les['classids'] or not card.get('days') or not card.get('period'):
+        if not les or not card.get('days') or not card.get('period'):
             continue
-        subj = re.sub(r'^G\d\s+', '', T['subjects'][les['subjectid']]['name']).strip()
-        subj = subj[:1].upper() + subj[1:]
-        # ainult selle klassi rühmad; terve klassi tund = tühi rühm
-        gs = [T['groups'][g] for g in les['groupids'] if g in T['groups'] and T['groups'][g].get('classid') == cid]
-        grp = '' if not gs or any(g.get('entireclass') for g in gs) else re.sub(r'^MG\s*(\d+)$', r'Mentorgrupp \1', gs[0]['name'].strip())
-        # ruum: „234-muusika” → „234”, „võimla1” → „Võimla 1”
-        def ruum(x):
-            x = x.strip().rstrip('*')
-            m = re.match(r'\d+', x)
-            if m:
-                return m.group(0)
-            x = re.sub(r'(\D)(\d+)$', r'\1 \2', x)
-            return x[:1].upper() + x[1:]
         room = ', '.join(ruum(T['classrooms'][r]['short']) for r in card.get('classroomids', []) if r in T['classrooms'])
-        for i, ch in enumerate(card['days'][:5]):
-            if ch == '1':
-                days[i].append({'p': int(card['period']), 'n': int(les.get('durationperiods') or 1), 's': subj, 'g': grp, 'r': room})
-    for d in days:
-        d.sort(key=lambda x: (x['p'], x['g'], x['s']))
-    out = {'klass': KLASS, 'num': num, 'datefrom': datefrom, 'ajad': [[p['starttime'], p['endtime']] for p in per], 'paevad': days}
+        for cid in les['classids']:
+            k = by_id.get(cid)
+            if not k:
+                continue
+            gs = [T['groups'][g] for g in les['groupids'] if g in T['groups'] and T['groups'][g].get('classid') == cid]
+            names = []
+            if gs and not any(g.get('entireclass') for g in gs):
+                names = sorted({ryhm(g['name']) for g in gs}, key=num_key)
+                for g in gs:
+                    k['div'].setdefault(g.get('ascttdivision'), set()).add(ryhm(g['name']))
+            for i, ch in enumerate(card['days'][:5]):
+                if ch == '1':
+                    k['p'][i].append({'p': int(card['period']), 's': aine(T['subjects'][les['subjectid']]['name']), 'g': names, 'r': room})
+    out = {'num': num, 'datefrom': datefrom, 'ajad': [[p['starttime'], p['endtime']] for p in per], 'klassid': {}}
+    for name in sorted(klassid):
+        k = klassid[name]
+        valikud = []  # sama rühm võib olla mitmes jaotuses (mentorgrupp ja kehaline): liida need üheks valikuks
+        for div in k['div'].values():
+            div = set(div)
+            for v in [v for v in valikud if v & div]:
+                div |= v
+                valikud.remove(v)
+            valikud.append(div)
+        for d in k['p']:
+            d.sort(key=lambda x: (x['p'], x['g'], x['s'], x['r']))
+        if any(k['p']):
+            out['klassid'][name] = {'v': sorted((sorted(v, key=num_key) for v in valikud), key=lambda v: str(v[0])), 'p': k['p']}
     old = None
     if os.path.exists(TUNNID):
         with open(TUNNID, encoding='utf-8') as f:
@@ -59,7 +86,7 @@ def tunnid(data, num, datefrom):
     if old != out:
         with open(TUNNID, 'w', encoding='utf-8') as f:
             json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
-        print('tunnid.json uuendatud:', KLASS, num)
+        print('tunnid.json uuendatud:', len(out['klassid']), 'klassi, nädal', num)
 
 
 def call(func, args):

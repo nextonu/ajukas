@@ -55,25 +55,36 @@ self.addEventListener('backgroundfetchclick', (e) => {
   e.waitUntil(self.clients.matchAll({ type: 'window' }).then((l) => (l.length ? l[0].focus() : self.clients.openWindow('./#dorian'))));
 });
 
-// --- Tunni teavitus: server saadab järgmise tunni kõik variandid, siin valitakse sinu rühma oma ---
-async function ryhmad() {
-  try { const r = await (await caches.open('ajukas-seaded')).match('ryhmad'); return r ? await r.json() : []; } catch (x) { return []; }
+// --- Tunni teavitus: server saadab klassi järgmise tunni kõik variandid, siin valitakse sinu rühma oma ---
+async function valik(klass) { // { v: minu rühmad, e: rühmad, kus ma ei käi }
+  try {
+    const r = await (await caches.open('ajukas-seaded')).match('ryhmad'), o = r ? await r.json() : null;
+    if (o && !Array.isArray(o) && o.k === klass) return { v: o.v || [], e: o.e || [] };
+  } catch (x) {}
+  return { v: [], e: [] };
 }
 async function naitaTundi(d) {
   const k = Array.isArray(d && d.k) ? d.k : [];
   if (!k.length) return;
-  const my = await ryhmad();
-  let list = k.filter((x) => !x.g || my.indexOf(x.g) >= 0);
-  if (!list.length) list = k; // rühm valimata: näita kõiki variante
+  const my = await valik(d.c);
+  const g = (x) => [].concat(x.g || []);
+  const minu = k.filter((x) => g(x).some((n) => my.v.indexOf(n) >= 0));
+  const terve = k.filter((x) => !g(x).length);
+  const teadmata = k.filter((x) => g(x).length && !g(x).some((n) => my.v.indexOf(n) >= 0 || my.e.indexOf(n) >= 0));
+  // minu rühma tund > terve klassi tund; vastamata valiku korral näita kõiki variante
+  const list = minu.length ? minu : terve.concat(teadmata);
   const ruum = (r) => (/^\d/.test(r) ? 'ruum ' + r : r);
   const alg = String(d.alg || '').replace(':', '.');
   let title, body;
-  if (list.length === 1) {
+  if (!list.length) {
+    title = 'Järgmisel tunnil sul tundi pole';
+    body = alg ? 'Tund algaks ' + alg : '';
+  } else if (list.length === 1) {
     title = 'Järgmine tund: ' + ruum(list[0].r);
     body = list[0].s + (alg ? ' · algab ' + alg : '');
   } else {
     title = 'Järgmine tund' + (alg ? ' algab ' + alg : '');
-    body = list.map((x) => x.s + ': ' + ruum(x.r)).join('\n');
+    body = list.map((x) => (list.filter((y) => y.s === x.s).length > 1 && g(x).length ? g(x).join(', ') : x.s) + ': ' + ruum(x.r)).join('\n');
   }
   await self.registration.showNotification(title, { body, tag: 'ajukas-tund', renotify: true, icon: 'icon-192.png', badge: 'icon-192.png', lang: 'et' });
 }

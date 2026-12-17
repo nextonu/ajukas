@@ -8,7 +8,7 @@ Asendusi ja ruumimuudatusi see ei tea.
 Vajab GitHubi salajasi väärtusi:
   VAPID_PRIVATE_KEY     – Web Pushi privaatvõti (avalik pool on index.html-is, VAPID)
   AJUKAS_BOT_PASSWORD   – teavitaja konto parool (loeb tellimusi kogust tunniteated)
-Tellimuses on ainult brauseri push-aadress ja võtmed: ei nime, kontot ega rühma. Rühma järgi valib õige tunni telefon ise (sw.js).
+Tellimuses on ainult brauseri push-aadress, võtmed ja klass: ei nime, kontot ega rühma. Rühma järgi valib õige tunni telefon ise (sw.js).
 
 Proov ilma saatmata:  python -X utf8 tools/tunniteade.py --aeg 2026-12-14T09:55
 """
@@ -31,21 +31,24 @@ SUB = 'https://nextonu.github.io'  # ilma teeta: pywebpush ei võta muud kuju va
 
 
 def jargmine(d, now):
-    """Tagastab (tunni nr, järgmise tunni algus, järgmised tunnid) või None, kui praegu pole midagi saata."""
+    """Tagastab (lõppenud tunni nr, järgmise tunni algus, {klass: järgmised tunnid}) või None, kui praegu pole midagi saata."""
     if not d.get('datefrom'):
         return None
     paevi = (now.date() - dt.date.fromisoformat(d['datefrom'])).days
     if not 0 <= paevi < 7 or now.weekday() > 4:
         return None  # vaheaeg, nädalavahetus või vana nädala tunniplaan
-    day = d['paevad'][now.weekday()]
     for i, (_, lopp) in enumerate(d['ajad'][:-1]):
         h, m = map(int, lopp.split(':'))
         end = now.replace(hour=h, minute=m, second=0, microsecond=0)
         if end - ENNE <= now < end + PARAST:
             p = i + 1
-            # ainult tunnid, mis algavad järgmisel tunnil ja millel on ruum (mitme tunni pikkune tund ei ole „järgmine”)
-            nxt = [{'s': x['s'], 'g': x['g'], 'r': x['r']} for x in day if x['p'] == p + 1 and x['r']]
-            return (p, d['ajad'][p][0], nxt) if nxt else None
+            out = {}
+            for klass, k in d['klassid'].items():
+                # ainult tunnid, mis algavad järgmisel tunnil ja millel on ruum (mitme tunni pikkune tund ei ole „järgmine”)
+                nxt = [{'s': x['s'], 'g': x['g'], 'r': x['r']} for x in k['p'][now.weekday()] if x['p'] == p + 1 and x['r']]
+                if nxt:
+                    out[klass] = nxt
+            return (p, d['ajad'][p][0], out) if out else None
     return None
 
 
@@ -67,10 +70,11 @@ def main():
     if not j:
         print('praegu pole midagi saata')
         return
-    p, alg, nxt = j
-    payload = json.dumps({'t': 'tund', 'p': p + 1, 'alg': alg, 'k': nxt}, ensure_ascii=False, separators=(',', ':'))
-    print('järgmine tund:', payload)
+    p, alg, klassid = j
+    payloads = {c: json.dumps({'t': 'tund', 'c': c, 'p': p + 1, 'alg': alg, 'k': k}, ensure_ascii=False, separators=(',', ':')) for c, k in klassid.items()}
+    print('järgmine tund', p + 1, 'algab', alg, '· klasse', len(payloads), '· pikim teade', max(len(x.encode()) for x in payloads.values()), 'baiti')
     if proov:
+        print(payloads.get(sys.argv[sys.argv.index('--klass') + 1] if '--klass' in sys.argv else '11-J'))
         return
     pw = os.environ.get('AJUKAS_BOT_PASSWORD', '').strip()
     if not priv or not pw:
@@ -98,7 +102,8 @@ def main():
     for doc in docs:
         f = doc.get('fields', {})
         ep = val(f, 'ep')
-        if not LUBATUD.match(ep or ''):
+        payload = payloads.get(val(f, 'klass') or '11-J')  # klassita tellimused on ajast, kui teavitus oli ainult 11-J jaoks
+        if not payload or not LUBATUD.match(ep or ''):
             continue
         try:
             webpush(subscription_info={'endpoint': ep, 'keys': {'p256dh': val(f, 'p256dh'), 'auth': val(f, 'auth')}},
