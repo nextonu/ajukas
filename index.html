@@ -610,11 +610,38 @@ ol{margin:0 0 12px;padding-left:1.4em}
 .pop .adm[open] summary{margin-bottom:10px}
 .seg.col{flex-direction:column}
 .seg.col > * + *{border-left:0;border-top:1px solid var(--line2)}
-#tund-ryhmad .plabel{margin-top:10px}
-#tund-ryhmad .tr-set + .tr-set{margin-top:6px}
-#tund-ryhmad select{width:100%;font:inherit;font-size:13px;color:var(--text);background:var(--panel);border:1px solid var(--line2);border-radius:4px;padding:7px 8px}
-#tund-ryhmad .tr-todo,#tund-ryhmad .tr-todo select{border-color:var(--brand,#EAB308)}
-#tund-seg.ua-flash{animation:qflash 2.6s ease-out}
+.setrow{display:flex;align-items:center;gap:10px;width:100%;margin:12px 0 0;padding:9px 10px;font:inherit;text-align:left;color:var(--text);background:transparent;border:1px solid var(--line2);border-radius:8px;cursor:pointer;transition:border-color .15s,background .15s}
+.setrow:hover{background:var(--hover);border-color:var(--muted)}
+.setrow svg{width:19px;height:19px;flex:0 0 auto;color:var(--brand,#EAB308)}
+.setrow span{flex:1;min-width:0}.setrow b{display:block;font-size:13.5px;color:var(--bright);background:none;padding:0}
+.setrow small{display:block;font-size:12px;color:var(--muted)}.setrow i{font-style:normal;font-size:20px;line-height:1;color:var(--muted)}
+/* tunni teavituse aken */
+#tund-modal:not([hidden]){animation:tn-fade .18s ease-out}
+#tund-modal:not([hidden]) .tn-box{animation:tn-up .32s cubic-bezier(.2,1.1,.4,1)}
+@keyframes tn-fade{from{opacity:0}}@keyframes tn-up{from{opacity:0;transform:translateY(26px) scale(.98)}}
+.modal-box.tn-box{max-width:460px;border-radius:16px;gap:12px}
+.tn-demo{display:flex;align-items:center;gap:11px;min-height:58px;padding:10px 12px;border:1px solid var(--line2);border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--brand,#EAB308) 14%,var(--raised)),var(--raised) 60%)}
+.tn-demo svg{width:30px;height:30px;flex:0 0 auto}
+.tn-demo b{display:block;font-size:14.5px;line-height:1.3;color:var(--bright);background:none;padding:0}.tn-demo span{display:block;font-size:12.5px;line-height:1.3;color:var(--muted)}
+.tn-demo.tn-flip>div{animation:tn-swap .3s ease-out}@keyframes tn-swap{from{opacity:0;transform:translateY(-7px)}}
+.tn-sw{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;font:inherit;text-align:left;color:var(--text);background:transparent;border:1px solid var(--line2);border-radius:14px;cursor:pointer}
+.tn-sw span{flex:1;min-width:0}.tn-sw b{display:block;font-size:14.5px;color:var(--bright);background:none;padding:0}.tn-sw small{display:block;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.tn-sw i{position:relative;flex:0 0 auto;width:48px;height:28px;border-radius:999px;background:var(--line2);transition:background .22s}
+.tn-sw i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4);transition:transform .25s cubic-bezier(.2,1.4,.4,1)}
+.tn-sw[aria-checked="true"] i{background:#16A34A}.tn-sw[aria-checked="true"] i::after{transform:translateX(20px)}
+.tn-sw.busy i{opacity:.55}
+.tn-set{margin:0 0 14px}.tn-set h3{display:flex;align-items:baseline;gap:8px;margin:0 0 7px;font-size:14px;color:var(--bright)}
+.tn-set h3 small{font-weight:400;font-size:12px;color:var(--muted)}.tn-set.todo h3 small{color:var(--warn)}
+.tn-chips{display:flex;flex-wrap:wrap;gap:7px}.tn-chips+.tn-chips{margin-top:8px}
+.tn-c{min-height:38px;min-width:42px;padding:6px 14px;font:inherit;font-size:14px;color:var(--text);background:var(--raised);border:1px solid var(--line2);border-radius:999px;cursor:pointer;transition:background .16s,color .16s,border-color .16s,transform .16s}
+.tn-c:hover{border-color:var(--bright)}.tn-c:active{transform:scale(.95)}
+.tn-c[aria-pressed="true"]{background:var(--brand,#EAB308);border-color:var(--brand,#EAB308);color:#181818;font-weight:700}
+.tn-c.no{background:transparent;border-style:dashed;color:var(--muted)}.tn-c.no[aria-pressed="true"]{background:var(--bright);border-color:var(--bright);color:var(--bg)}
+.setrow:focus-visible,.tn-sw:focus-visible,.tn-c:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tn-foot{display:flex;gap:8px}.tn-foot .btn{flex:1;min-height:42px;border-radius:999px;font-size:14px}
+.modal-box .tn-nb{font-size:12px;line-height:1.45}
+@media (max-width:520px){#tund-modal{align-items:end;padding:0}#tund-modal .tn-box{max-width:none;max-height:92%;border-radius:20px 20px 0 0;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 16px)}#tund-modal:not([hidden]) .tn-box{animation-name:tn-sheet}@keyframes tn-sheet{from{transform:translateY(100%)}}}
+@media (prefers-reduced-motion:reduce){#tund-modal,#tund-modal .tn-box,.tn-demo.tn-flip>div{animation:none!important}}
 /* uue asja tutvustus: ilmub ühe korra, esimesel nädalal pärast uuendust */
 .uusasi{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:60;width:min(400px,calc(100vw - 24px));transform:translateX(-50%);background:var(--panel);border:1px solid color-mix(in srgb,var(--brand,#EAB308) 55%,var(--line2));border-radius:16px;padding:14px 16px 14px;box-shadow:0 18px 50px -12px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.2);animation:ua-in .55s cubic-bezier(.2,1.3,.4,1) both}
 .uusasi.out{animation:ua-out .25s ease-in forwards}
@@ -1725,14 +1752,7 @@ sub{font-size:.72em;line-height:0}
       <button type="button" data-tsitaat-set="0">Väljas</button>
       <button type="button" data-tsitaat-set="1">Sees</button>
     </div>
-    <p class="plabel" id="tund-label">Tunni teavitus</p>
-    <p class="muted" style="font-size:12.5px;margin:0 0 6px;line-height:1.45">Kui tund saab läbi, tuleb telefoni teade järgmise tunni ja ruumiga. Klass võetakse sinu tunniplaanist.</p>
-    <div class="seg" role="group" aria-label="Tunni teavitus" id="tund-seg">
-      <button type="button" data-tund-set="0">Väljas</button>
-      <button type="button" data-tund-set="1">Sees</button>
-    </div>
-    <div id="tund-ryhmad" hidden></div>
-    <p class="muted" id="tund-msg" style="font-size:12.5px;margin:6px 0 0;line-height:1.45" aria-live="polite"></p>
+    <button type="button" class="setrow" id="tund-open" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 22a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22Zm7-6v-5a7 7 0 0 0-5.5-6.8V3.5a1.5 1.5 0 0 0-3 0v.7A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2Z"/></svg><span><b>Tunni teavitus</b><small id="tund-olek">Väljas</small></span><i aria-hidden="true">›</i></button>
     <p class="plabel" style="margin-top:12px">Uuenduste teated</p>
     <p class="muted" style="font-size:12.5px;margin:0 0 6px;line-height:1.45">Uute võimaluste tutvustus ja teade „Värskenda”, kui lehel on midagi uut.</p>
     <div class="seg" role="group" aria-label="Uuenduste teated">
@@ -7840,6 +7860,17 @@ H — C — C — C — H
     <p class="muted vh-src">PERG-i eKooli teadete ja riikliku määruse järgi. <span data-kuni="2027-01-06">PERG-i jõuluvaheaeg on riiklikust pikem: <b>21.12 – 6.01</b> (riiklik oleks 3.01-ni).</span></p>
   </div>
 </div>
+<div class="modal" id="tund-modal" role="dialog" aria-modal="true" aria-labelledby="tund-h" hidden>
+  <div class="modal-box tn-box">
+    <div class="modal-head"><h2 id="tund-h">Tunni teavitus</h2><button type="button" class="xbtn" id="tund-close" aria-label="Sulge">×</button></div>
+    <p class="muted">Kui tund saab läbi, ütleb telefon, mis ruumis on järgmine tund.</p>
+    <div class="tn-demo" aria-live="polite"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#logo-mark"/></svg><div><b id="tund-d1"></b><span id="tund-d2"></span></div></div>
+    <button type="button" class="tn-sw" id="tund-sw" role="switch" aria-checked="false"><span><b>Teavitus selles seadmes</b><small id="tund-msg" aria-live="polite"></small></span><i aria-hidden="true"></i></button>
+    <div id="tund-valik"></div>
+    <div class="tn-foot"><button type="button" class="btn sec" id="tund-proov" hidden>Saada proovteade</button><button type="button" class="btn" id="tund-valmis">Valmis</button></div>
+    <p class="muted tn-nb">Valikud salvestuvad ise. Teade tuleb tunniplaani järgi, asendusi ja ruumimuudatusi see ei tea.</p>
+  </div>
+</div>
 <div class="modal" id="tt-modal" role="dialog" aria-modal="true" aria-labelledby="tt-h" hidden>
   <div class="modal-box">
     <div class="modal-head"><h2 id="tt-h">Vali oma klass</h2><button type="button" class="xbtn" id="tt-close" aria-label="Sulge">×</button></div>
@@ -8590,7 +8621,7 @@ H — C — C — C — H
   var TUND = (function(){
     var VAPID = 'BFj6dijEm2KM7ZRguXphjoOmxYpRIVRmA6r6Ivw0A_69WDKwmhHVsZwGLQXalnE8VgF5Bq2BPsEE2OlZeARBnLQ';
     var FS = 'https://firestore.googleapis.com/v1/projects/ajukas-7be66/databases/(default)/documents/tunniteated/', FK = '?key=AIzaSyD4tAFZAiOhCyqvJ9XYNTlRZurorvdLfVw';
-    var pop = document.getElementById('settings-pop'), msg = document.getElementById('tund-msg'), box = document.getElementById('tund-ryhmad'), plaan = null;
+    var modal = document.getElementById('tund-modal'), msg = document.getElementById('tund-msg'), box = document.getElementById('tund-valik'), sw = document.getElementById('tund-sw'), plaan = null;
     function get(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
     function set(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
     function on(){ return get('ajukas-tunniteade') === '1'; }
@@ -8606,7 +8637,7 @@ H — C — C — C — H
       var x = new Date().toISOString() + '|' + JSON.stringify(o);
       set('ajukas-ryhmad', x); P.visit._tund = x; saveProgress(); toSw();
     }
-    function say(x){ msg.textContent = x || ''; }
+    function say(x){ msg.textContent = x || (on() ? t('Sees') : t('Väljas')); }
     function ok(){ return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && location.protocol === 'https:'; }
     function today(){ var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
     function bytes(b64){ var x = atob(b64.replace(/-/g, '+').replace(/_/g, '/')), a = new Uint8Array(x.length); for (var i = 0; i < x.length; i++) a[i] = x.charCodeAt(i); return a; }
@@ -8648,74 +8679,104 @@ H — C — C — C — H
     var laeb = false;
     function load(){
       if (plaan || laeb) return; laeb = true;
-      fetch('tunnid.json', { cache: 'no-cache' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ laeb = false; if (d && d.klassid) { plaan = d; paintGroups(); } }).catch(function(){ laeb = false; });
+      fetch('tunnid.json', { cache: 'no-cache' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ laeb = false; if (d && d.klassid) { plaan = d; draw(); } else throw 0; }).catch(function(){ laeb = false; box.innerHTML = '<p class="muted">' + esc(t('Tunniplaani ei saanud laadida. Kontrolli internetti ja ava aken uuesti.')) + '</p>'; });
     }
-    function opt(v, txt, sel){ return '<option value="' + esc(v) + '"' + (sel ? ' selected' : '') + '>' + esc(txt) + '</option>'; }
-    function paintGroups(){
-      if (!on()) { box.hidden = true; return; }
-      if (!plaan) { load(); return; }
-      var kl = klass(), K = plaan.klassid[kl], mine = my(), html = '';
-      if (!K) {
-        // klass pole veel valitud: küsi siin, sama valik kehtib ka avalehe nupule „Tunniplaan”
-        html = '<p class="plabel">' + esc(t('Mis klassis sa käid?')) + '</p><div class="tr-set tr-todo"><select id="tund-klass" aria-label="' + esc(t('Klass')) + '">' + opt('', t('— vali klass —'), true) +
-          Object.keys(plaan.klassid).map(function(n){ return opt(n, n); }).join('') + '</select></div>';
+    var aste = '', avatud = false, viimane = ''; // klassi valija: lend, kas lahti; viimati valitud rühm (näidise jaoks)
+    function chip(attr, txt, sel, cls){ return '<button type="button" class="tn-c' + (cls ? ' ' + cls : '') + '" ' + attr + ' aria-pressed="' + !!sel + '">' + esc(txt) + '</button>'; }
+    function liik(a){ return /^Mentorgrupp/.test(a[0]) ? t('Mentorgrupp') : a.some(function(g){ return /matemaatika/i.test(g); }) ? t('Matemaatika') : /^KÕR/.test(a[0]) ? t('Rühm') : t('Keel'); }
+    function lyhike(g){ return g.replace(/^Mentorgrupp /, '').replace(/ matemaatika/, ''); }
+    function seis(a, m){ return { cur: a.filter(function(g){ return m.v.indexOf(g) >= 0; })[0] || '', no: a.some(function(g){ return m.e.indexOf(g) >= 0; }) }; }
+    // joonistab valikud; rühma vajutamisel muudetakse ainult nuppude olekut (refresh), et aken ei hüpleks
+    function draw(){
+      if (!plaan) { box.innerHTML = '<p class="muted">' + esc(t('Laadin tunniplaani…')) + '</p>'; load(); return; }
+      var kl = klass(), K = plaan.klassid[kl], lennud = {}, html;
+      Object.keys(plaan.klassid).forEach(function(n){ var m = /^(1[0-2])-(.+)$/.exec(n); if (m) (lennud[m[1]] = lennud[m[1]] || []).push(m[2]); else lennud[n] = null; });
+      if (K && !avatud) {
+        html = '<div class="tn-set"><h3>' + esc(t('Klass')) + '</h3><div class="tn-chips">' + chip('data-muuda="1"', kl, true) + chip('data-muuda="1"', t('Muuda'), false, 'no') + '</div></div>';
       } else {
-        var left = K.v.filter(function(a){ return !a.some(function(g){ return mine.v.indexOf(g) >= 0 || mine.e.indexOf(g) >= 0; }); }).length;
-        html = '<p class="plabel">' + esc(K.v.length ? (left ? t('Klass {k} · vali oma rühmad', { k: kl }) : t('Klass {k} · minu rühmad', { k: kl })) : t('Klass {k}', { k: kl })) + '</p>' + K.v.map(function(a, i){
-          var cur = a.filter(function(g){ return mine.v.indexOf(g) >= 0; })[0] || '', no = !cur && a.some(function(g){ return mine.e.indexOf(g) >= 0; }), todo = !cur && !no ? ' tr-todo' : '';
-          // kuni 3 rühma nuppudena, rohkem rippmenüüna
-          if (a.length > 3) return '<div class="tr-set' + todo + '"><select data-set="' + i + '" aria-label="' + esc(t('Minu rühm')) + '">' + (todo ? opt('', t('— vali rühm —'), true) : '') + a.map(function(g){ return opt(g, g, g === cur); }).join('') + opt('-', t('Ei käi üheski'), no) + '</select></div>';
-          return '<div class="seg col tr-set' + todo + '" role="group">' + a.map(function(g){
-            return '<button type="button" data-ryhm="' + esc(g) + '" data-set="' + i + '" aria-pressed="' + (g === cur) + '">' + esc(g) + '</button>';
-          }).join('') + (a.length === 1 ? '<button type="button" data-ryhm="-" data-set="' + i + '" aria-pressed="' + no + '">' + esc(t('Ei käi selles rühmas')) + '</button>' : '') + '</div>';
-        }).join('') + '<button type="button" class="linkbtn" id="tund-proov" style="margin-top:8px;font-size:12.5px">' + esc(t('Näita näidist')) + '</button>' +
-        '<p class="muted" style="font-size:12px;margin:6px 0 0;line-height:1.4">' + esc(t('Tunniplaani järgi. Asendusi ja ruumimuudatusi teade ei tea.')) + '</p>';
+        if (!aste) aste = (kl.split('-')[0] in lennud) ? kl.split('-')[0] : '';
+        html = '<div class="tn-set' + (K ? '' : ' todo') + '"><h3>' + esc(t('Mis klassis sa käid?')) + '</h3><div class="tn-chips">' + Object.keys(lennud).map(function(l){ return chip('data-aste="' + esc(l) + '"', lennud[l] ? l + '.' : l, l === aste); }).join('') + '</div>' +
+          (aste && lennud[aste] ? '<div class="tn-chips">' + lennud[aste].map(function(x){ var n = aste + '-' + x; return chip('data-klass="' + esc(n) + '"', x, n === kl); }).join('') + '</div>' : '') + '</div>';
       }
-      box.hidden = false; box.innerHTML = html;
+      if (K && !avatud) html += K.v.map(function(a, i){
+        return '<div class="tn-set" data-i="' + i + '"><h3>' + esc(liik(a)) + ' <small></small></h3><div class="tn-chips" role="group" aria-label="' + esc(liik(a)) + '">' +
+          a.map(function(g){ return chip('data-ryhm="' + esc(g) + '" data-set="' + i + '"', lyhike(g)); }).join('') + (a.length === 1 ? chip('data-ryhm="-" data-set="' + i + '"', t('Ei käi'), false, 'no') : liik(a) === t('Keel') || liik(a) === t('Rühm') ? chip('data-ryhm="-" data-set="' + i + '"', t('Ei käi üheski'), false, 'no') : '') + '</div></div>';
+      }).join('');
+      box.innerHTML = html; refresh();
+    }
+    function refresh(){
+      var K = plaan && plaan.klassid[klass()], m = my();
+      if (K) box.querySelectorAll('[data-i]').forEach(function(d){
+        var s = seis(K.v[+d.getAttribute('data-i')], m), todo = !s.cur && !s.no;
+        d.classList.toggle('todo', todo); d.querySelector('small').textContent = todo ? t('vali') : '';
+        d.querySelectorAll('.tn-c').forEach(function(b){ var g = b.getAttribute('data-ryhm'); b.setAttribute('aria-pressed', String(g === '-' ? !s.cur && s.no : g === s.cur)); });
+      });
+      demo(); olek();
+    }
+    // näidistund: viimati valitud rühma tund, muidu nädala esimene tund, mis on sinu oma ja millel on ruum
+    function naidis(){
+      var K = plaan && plaan.klassid[klass()], m = my(), hit = null; if (!K) return null;
+      function otsi(f){ K.p.some(function(d){ return d.some(function(x){ if (x.r && x.p > 1 && !(x.m && m.e.indexOf(x.m) >= 0) && f(x)) { hit = { x: x, l: d.filter(function(y){ return y.p === x.p; }) }; } return !!hit; }); }); }
+      if (viimane) otsi(function(x){ return x.g.indexOf(viimane) >= 0 || x.m === viimane; });
+      if (!hit) otsi(function(x){ return !x.g.length || x.g.some(function(g){ return m.v.indexOf(g) >= 0; }); });
+      return hit;
+    }
+    function demo(){
+      var a = document.getElementById('tund-d1'), b = document.getElementById('tund-d2'), h = naidis(), x = h && h.x, w = a.closest('.tn-demo');
+      var t1 = x ? t('Järgmine tund: {r}', { r: (/^\d/.test(x.r) ? t('ruum') + ' ' : '') + x.r }) : t('Järgmine tund: ruum …');
+      var t2 = x ? t('{s} · algab {a}', { s: x.s, a: plaan.ajad[x.p - 1][0].replace(':', '.') }) : klass() ? t('Sel nädalal pole tunniplaanis ruumiga tunde') : t('Vali oma klass, siis näed siin näidist');
+      if (a.textContent !== t1 || b.textContent !== t2) { a.textContent = t1; b.textContent = t2; w.classList.remove('tn-flip'); void w.offsetWidth; w.classList.add('tn-flip'); }
+      document.getElementById('tund-proov').hidden = !(on() && h && navigator.serviceWorker && navigator.serviceWorker.controller);
+    }
+    function olek(){
+      var kl = klass(), K = plaan && plaan.klassid[kl], m = my(), left = K ? K.v.filter(function(a){ var s = seis(a, m); return !s.cur && !s.no; }).length : 0;
+      document.getElementById('tund-olek').textContent = !on() ? t('Väljas') : !kl ? t('Sees · vali klass') : left ? t('Sees · {k} · vali rühmad', { k: kl }) : t('Sees · {k}', { k: kl });
+      sw.setAttribute('aria-checked', String(on()));
     }
     function pick(i, g){
       var a = plaan.klassid[klass()].v[i], mine = my();
       function out(x){ return a.indexOf(x) < 0; }
       mine.v = mine.v.filter(out); mine.e = mine.e.filter(out).concat(a.filter(function(x){ return x !== g; }));
       if (g !== '-') mine.v.push(g);
-      saveMy(mine); paintGroups();
+      viimane = g === '-' ? '' : g; saveMy(mine); refresh();
     }
-    box.addEventListener('change', function(e){
-      if (e.target.id === 'tund-klass') { if (e.target.value) { set('ajukas-klass', e.target.value); window.dispatchEvent(new Event('ajukas-klass')); } return; }
-      if (e.target.hasAttribute('data-set') && e.target.value) pick(+e.target.getAttribute('data-set'), e.target.value);
+    var tagasi = null;
+    function open(){ tagasi = document.activeElement; avatud = false; aste = ''; viimane = ''; say(''); modal.hidden = false; demo(); draw(); sw.focus({ preventScroll: true }); }
+    function close(){ modal.hidden = true; if (tagasi && tagasi.offsetParent) tagasi.focus(); }
+    document.getElementById('tund-open').addEventListener('click', open);
+    document.getElementById('tund-close').addEventListener('click', close);
+    document.getElementById('tund-valmis').addEventListener('click', close);
+    modal.addEventListener('click', function(e){ if (e.target === modal) close(); e.stopPropagation(); }); // seadete aken jääb selle all lahti
+    modal.addEventListener('keydown', function(e){ if (e.key === 'Escape') { e.stopPropagation(); close(); } });
+    sw.addEventListener('click', function(){
+      if (sw.classList.contains('busy')) return;
+      if (on()) { disable(); return; }
+      sw.classList.add('busy'); enable().then(function(){ sw.classList.remove('busy'); });
     });
     // tellimus on klassiga seotud: klassi muutudes salvesta see uuesti
     function restore(){
       if (!on() || !ok() || get('ajukas-tunniteade-klass') === klass()) return;
       navigator.serviceWorker.ready.then(function(reg){ return reg.pushManager.getSubscription(); }).then(function(sub){ if (sub) return store(sub); }).catch(function(){});
     }
-    window.addEventListener('ajukas-klass', function(){ toSw(); restore(); paintGroups(); });
+    window.addEventListener('ajukas-klass', function(){ toSw(); restore(); if (!modal.hidden) draw(); olek(); });
     // konto andmed tulid: teises seadmes tehtud valik (ja klass, kui siin pole valitud) kehtib ka siin
     function fromAccount(){
-      var o = full(); if (!on()) return;
+      var o = full();
       if (!klass() && o.k) { set('ajukas-klass', o.k); window.dispatchEvent(new Event('ajukas-klass')); return; }
-      toSw(); paintGroups();
+      if (on()) toSw();
+      if (!modal.hidden) draw(); olek();
     }
-    function sync(){
-      var show = on();
-      pop.querySelectorAll('[data-tund-set]').forEach(function(b){ b.setAttribute('aria-pressed', (b.getAttribute('data-tund-set') === '1') === show ? 'true' : 'false'); });
-      paintGroups();
-    }
-    pop.querySelectorAll('[data-tund-set]').forEach(function(b){
-      b.addEventListener('click', function(){ if (b.getAttribute('data-tund-set') === '1') { if (!on()) enable(); } else disable(); });
-    });
+    function sync(){ olek(); demo(); if (!msg.textContent) say(''); }
     box.addEventListener('click', function(e){
-      var b = e.target.closest('[data-ryhm]');
-      if (b) { pick(+b.getAttribute('data-set'), b.getAttribute('data-ryhm')); return; }
-      if (e.target.closest('#tund-proov') && plaan && navigator.serviceWorker && navigator.serviceWorker.controller) {
-        // näidis: tänane järgmine tund, muidu nädala esimene ruumiga tund
-        var now = new Date(), wd = (now.getDay() + 6) % 7, hm = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2), ex = null;
-        var paevad = plaan.klassid[klass()].p, day = paevad[wd] || [];
-        plaan.ajad.forEach(function(a, i){ if (!ex && a[0] > hm) { var l = day.filter(function(x){ return x.p === i + 1 && x.r; }); if (l.length) ex = { p: i + 1, l: l }; } });
-        if (!ex) paevad.some(function(dd){ return dd.some(function(x){ if (x.r && !ex) ex = { p: x.p, l: dd.filter(function(y){ return y.p === x.p && y.r; }) }; return !!ex; }); });
-        if (!ex) say(t('Sel nädalal pole tunniplaanis ühtegi ruumiga tundi.'));
-        if (ex) navigator.serviceWorker.controller.postMessage({ type: 'tund-proov', d: { t: 'tund', c: klass(), p: ex.p, alg: plaan.ajad[ex.p - 1][0], k: ex.l } });
-      }
+      var b = e.target.closest('.tn-c'); if (!b) return;
+      if (b.hasAttribute('data-ryhm')) { pick(+b.getAttribute('data-set'), b.getAttribute('data-ryhm')); return; }
+      if (b.hasAttribute('data-muuda')) { avatud = true; aste = ''; draw(); return; }
+      var n = b.getAttribute('data-klass');
+      if (!n) { aste = b.getAttribute('data-aste'); if (plaan.klassid[aste]) n = aste; else { draw(); return; } }
+      avatud = false; viimane = ''; set('ajukas-klass', n); window.dispatchEvent(new Event('ajukas-klass'));
+    });
+    document.getElementById('tund-proov').addEventListener('click', function(){
+      var h = naidis(); if (h) navigator.serviceWorker.controller.postMessage({ type: 'tund-proov', d: { t: 'tund', c: klass(), p: h.x.p, alg: plaan.ajad[h.x.p - 1][0], k: h.l } });
     });
     // tellimus võib brauseris aeguda: kontrolli ja värskenda kord kuus (server kustutab kadunud tellimused ise)
     if (on() && ok()) navigator.serviceWorker.ready.then(function(reg){ return reg.pushManager.getSubscription().then(function(sub){
@@ -8723,8 +8784,8 @@ H — C — C — C — H
       var last = get('ajukas-tunniteade-paev'); if (!last || Date.now() - Date.parse(last) > 30 * 864e5 || get('ajukas-tunniteade-klass') !== klass()) return store(sub);
     }); }).catch(function(){});
     sync();
-    document.getElementById('gear').addEventListener('click', function(){ if (on()) paintGroups(); });
-    return { on: on, enable: enable, fromAccount: fromAccount };
+    document.getElementById('gear').addEventListener('click', olek);
+    return { on: on, enable: enable, open: open, fromAccount: fromAccount };
   })();
 
   window.Ajukas = window.Ajukas || {}; window.Ajukas.tundFromAccount = TUND.fromAccount;
@@ -8740,12 +8801,7 @@ H — C — C — C — H
     var UUED = [
       { id: 'tunniteade', alates: '2026-12-17', pealkiri: t('Tunni teavitus'), tekst: t('Kui tund saab läbi, ütleb telefon, mis ruumis on järgmine tund.'), pilt: NOTE,
         nupp: t('Lülita sisse'), ikoon: BELL, jalus: t('Hiljem saad selle sisse lülitada seadetest (hammasratas).'), peida: function(){ return TUND.on(); },
-        tee: function(){
-          var gear = document.getElementById('gear'), pop = document.getElementById('settings-pop'), seg = document.getElementById('tund-seg');
-          TUND.enable();
-          if (pop.hidden) gear.click();
-          setTimeout(function(){ document.getElementById('tund-label').scrollIntoView({ block: 'nearest' }); seg.classList.remove('ua-flash'); void seg.offsetWidth; seg.classList.add('ua-flash'); }, 60);
-        } }
+        tee: function(){ TUND.open(); if (!TUND.on()) document.getElementById('tund-sw').click(); } }
     ];
     // Inkognito aknas algab iga kord tühja mäluga, seega ei tule kaarti esimesel külastusel, vaid alles siis, kui siin brauseris on lehel käidud
     // vähemalt 6 tundi varem (inkognito mälu kaob akna sulgemisel). Enne seda uuendust käinud tunneb ära edusammude järgi.
