@@ -21,6 +21,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Tunni teavitus (järgmise tunni ruum telefoni)
+        # enamasti lõpetab kohe; saadab ainult siis, kui mõni tund on just lõppemas
+        env:
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          AJUKAS_BOT_PASSWORD: ${{ secrets.AJUKAS_BOT_PASSWORD }}
+        run: python tools/tunniteade.py || true
       - name: Saada uued soovitused Discordi
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}

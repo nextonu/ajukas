@@ -15,6 +15,51 @@ import urllib.request
 
 BASE = 'https://perg.edupage.org/timetable/server/'
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'tunniplaan.json')
+TUNNID = os.path.join(os.path.dirname(OUT), 'tunnid.json')
+KLASS = '11-J'  # tunni teavitus (järgmise tunni ruum) on selle klassi tunniplaani järgi
+
+
+def tunnid(data, num, datefrom):
+    """Klassi KLASS nädala tunnid koos ruumidega faili tunnid.json (seda loevad leht ja tools/tunniteade.py)."""
+    T = {t['id']: {r['id']: r for r in t.get('data_rows', [])} for t in data['dbiAccessorRes']['tables']}
+    cid = [k for k, c in T['classes'].items() if c['name'] == KLASS]
+    if not cid:
+        return
+    cid = cid[0]
+    per = sorted(T['periods'].values(), key=lambda p: int(p['period']))
+    days = [[] for _ in range(5)]
+    for card in T['cards'].values():
+        les = T['lessons'].get(card['lessonid'])
+        if not les or cid not in les['classids'] or not card.get('days') or not card.get('period'):
+            continue
+        subj = re.sub(r'^G\d\s+', '', T['subjects'][les['subjectid']]['name']).strip()
+        subj = subj[:1].upper() + subj[1:]
+        # ainult selle klassi rühmad; terve klassi tund = tühi rühm
+        gs = [T['groups'][g] for g in les['groupids'] if g in T['groups'] and T['groups'][g].get('classid') == cid]
+        grp = '' if not gs or any(g.get('entireclass') for g in gs) else re.sub(r'^MG\s*(\d+)$', r'Mentorgrupp \1', gs[0]['name'].strip())
+        # ruum: „234-muusika” → „234”, „võimla1” → „Võimla 1”
+        def ruum(x):
+            x = x.strip().rstrip('*')
+            m = re.match(r'\d+', x)
+            if m:
+                return m.group(0)
+            x = re.sub(r'(\D)(\d+)$', r'\1 \2', x)
+            return x[:1].upper() + x[1:]
+        room = ', '.join(ruum(T['classrooms'][r]['short']) for r in card.get('classroomids', []) if r in T['classrooms'])
+        for i, ch in enumerate(card['days'][:5]):
+            if ch == '1':
+                days[i].append({'p': int(card['period']), 'n': int(les.get('durationperiods') or 1), 's': subj, 'g': grp, 'r': room})
+    for d in days:
+        d.sort(key=lambda x: (x['p'], x['g'], x['s']))
+    out = {'klass': KLASS, 'num': num, 'datefrom': datefrom, 'ajad': [[p['starttime'], p['endtime']] for p in per], 'paevad': days}
+    old = None
+    if os.path.exists(TUNNID):
+        with open(TUNNID, encoding='utf-8') as f:
+            old = json.load(f)
+    if old != out:
+        with open(TUNNID, 'w', encoding='utf-8') as f:
+            json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
+        print('tunnid.json uuendatud:', KLASS, num)
 
 
 def call(func, args):
@@ -59,6 +104,10 @@ def main():
     text = best['text'] if best else ''
     data = call('regulartt.regularttGetData', [None, num])
     classes = [t for t in data['dbiAccessorRes']['tables'] if t['id'] == 'classes'][0]['data_rows']
+    try:
+        tunnid(data, num, start(best).isoformat() if best else None)
+    except Exception as e:  # tunnid.json on lisa: selle viga ei tohi tunniplaani kontrolli peatada
+        print(f'::warning::tunnid.json jäi tegemata ({e})')
     out = {
         'num': num,
         'default_num': reg.get('default_num'),
