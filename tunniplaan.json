@@ -1,6 +1,6 @@
 {
  "num": "147",
- "default_num": "147",
+ "default_num": "148",
  "text": "14.12 - 18.12 / 4 nädal (II trim) (14. 12. - 20. 12. 2026)",
  "datefrom": "2026-12-14",
  "classes": {
@@ -39,5 +39,5 @@
   "Külalised": "*33",
   "Koostöö": "*34"
  },
- "checked": "2026-12-13"
+ "checked": "2026-12-21"
 }
