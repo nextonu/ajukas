@@ -68,7 +68,7 @@ for vid, par in vanem.items():
     v = vaade[vid]
     if par not in vaade or vanem[par]:
         vead.append('%s: data-parent="%s" ei ole aine leht' % (vid, par))
-    elif 'href="#%s"' % vid not in vaade[par]:
+    elif 'href="#%s"' % vid not in vaade[par] and 'href="#%s"' % vid not in vaade.get('home', ''):  # Põhiteadmised on avalehel
         vead.append('%s: aine lehel „%s” ei ole selle teema kaarti' % (vid, par))
     tabs = [(attr(t, 'id'), attr(t, 'aria-controls'), tekst(lbl))
             for t, lbl in re.findall(r'(<button\b[^>]*\brole="tab"[^>]*>)(.*?)</button>', v, re.S)]
