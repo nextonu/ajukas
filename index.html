@@ -241,6 +241,20 @@ tbody th{font-weight:600;color:var(--muted)}
 .card[open]{border-color:var(--line2)}
 .card[open] summary{border-bottom:1px solid var(--line)}
 .card .ans{padding:10px 14px 12px;color:var(--text)}
+/* sujuvus: „Näita lahendust” jms avaneb sujuvalt (vanemas brauseris kohe); .nodet = ava kohe (otsing kerib leitud kohani) */
+@supports selector(::details-content){@media (prefers-reduced-motion:no-preference){
+details:not(.nodet){interpolate-size:allow-keywords}
+details:not(.nodet)::details-content{height:0;overflow:clip;opacity:0;transition:height .24s cubic-bezier(.2,.8,.2,1),opacity .2s,overflow .24s step-start,content-visibility .24s;transition-behavior:allow-discrete}
+details:not(.nodet)[open]::details-content{height:auto;overflow:visible;opacity:1;transition-timing-function:cubic-bezier(.2,.8,.2,1),ease,step-end,ease}
+}}
+/* aine kaart kasvab leheks: vana vaade jääb korraks taustale (.anim-vana), uus ilmub kaardi kohalt */
+.view.anim-vana{display:block!important;position:fixed!important;margin:0!important;pointer-events:none;z-index:1}
+.view.anim-uus{position:relative;z-index:1}
+.anim-plaat{position:fixed;inset:0;z-index:1;pointer-events:none}
+.tabs button.anim-tab{position:relative;isolation:isolate;background:transparent!important}
+.anim-pill{position:absolute;inset:-1px;z-index:-1;border-radius:6px;background:var(--sub,var(--accent));transform-origin:0 0}
+main.anim-main{overflow-x:clip}
+#v-home.kohal .subjcard,#v-home.kohal .tsitaat{animation:none} /* kaardid lendavad sisse ainult lehe esimesel avamisel */
 footer{max-width:70ch;margin-top:40px;font-size:13px;color:var(--muted);font-family:var(--mono)}
 @media (max-width:520px){.card summary{flex-direction:column;gap:2px}.card summary .tag{min-width:0}}
 
@@ -8523,7 +8537,7 @@ H — C — C — C — H
       var el = hit.el, tries = 0;
       (function go(){
         if (el.offsetParent === null && tries++ < 20) { setTimeout(go, 50); return; }
-        for (var d = el.parentElement; d; d = d.parentElement) if (d.tagName === 'DETAILS') d.open = true;
+        for (var d = el.parentElement; d; d = d.parentElement) if (d.tagName === 'DETAILS' && !d.open) { d.classList.add('nodet'); d.open = true; (function(x){ setTimeout(function(){ x.classList.remove('nodet'); }, 700); })(d); }
         el.scrollIntoView({ block: 'center', behavior: 'smooth' });
         el.classList.remove('qflash'); void el.offsetWidth; el.classList.add('qflash');
         setTimeout(function(){ el.classList.remove('qflash'); }, 2600);
@@ -9728,7 +9742,7 @@ H — C — C — C — H
       t.setAttribute('aria-selected', on ? 'true' : 'false');
       t.tabIndex = on ? 0 : -1;
       document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-      if (on) { var bar = t.parentNode; var sb = bar.style.scrollBehavior; bar.style.scrollBehavior = 'auto'; bar.scrollLeft = (t.offsetLeft - bar.offsetLeft) - bar.clientWidth/2 + t.clientWidth/2; bar.style.scrollBehavior = sb; }
+      if (on) { var bar = t.parentNode; var sb = bar.style.scrollBehavior; bar.style.scrollBehavior = view.anSujuv ? 'smooth' : 'auto'; bar.scrollLeft = (t.offsetLeft - bar.offsetLeft) - bar.clientWidth/2 + t.clientWidth/2; bar.style.scrollBehavior = sb; }
     });
     storeRaw('ajukas-tab-' + view.id, pid);
     markSeen(view, pid);
@@ -9769,7 +9783,79 @@ H — C — C — C — H
     window.scrollTo(0,0);
   }
   try { history.scrollRestoration = 'manual'; } catch(e) {}
-  window.addEventListener('hashchange', function(){ route(); top(); requestAnimationFrame(top); });
+
+  // --- sujuvus: vahekaart libiseb, kaart kasvab leheks, tagasi minnes on kerimiskoht meeles ---
+  var RAHU = window.matchMedia('(prefers-reduced-motion: reduce)'), POS = {}, praegu = hashId(), tagasi = false, uaAnim = false, logolt = false, lopeta = null;
+  function nahtav(){ return views.filter(function(v){ return !v.hidden; })[0] || homeView; }
+  function paneel(v){ var b = v.querySelector('[role="tab"][aria-selected="true"]'); return b && b.getAttribute('aria-controls'); }
+  function margi(){ try { if (!history.state || !history.state.aj) history.replaceState({ aj: 1 }, ''); } catch (e) {} }
+  // „#” kerib ise üles enne hashchange'i: seepärast loeb ainult kerimine, mis on tehtud veel sellel lehel
+  window.addEventListener('scroll', function(){ if (hashId() === praegu) POS[praegu] = window.scrollY; }, { passive: true });
+  window.addEventListener('popstate', function(e){ tagasi = !!(e.state && e.state.aj); uaAnim = !!e.hasUAVisualTransition; });
+  document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('a'); logolt = !!(a && a.classList.contains('logo')); }, true);
+  function kaart(sees, siht){ // aine või teema kaart, mis viib vaatesse „siht”
+    var c = sees.querySelector('a.subjcard[href="#' + siht.id.slice(2) + '"]');
+    return c || null;
+  }
+  function libista(view, vana, uus){
+    var tabs = Array.prototype.slice.call(view.querySelectorAll('[role="tab"]'));
+    function nr(pid){ return tabs.findIndex(function(x){ return x.getAttribute('aria-controls') === pid; }); }
+    var i = nr(vana), j = nr(uus), sec = document.getElementById(uus), m = sec && sec.closest('main');
+    if (i < 0 || j < 0 || i === j) return;
+    var A = tabs[i].getBoundingClientRect(), b = tabs[j], Z = b.getBoundingClientRect(), pill = document.createElement('span');
+    pill.className = 'anim-pill'; pill.setAttribute('aria-hidden', 'true'); b.classList.add('anim-tab'); b.appendChild(pill);
+    var pa = pill.animate([{ transform: 'translate(' + (A.left - Z.left) + 'px,' + (A.top - Z.top) + 'px) scaleX(' + (A.width / Z.width) + ')' }, { transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    if (m) m.classList.add('anim-main');
+    var sa = sec.animate([{ opacity: 0, transform: 'translateX(' + (j > i ? 36 : -36) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 230, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    lopeta = function(){ lopeta = null; pa.cancel(); sa.cancel(); pill.remove(); b.classList.remove('anim-tab'); if (m) m.classList.remove('anim-main'); };
+    sa.onfinish = lopeta;
+  }
+  // „sees” = vaade, mis on kaardi sees (kasvab või kahaneb), „taga” = vaade, kus kaart on
+  function kasva(sees, taga, c, edasi, vana, asend){
+    var uus = edasi ? sees : taga, W = window.innerWidth, H = window.innerHeight, k = c.getBoundingClientRect(), st = getComputedStyle(c);
+    if (k.bottom < 0 || k.top > H) return false;
+    vana.classList.add('anim-vana'); vana.style.left = asend.left + 'px'; vana.style.top = asend.top + 'px'; vana.style.width = asend.width + 'px'; uus.classList.add('anim-uus');
+    var plaat = document.createElement('div'); plaat.className = 'anim-plaat'; plaat.style.background = st.background; document.body.appendChild(plaat);
+    function inset(el, q, rad){ var e = el.getBoundingClientRect(); return 'inset(' + (q.top - e.top) + 'px ' + (e.right - q.right) + 'px ' + (e.bottom - q.bottom) + 'px ' + (q.left - e.left) + 'px round ' + rad + 'px)'; }
+    function auk(el, q){ var e = el.getBoundingClientRect(), x = -e.left, y = -e.top; function pt(a, b){ return (a + x) + 'px ' + (b + y) + 'px'; }
+      return 'polygon(evenodd,' + [pt(0, 0), pt(W, 0), pt(W, H), pt(0, H), pt(0, 0), pt(q.left, q.top), pt(q.right, q.top), pt(q.right, q.bottom), pt(q.left, q.bottom), pt(q.left, q.top)].join(',') + ')'; }
+    var taisS = { left: 0, top: 0, right: W, bottom: H }, o = { duration: edasi ? 280 : 250, easing: 'cubic-bezier(.3,.7,.1,1)', direction: edasi ? 'normal' : 'reverse' };
+    if (!edasi) o.easing = 'cubic-bezier(.9,0,.7,.3)';
+    var an = [
+      sees.animate([{ clipPath: inset(sees, k, 10), opacity: 0 }, { opacity: 1, offset: .55 }, { clipPath: inset(sees, taisS, 0), opacity: 1 }], o),
+      taga.animate([{ clipPath: auk(taga, k) }, { clipPath: auk(taga, taisS) }], o),
+      plaat.animate([{ clipPath: inset(plaat, k, 10), opacity: 1 }, { opacity: 0, offset: .7 }, { clipPath: inset(plaat, taisS, 0), opacity: 0 }], o)
+    ];
+    lopeta = function(){ lopeta = null; an.forEach(function(x){ x.cancel(); }); plaat.remove(); uus.classList.remove('anim-uus'); vana.classList.remove('anim-vana'); vana.style.left = vana.style.top = vana.style.width = ''; };
+    an[0].onfinish = lopeta;
+    return true;
+  }
+  window.addEventListener('hashchange', function(){
+    if (lopeta) lopeta();
+    var enne = nahtav(), ennePid = paneel(enne), y0 = POS[praegu] || 0, e = enne.getBoundingClientRect(), uusH = hashId();
+    var asend = { left: e.left, top: e.top + window.scrollY - y0, width: e.width };
+    var anim = !RAHU.matches && !uaAnim && !document.hidden && !!enne.animate;
+    homeView.classList.add('kohal');
+    enne.anSujuv = anim; route(); enne.anSujuv = false;
+    var nyyd = nahtav(), muutus = nyyd !== enne, tagaKaart = muutus && kaart(nyyd, enne);
+    var y = (tagasi || (tagaKaart && !logolt)) && uusH !== 'soovita' ? POS[uusH] || 0 : 0;
+    function koht(){ if (y) window.scrollTo(0, y); else top(); }
+    praegu = uusH; koht(); requestAnimationFrame(function(){ if (hashId() === uusH) koht(); }); margi();
+    tagasi = uaAnim = logolt = false;
+    if (!anim) return;
+    if (!muutus) { libista(nyyd, ennePid, paneel(nyyd)); return; }
+    var c = kaart(enne, nyyd), ok = false;
+    try {
+      if (tagaKaart) ok = kasva(enne, nyyd, tagaKaart, false, enne, asend);
+      else if (c) { // kaardi koht vanal lehel: vana vaade peab mõõtmiseks olema näha
+        enne.classList.add('anim-vana'); enne.style.left = asend.left + 'px'; enne.style.top = asend.top + 'px'; enne.style.width = asend.width + 'px';
+        ok = kasva(nyyd, enne, c, true, enne, asend);
+        if (!ok) { enne.classList.remove('anim-vana'); enne.style.left = enne.style.top = enne.style.width = ''; }
+      }
+    } catch (x) { if (lopeta) lopeta(); }
+    if (!ok) nyyd.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
+  });
+  margi();
 
   // --- vahekaardid: nooled telefonis ja eelmine/järgmine iga vahekaardi lõpus ---
   (function(){
