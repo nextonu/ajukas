@@ -2,85 +2,6 @@
  "leht": "https://perg.ee/toitlustus/",
  "nadalad": [
   {
-   "algus": "2026-12-14",
-   "lopp": "2026-12-18",
-   "paevad": [
-    {
-     "kp": "2026-12-14",
-     "toidud": [
-      "Mehhiko veisehakklihapada",
-      "Küpsetatud kaalikapulgad",
-      "Keedetud spagetid",
-      "Keedetud kartulid",
-      "Salatilehed, kõrvits, aurutatud rohelised herned, jõhvikad",
-      "Snäkid: banaan ja kapsas"
-     ],
-     "taimne": [
-      "Köögiviljabolognese"
-     ]
-    },
-    {
-     "kp": "2026-12-15",
-     "toidud": [
-      "Karrikana apelsiniga",
-      "Aurutatud brokoli",
-      "Keedetud tatar",
-      "Ahjukartulid ürtidega",
-      "Jääkapsas, porgand, valge redis, porrulauk",
-      "Snäkid: õun ja kaalikas"
-     ],
-     "taimne": [
-      "Lillkapsa - kikerhernekarri"
-     ]
-    },
-    {
-     "kp": "2026-12-16",
-     "toidud": [
-      "Kana-koorekaste",
-      "Röstitud punane peet ürtidega",
-      "Keedetud riis",
-      "Keedetud tatar",
-      "Hiinakapsas, tomat, nuikapsas, aurutatud brokoli",
-      "Snäkid: pirn ja värske kurk"
-     ],
-     "taimne": [
-      "Jõulune köögiviljahautis ubadega"
-     ]
-    },
-    {
-     "kp": "2026-12-17",
-     "toidud": [
-      "Kalasupp Poola moodi",
-      "Riisipuder ahjuõunte ja kaneeliga",
-      "Pähklisegu",
-      "Kalamääre",
-      "Snäkid: õun ja porgand"
-     ],
-     "taimne": [
-      "Kõrvitsapüreesupp kookoskreemiga",
-      "Röstitud sepikukuubikud",
-      "Riisipuder ahjuõunte ja kaneeliga"
-     ]
-    },
-    {
-     "kp": "2026-12-18",
-     "toidud": [
-      "Seapraad praeleemekastmes",
-      "Hautatud hapukapsas",
-      "Keedetud kartulid",
-      "Keedetud riis",
-      "Peet, porgand, jõhvikad, sibul värske",
-      "Snäkid: mandariin ja valge redis"
-     ],
-     "taimne": [
-      "Kikerherne menudo hautis (Mehhiko)"
-     ]
-    }
-   ],
-   "teema": "Jõulutoidud",
-   "allikas": "https://perg.ee/wp-content/uploads/2026/12/Detsember_PeRG_Nadalamenuu_2026.pdf"
-  },
-  {
    "algus": "2027-01-04",
    "lopp": "2027-01-08",
    "paevad": [
@@ -438,5 +359,5 @@
    "allikas": "https://perg.ee/wp-content/uploads/2026/12/Jaanuar_PeRG_Nadalamenuu_2027.pdf"
   }
  ],
- "uuendatud": "2026-12-21T22:08:29Z"
+ "uuendatud": "2026-12-26T11:07:07Z"
 }
